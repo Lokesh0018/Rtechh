@@ -202,7 +202,7 @@ export const GALLERY_PAGE = {
     // (photos checked against their names: where a photo showed something else it was
     // swapped for one that matches; the few from the web carry their credit in `text`)
     { src: wa('9.46.13_AM'), tag: 'REAL SITE PHOTO', title: 'Heavy Material Handling', text: 'Precision movement of heavy structural components.', cats: ['featured', 'site'] },
-    { src: wa('9.32.20_AM'), tag: 'REAL SITE PHOTO', title: 'Site Operations Phase 2', cats: ['site'] },
+    { src: '/assets/gallery_photos/rs_gallery/WhatsApp_Image_2026-08-14_at_9.32.20_AM.png', tag: 'REAL SITE PHOTO', title: 'Site Operations Phase 2', cats: ['site'] },
     // R TECHH's own office (photos from the client, 2026-11) — only ones not used
     // anywhere else on the site, so no office photo repeats
     { src: '/assets/office/office-entrance.jpg', tag: 'HEAD OFFICE', title: 'R TECHH Prowess Head Office', text: 'The reception and entrance of our head office.', cats: ['office'] },

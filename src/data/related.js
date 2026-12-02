@@ -75,7 +75,7 @@ const PHOTO_POOLS = {
     '/assets/ferro-alloy/saf-transformer-substation-hd.jpg',
     '/assets/industry/saf-structural-erection-hd.jpg',
     '/assets/ferro-alloy/saf-electrode-contact-clamps-hd.jpg',
-    '/assets/gallery_photos/rs_gallery/WhatsApp_Image_2026-08-14_at_9.32.20_AM.jpeg',
+    '/assets/gallery_photos/rs_gallery/WhatsApp_Image_2026-08-14_at_9.32.20_AM.png',
     // (not saf_electrode_slipping_device.jpg or cooling_tower_water_system.jpg: they
     // carry a phone camera's "Shot on…" mark)
     '/assets/gallery_photos/rs_gallery/WhatsApp_Image_2026-08-14_at_9.46.13_AM.jpeg',

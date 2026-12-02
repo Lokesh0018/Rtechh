@@ -143,7 +143,7 @@ export const HERO_SLIDES = [
   { image: '/assets/epc-plant-hall-hd.jpg', caption: 'Furnace building & overhead crane bay' },
   { image: '/assets/industry/simn-plant-hd.jpg', caption: '4 × 22.50 MVA SiMn Plant · Atchuthapuram' },
   { image: '/assets/industry/fecr-smelting-plant-hd.jpg', caption: '5 × 9.0 MVA FeCr Plant · Smelting complex' },
-  { image: '/assets/gallery_photos/rs_gallery/WhatsApp_Image_2026-08-14_at_9.32.20_AM.jpeg', caption: 'Site operations · Real site photo' },
+  { image: '/assets/gallery_photos/rs_gallery/WhatsApp_Image_2026-08-14_at_9.32.20_AM.png', caption: 'Site operations · Real site photo' },
   { image: '/assets/industry/sinter-plant-crane-hd.jpg', caption: '100 TPH Sinter Plant · Berry Alloys project' },
 ]
 

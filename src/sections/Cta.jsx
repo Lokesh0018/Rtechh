@@ -1,48 +1,101 @@
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { useRef } from 'react'
+import { ArrowRight, ArrowUpRight, Mail, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import BrandLogo from '../components/BrandLogo.jsx'
-import { Label, Reveal } from '../components/Reveal.jsx'
-import TwoTone from '../components/TwoTone.jsx'
-import { CTA } from '../data/home.js'
+import { Reveal } from '../components/Reveal.jsx'
+import { CTA, FOOTER, METRICS } from '../data/home.js'
 import './cta.css'
 
+/* Closing call to action (home), redesigned 2026-12-02: a floating navy card on the
+   light page, in the same navy / blue / orange as the top bar and the metrics band.
+   Left: label, heading, text, two buttons and a quick call / email row.
+   Right: the site photo in a rounded frame with two frosted stat chips. */
+
 // "EXPLORE OUR CAPABILITIES" → "Explore Our Capabilities"
-const title = (s) => s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())
+// (only after a space or at the start, so "LET'S" becomes "Let's", not "Let'S")
+const title = (s) => s.toLowerCase().replace(/(^|\s)\w/g, (c) => c.toUpperCase())
+
+// "READY TO EXECUTE YOUR INDUSTRIAL PROJECT?" → white first part, blue last two words
+function Heading({ text }) {
+  const words = text.split(' ')
+  const cut = Math.max(words.length - 2, 1)
+  return (
+    <>
+      {words.slice(0, cut).join(' ')} <span className="cta2-hl">{words.slice(cut).join(' ')}</span>
+    </>
+  )
+}
+
+const [range, years] = METRICS.items
+const STATS = [
+  { value: `${range.from}–${range.to}`, unit: range.unit, caption: 'SAF design range', pos: 'is-a' },
+  { value: `${years.to}${years.suffix}`, unit: years.unit, caption: 'Of execution expertise', pos: 'is-b' },
+]
 
 export default function Cta() {
-  const ref = useRef(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], ['-9%', '9%'])
-
+  const phone = FOOTER.phones[0]
   return (
-    <section ref={ref} className="cta" id="cta" aria-labelledby="cta-h">
-      <motion.img className="cta-bg" src={CTA.image} alt="" loading="lazy" style={reduce ? undefined : { y }} />
-      <div className="cta-shade" aria-hidden="true" />
-      {/* the page's one large warm moment: molten glow rising from the bottom */}
-      <div className="cta-molten" aria-hidden="true" />
-      <div className="frame cta-inner">
-        <Label>{CTA.label}</Label>
-        <Reveal as="h2" id="cta-h" className="cta-heading">
-          <TwoTone text={CTA.heading} blue={2} stacked={false} />
-        </Reveal>
-        <Reveal as="p" delay={0.1} className="cta-text">
-          <span className="hero-text-bar" aria-hidden="true" />
-          {CTA.text}
-        </Reveal>
-        <Reveal delay={0.18} className="cta-actions">
-          {/* soft pill buttons with the arrow in a round button at the end */}
-          {CTA.actions.map((a) => (
-            <Link key={a.label} to={a.to} className={`cta-btn ${a.primary ? 'is-solid' : 'is-light'}`}>
-              <span>{title(a.label)}</span>
-              {/* the R TECHH logo in the round button at the end */}
-              <span className="cta-btn-ico" aria-hidden="true">
-                <BrandLogo width={30} />
-              </span>
-            </Link>
-          ))}
-        </Reveal>
+    <section className="cta2" id="cta" aria-labelledby="cta-h">
+      <div className="frame">
+        <div className="cta2-card">
+          <div className="cta2-grid" aria-hidden="true" />
+          <div className="cta2-glow" aria-hidden="true" />
+
+          <div className="cta2-copy">
+            <Reveal as="p" className="cta2-label">
+              <span className="cta2-label-dot" aria-hidden="true" />
+              {title(CTA.label)}
+            </Reveal>
+            <Reveal as="h2" id="cta-h" delay={0.05} className="cta2-heading">
+              <Heading text={CTA.heading} />
+            </Reveal>
+            <Reveal as="p" delay={0.1} className="cta2-text">
+              {CTA.text}
+            </Reveal>
+
+            <Reveal delay={0.15} className="cta2-actions">
+              {CTA.actions.map((a) => (
+                <Link key={a.label} to={a.to} className={`cta2-btn ${a.primary ? 'is-primary' : 'is-ghost'}`}>
+                  <span>{title(a.label)}</span>
+                  {a.primary ? <ArrowRight size={18} aria-hidden="true" /> : <ArrowUpRight size={18} aria-hidden="true" />}
+                </Link>
+              ))}
+            </Reveal>
+
+            <Reveal delay={0.2} className="cta2-contact">
+              <a href={`tel:${phone.replace(/\s/g, '')}`} className="cta2-reach">
+                <span className="cta2-reach-ico" aria-hidden="true">
+                  <Phone size={16} />
+                </span>
+                <span>
+                  <small>Call us</small>
+                  {phone}
+                </span>
+              </a>
+              <a href={`mailto:${FOOTER.email}`} className="cta2-reach">
+                <span className="cta2-reach-ico" aria-hidden="true">
+                  <Mail size={16} />
+                </span>
+                <span>
+                  <small>Email us</small>
+                  {FOOTER.email}
+                </span>
+              </a>
+            </Reveal>
+          </div>
+
+          <Reveal delay={0.1} className="cta2-media">
+            <img src={CTA.image} alt="R TECHH structural steel erection on site, with a mobile crane" loading="lazy" />
+            <div className="cta2-media-shade" aria-hidden="true" />
+            {STATS.map((s) => (
+              <div key={s.caption} className={`cta2-stat ${s.pos}`}>
+                <strong>
+                  {s.value}
+                  <em>{s.unit}</em>
+                </strong>
+                <span>{s.caption}</span>
+              </div>
+            ))}
+          </Reveal>
+        </div>
       </div>
     </section>
   )

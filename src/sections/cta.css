@@ -1,78 +1,320 @@
-/* Closing call to action (home): soft pill buttons, each with its arrow in a round
-   button at the end — blue for the main action, white for the second. */
+/* ==========================================================================
+   Closing call to action (home), redesigned 2026-12-02 (cta2-*): a floating navy
+   card on the light page, matching the top bar and the metrics band. New class
+   names, so none of the old .cta-* rules in styles.css / brand.css apply.
+   ========================================================================== */
+.cta2 {
+  padding-block: clamp(56px, 7vw, 104px);
+  background: #f6f4f0;
+}
+.cta2-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: stretch;
+  padding: clamp(28px, 4.2vw, 64px);
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #061f31 0%, #08304a 55%, #0b4566 100%);
+  box-shadow:
+    0 40px 80px -40px rgba(6, 31, 49, 0.65),
+    0 2px 6px rgba(6, 31, 49, 0.12);
+}
+/* faint blueprint grid, fading out toward the right */
+.cta2-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(150, 200, 235, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 200, 235, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 75%);
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 75%);
+}
+.cta2-glow {
+  position: absolute;
+  z-index: -1;
+  left: -12%;
+  top: -40%;
+  width: 60%;
+  height: 120%;
+  background: radial-gradient(closest-side, rgba(16, 130, 204, 0.35), transparent);
+  pointer-events: none;
+}
 
-/* the site photo: keep the crane and steel frame in view on the right */
-.cta .cta-bg {
-  object-position: 62% 40%;
+/* ------------------------------------------------------------------ copy */
+.cta2-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
 }
-/* phones and tablets (asked for, 2026-11-25: "background photo static ga pettu"): the
-   photo stays still — no drifting with the scroll (Cta.jsx sets that movement inline,
-   hence !important), which also showed a light strip above it */
-@media (max-width: 999px) {
-  .cta .cta-bg {
-    transform: none !important;
-  }
-}
-.cta-btn {
+.cta2-label {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
-  min-height: 58px;
-  padding: 6px 6px 6px 26px;
+  gap: 10px;
+  align-self: flex-start;
+  margin: 0;
+  padding: 7px 14px 7px 12px;
   font-family: var(--font);
-  font-size: 1rem;
+  font-size: 0.8rem;
   font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #cfe3f1;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(150, 200, 235, 0.2);
+  border-radius: 999px;
+}
+.cta2-label-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f07a1a;
+  box-shadow: 0 0 0 4px rgba(240, 122, 26, 0.2);
+}
+.cta2-heading {
+  margin: 22px 0 0;
+  font-family: var(--font-head);
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+.cta2-hl {
+  background: linear-gradient(90deg, #4fb3f6 0%, #8fd2ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.cta2-text {
+  max-width: 52ch;
+  margin: 18px 0 0;
+  font-family: var(--font);
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  line-height: 1.65;
+  color: #b9c9d6;
+}
+
+/* --------------------------------------------------------------- buttons */
+.cta2-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+.cta2-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  font-family: var(--font);
+  font-size: 0.98rem;
+  font-weight: 700;
   text-decoration: none;
   border-radius: 999px;
+  cursor: pointer;
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
-.cta-btn.is-solid {
+.cta2-btn svg {
+  transition: transform 0.2s ease;
+}
+.cta2-btn.is-primary {
   color: #ffffff;
-  background: linear-gradient(180deg, #1a8fdb 0%, #0f78bd 100%);
+  background: linear-gradient(180deg, #d4610d 0%, #b9500a 100%);
   box-shadow:
-    0 16px 30px -16px rgba(16, 130, 204, 0.85),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    0 14px 28px -12px rgba(212, 97, 13, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
-.cta-btn.is-light {
-  color: #1b1c21;
-  background: linear-gradient(180deg, #ffffff 0%, #e6ebef 100%);
+.cta2-btn.is-primary:hover {
+  transform: translateY(-2px);
   box-shadow:
-    0 16px 30px -16px rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 #ffffff;
+    0 18px 34px -12px rgba(212, 97, 13, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
-.cta-btn-ico {
+.cta2-btn.is-primary:hover svg {
+  transform: translateX(3px);
+}
+.cta2-btn.is-ghost {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.cta2-btn.is-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.cta2-btn.is-ghost:hover svg {
+  transform: translate(2px, -2px);
+}
+.cta2-btn:focus-visible,
+.cta2-reach:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------- call / email row */
+.cta2-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(150, 200, 235, 0.16);
+}
+.cta2-reach {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: color 0.2s ease;
+}
+.cta2-reach small {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8fb1c9;
+}
+.cta2-reach:hover {
+  color: #8fd2ff;
+}
+.cta2-reach-ico {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  color: #8fd2ff;
+  background: rgba(16, 130, 204, 0.16);
+  border: 1px solid rgba(143, 210, 255, 0.25);
+  border-radius: 12px;
 }
-/* a navy-blue disc holding the logo (like the brand photo), on both buttons */
-.cta-btn-ico {
+
+/* ----------------------------------------------------------------- photo */
+.cta2-media {
+  position: relative;
+  min-height: 420px;
   overflow: hidden;
-  background: linear-gradient(145deg, #1f5285 0%, #0f2d50 55%, #0a1d36 100%);
-  box-shadow:
-    0 6px 12px -6px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  transition: transform 0.25s ease;
+  border-radius: 20px;
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.6);
 }
-.cta-btn:hover,
-.cta-btn:focus-visible {
-  transform: translateY(-2px);
+.cta2-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 40%;
 }
-.cta-btn:hover .cta-btn-ico,
-.cta-btn:focus-visible .cta-btn-ico {
-  transform: scale(1.06);
+.cta2-media-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 31, 49, 0) 45%, rgba(6, 31, 49, 0.55) 100%);
 }
+/* frosted stat chips over the photo */
+.cta2-stat {
+  position: absolute;
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+  font-family: var(--font);
+  color: #ffffff;
+  background: rgba(6, 31, 49, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+  box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.6);
+}
+.cta2-stat strong {
+  font-family: var(--font-head);
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.cta2-stat em {
+  margin-left: 5px;
+  font-size: 0.62em;
+  font-style: normal;
+  font-weight: 700;
+  color: #f5a04a;
+}
+.cta2-stat span {
+  font-size: 0.78rem;
+  color: #c9d8e4;
+}
+.cta2-stat.is-a {
+  left: 18px;
+  bottom: 18px;
+}
+.cta2-stat.is-b {
+  right: 18px;
+  top: 18px;
+}
+
+/* --------------------------------------------------------------- layouts */
+@media (max-width: 999px) {
+  .cta2-card {
+    grid-template-columns: 1fr;
+  }
+  .cta2-media {
+    min-height: 300px;
+  }
+}
+@media (max-width: 520px) {
+  .cta2 {
+    padding-block: 40px;
+  }
+  .cta2-card {
+    padding: 24px 20px;
+    border-radius: 22px;
+  }
+  .cta2-btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  .cta2-media {
+    min-height: 240px;
+    border-radius: 16px;
+  }
+  .cta2-stat {
+    padding: 10px 12px;
+  }
+  .cta2-stat strong {
+    font-size: 1.2rem;
+  }
+  .cta2-reach {
+    font-size: 0.9rem;
+    word-break: break-all;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .cta-btn,
-  .cta-btn-ico {
+  .cta2-btn,
+  .cta2-btn svg,
+  .cta2-reach {
     transition: none;
   }
-  .cta-btn:hover,
-  .cta-btn:hover .cta-btn-ico {
+  .cta2-btn.is-primary:hover {
     transform: none;
   }
 }
