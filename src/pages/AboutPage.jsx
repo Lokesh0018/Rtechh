@@ -1,10 +1,10 @@
-import EnquiryBand from '../components/EnquiryBand.jsx'
-import AboutPhilosophy from '../components/AboutPhilosophy.jsx'
-import AboutPositioning from '../components/AboutPositioning.jsx'
-import AboutTeam from '../components/AboutTeam.jsx'
-import AboutTimeline from '../components/AboutTimeline.jsx'
-import AboutWorkshop from '../components/AboutWorkshop.jsx'
-import ServiceHeroWide from '../components/ServiceHeroWide.jsx'
+import EnquiryBand from '../components/shared/EnquiryBand.jsx'
+import AboutPhilosophy from '../sections/about/AboutPhilosophy.jsx'
+import AboutPositioning from '../sections/about/AboutPositioning.jsx'
+import AboutTeam from '../sections/about/AboutTeam.jsx'
+import AboutTimeline from '../sections/about/AboutTimeline.jsx'
+import AboutWorkshop from '../sections/about/AboutWorkshop.jsx'
+import ServiceHeroWide from '../components/shared/ServiceHeroWide.jsx'
 import { TEAM, WORKSHOP } from '../data/company.js'
 import { ABOUT_PAGE as A } from '../data/pages.js'
 import usePageTitle from '../hooks/usePageTitle.js'
@@ -49,7 +49,7 @@ export default function AboutPage() {
       <AboutTeam leadership={A.leadership} team={TEAM} />
 
       {/* workshop — interactive equipment register */}
-      <AboutWorkshop workshop={WORKSHOP} image="/assets/industry/workshop_plate_rolling_cnc.jpg" imageAlt="CNC-cut heavy plate in the workshop" />
+      <AboutWorkshop workshop={WORKSHOP} image="/images/industry/workshop-plate-rolling-cnc.jpg" imageAlt="CNC-cut heavy plate in the workshop" />
 
       {/* philosophy — Think Ferro / Think Future */}
       <AboutPhilosophy philosophy={A.philosophy} />

@@ -1,15 +1,15 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import EnquiryBand from '../components/EnquiryBand.jsx'
-import Lightbox from '../components/Lightbox.jsx'
-import { ProjectPhotoCard } from '../components/ProjectsBoard.jsx'
-import ServiceHeroWide from '../components/ServiceHeroWide.jsx'
+import EnquiryBand from '../components/shared/EnquiryBand.jsx'
+import Lightbox from '../components/ui/Lightbox.jsx'
+import { ProjectPhotoCard } from '../sections/projects/ProjectsBoard.jsx'
+import ServiceHeroWide from '../components/shared/ServiceHeroWide.jsx'
 import { PROJECTS } from '../data/projects.js'
 import { PROJECT_PHOTOS, projectPhoto, relatedToProject } from '../data/related.js'
 import usePageTitle from '../hooks/usePageTitle.js'
 import NotFound from './NotFound.jsx'
-import './projectDetail.css'
+import './ProjectDetail.css'
 
 /* One project's page, kept simple: the site's page header, then one white sheet —
    the key figures in a row (furnaces, rating, total capacity, product), the project

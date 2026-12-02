@@ -1,9 +1,9 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Suspense, lazy, useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
-import Footer from './components/Footer.jsx'
-import Header from './components/Header.jsx'
-import WhatsAppButton from './components/WhatsAppButton.jsx'
+import Footer from './components/layout/Footer.jsx'
+import Header from './components/layout/Header.jsx'
+import WhatsAppButton from './components/layout/WhatsAppButton.jsx'
 import useLenis, { getLenis } from './hooks/useLenis.js'
 import Home from './pages/Home.jsx'
 

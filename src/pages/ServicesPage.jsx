@@ -1,12 +1,12 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import EnquiryBand from '../components/EnquiryBand.jsx'
-import ServiceCarousel from '../components/ServiceCarousel.jsx'
-import ServiceHeroWide from '../components/ServiceHeroWide.jsx'
-import { EASE } from '../components/Reveal.jsx'
+import EnquiryBand from '../components/shared/EnquiryBand.jsx'
+import ServiceCarousel from '../sections/services/ServiceCarousel.jsx'
+import ServiceHeroWide from '../components/shared/ServiceHeroWide.jsx'
+import { EASE } from '../components/ui/Reveal.jsx'
 import { CAPABILITIES, SERVICES } from '../data/services.js'
 import usePageTitle from '../hooks/usePageTitle.js'
-import './servicesRow.css'
+import './ServicesPage.css'
 
 // real photographs only on the cards (the design service's card is now R TECHH's own
 // design office photo, so no stand-in is needed)
@@ -43,13 +43,13 @@ export default function ServicesPage() {
         // the furnace plant with its overhead crane as the whole header's background,
         // like the About page (asked for: this photo, "background lo pettu"); its own
         // photo, on no other page and on none of the service cards
-        image="/assets/industry/furnace-building-crane-hd.jpg"
+        image="/images/industry/furnace-building-crane-hd.jpg"
         imageAlt="Ferro alloy furnace plant with its overhead crane and steel structure"
         focus="30% 45%"
         // the user's own header picture (2026-11-28): the crane photo on the left and,
         // behind a slanted white line on the right, the furnace tapping into the ladle
         // (chosen to match: the same kind of plant, yellow railings and steel)
-        side={{ src: '/assets/industry/saf-furnace-tapping-hd.jpg', alt: 'Submerged arc furnace tapping molten metal into a ladle', focus: '50% 42%', vivid: true }}
+        side={{ src: '/images/industry/saf-furnace-tapping-hd.jpg', alt: 'Submerged arc furnace tapping molten metal into a ladle', focus: '50% 42%', vivid: true }}
       />
 
       {/* the nine services as a centre-focus carousel (the user's "theme carousel"

@@ -1,11 +1,11 @@
 ﻿import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, CheckCircle2, Send } from 'lucide-react'
 import { useState } from 'react'
-import ServiceHeroWide from '../components/ServiceHeroWide.jsx'
-import { EASE } from '../components/Reveal.jsx'
+import ServiceHeroWide from '../components/shared/ServiceHeroWide.jsx'
+import { EASE } from '../components/ui/Reveal.jsx'
 import { CONTACT_PAGE as C } from '../data/pages.js'
 import usePageTitle from '../hooks/usePageTitle.js'
-import './contactSimple.css'
+import './ContactPage.css'
 
 /* Contact page, kept simple: a photo header with the heading and one short line;
    then one section that fits one laptop screen (asked for) — the contact details
@@ -102,7 +102,7 @@ export default function ContactPage() {
         // the same way (.qa/scripts/contact-hero2.mjs). Laptops show the picture whole
         // (contactSimple.css).
         light
-        image="/assets/contact/contact-hero-v2.webp"
+        image="/images/contact/contact-hero.webp"
         imageAlt="Two engineers in hard hats studying a drawing in a heavy fabrication workshop"
         focus="62% 50%"
       />

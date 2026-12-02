@@ -1,11 +1,11 @@
 import { ArrowRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import Design3D from '../components/Design3D.jsx'
-import { EngineeringPillars } from '../components/EngineeringSimple.jsx'
-import EnquiryBand from '../components/EnquiryBand.jsx'
-import ServiceHeroWide from '../components/ServiceHeroWide.jsx'
-import { ServiceProcess } from '../components/ServiceSections.jsx'
+import Design3D from '../sections/engineering/Design3D.jsx'
+import { EngineeringPillars } from '../sections/engineering/EngineeringSimple.jsx'
+import EnquiryBand from '../components/shared/EnquiryBand.jsx'
+import ServiceHeroWide from '../components/shared/ServiceHeroWide.jsx'
+import { ServiceProcess } from '../sections/services/ServiceSections.jsx'
 import { ENGINEERING_PAGE as E } from '../data/pages.js'
 import usePageTitle from '../hooks/usePageTitle.js'
 
@@ -64,7 +64,7 @@ export default function EngineeringPage() {
         // screen whole
         // laptops (2026-12-02): the user's own HD photo of the two furnaces in the blue
         // structure, in place of furnace-structure-wide.webp (the stand-in made here)
-        image={phone ? '/assets/engineering/furnace-structure-bright.jpg' : '/assets/engineering/furnace-structure-twin-hd.jpg'}
+        image={phone ? '/images/engineering/furnace-structure-bright.jpg' : '/images/engineering/furnace-structure-twin-hd.jpg'}
         imageAlt={hero.title}
         focus={phone ? '50% 62%' : '50% 58%'}
       >

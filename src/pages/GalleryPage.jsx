@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import EnquiryBand from '../components/EnquiryBand.jsx'
-import GalleryBento from '../components/GalleryBento.jsx'
-import { GalleryVideo } from '../components/GallerySections.jsx'
-import Lightbox from '../components/Lightbox.jsx'
+import EnquiryBand from '../components/shared/EnquiryBand.jsx'
+import GalleryBento from '../sections/gallery/GalleryBento.jsx'
+import { GalleryVideo } from '../sections/gallery/GallerySections.jsx'
+import Lightbox from '../components/ui/Lightbox.jsx'
 import { GALLERY_PAGE as G } from '../data/pages.js'
 import usePageTitle from '../hooks/usePageTitle.js'
 
@@ -18,7 +18,7 @@ export default function GalleryPage() {
       {/* every photo once, still, in wide and narrow rounded cards (asked for: like
           the example picture, nothing moving, no repeats) */}
       <GalleryBento title={G.gridTitle} text={G.gridText} items={G.items} onOpen={setBox} />
-      <GalleryVideo video={G.video} poster="/assets/gallery_photos/rs_gallery/WhatsApp_Image_2026-08-14_at_9.32.19_AM.jpeg" />
+      <GalleryVideo video={G.video} poster="/images/site/site-photo-01.jpg" />
       <EnquiryBand secondary={{ label: 'VIEW PROJECTS', to: '/projects' }} />
       <Lightbox items={G.items} index={box} onChange={setBox} />
     </div>

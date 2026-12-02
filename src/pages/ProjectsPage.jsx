@@ -1,6 +1,6 @@
-import EnquiryBand from '../components/EnquiryBand.jsx'
-import ProjectsBoard, { ALLOYS, STATUS } from '../components/ProjectsBoard.jsx'
-import ServiceHeroWide from '../components/ServiceHeroWide.jsx'
+import EnquiryBand from '../components/shared/EnquiryBand.jsx'
+import ProjectsBoard, { ALLOYS, STATUS } from '../sections/projects/ProjectsBoard.jsx'
+import ServiceHeroWide from '../components/shared/ServiceHeroWide.jsx'
 import { LOCATIONS, PROJECTS } from '../data/projects.js'
 import usePageTitle from '../hooks/usePageTitle.js'
 import { useSearchParams } from 'react-router-dom'
@@ -29,7 +29,7 @@ export default function ProjectsPage() {
         // a plant's steel structure going up (its own photo: not the Services page
         // one, and none of the project cards' photos: asked for), as the whole
         // header's background like the About, Services and Global pages
-        image="/assets/industry/sinter-plant-crane-hd.jpg"
+        image="/images/industry/sinter-plant-crane-hd.jpg"
         imageAlt="Plant steel structure under erection with a mobile crane"
         focus="55% 45%"
         // only the countries (project records, commissioned and ongoing were removed: asked for)

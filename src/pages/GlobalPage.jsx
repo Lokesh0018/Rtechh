@@ -1,13 +1,13 @@
 import { useInView, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import EnquiryBand from '../components/EnquiryBand.jsx'
-import Globe3D from '../components/Globe3D.jsx'
-import { COUNTRY_CODE } from '../components/ProjectsHero.jsx'
+import EnquiryBand from '../components/shared/EnquiryBand.jsx'
+import Globe3D from '../sections/global/Globe3D.jsx'
+import { COUNTRY_CODE } from '../components/shared/ProjectsHero.jsx'
 import { LOCATIONS, PROJECTS } from '../data/projects.js'
 import { getLenis } from '../hooks/useLenis.js'
 import usePageTitle from '../hooks/usePageTitle.js'
-import './globalPage.css'
+import './GlobalPage.css'
 
 /* Global page: the header is the user's own finished picture of the office wall
    (name, map, heading and the eight country tags in it; clicking a country tag goes
@@ -94,10 +94,10 @@ export default function GlobalPage() {
           {/* laptops: the image with the words and tags 200 px further left (asked
               for: "desktop view lo left side ki"); smaller screens: where they were */}
           <picture>
-            <source media="(min-width: 1200px)" srcSet="/assets/global/global-hero-desktop-v2.webp" />
+            <source media="(min-width: 1200px)" srcSet="/images/global/global-hero-desktop.webp" />
             <img
               className="glx-pic-img"
-              src="/assets/global/global-hero-mobile-v2.webp"
+              src="/images/global/global-hero-mobile.webp"
               alt="R TECHH Prowess Private Limited — a world map on the head office wall, with our project countries"
               width="2872"
               height="1401"
