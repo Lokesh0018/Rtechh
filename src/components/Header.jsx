@@ -87,7 +87,7 @@ export default function Header() {
                   onMouseLeave={() => setDrop(null)}
                 >
                   <NavLink to={item.to} end={item.to === '/'} className="nav-link">
-                    {item.label}
+                    {titleCase(item.label)}
                     {item.to === '/contact' && <ArrowRight size={16} aria-hidden="true" />}
                   </NavLink>
                   {item.children && (
