@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { ArrowRight, ArrowUp, ArrowUpRight, Code2, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { BRAND, FOOTER, NAV, TAGLINE } from '../data/home.js'
@@ -6,6 +7,50 @@ import { getLenis } from '../hooks/useLenis.js'
 import BrandLogo from './BrandLogo.jsx'
 import { EASE } from './Reveal.jsx'
 import './siteFooter.css'
+
+// The animated construction landscape (ported from the SRV project) is a large SVG
+// scene: fetch and mount it only when the footer gets near the screen.
+const FooterAnimation = lazy(() => import('./FooterAnimation.jsx'))
+
+function useNearScreen(ref) {
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !('IntersectionObserver' in window)) {
+      setNear(true)
+      return
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        setNear(true)
+        io.disconnect()
+      },
+      { rootMargin: '800px 0px' },
+    )
+    // while a page is still loading the footer can sit in view, so only start
+    // watching once the visitor scrolls (or a few seconds after load)
+    let fallback = 0
+    const start = () => {
+      window.removeEventListener('scroll', start)
+      window.clearTimeout(fallback)
+      io.observe(el)
+    }
+    const arm = () => {
+      fallback = window.setTimeout(start, 3000)
+    }
+    window.addEventListener('scroll', start, { once: true, passive: true })
+    if (document.readyState === 'complete') arm()
+    else window.addEventListener('load', arm, { once: true })
+    return () => {
+      window.removeEventListener('scroll', start)
+      window.removeEventListener('load', arm)
+      window.clearTimeout(fallback)
+      io.disconnect()
+    }
+  }, [ref])
+  return near
+}
 
 /* Footer (2026-12-02, second pass: asked for a little less height and the earlier
    background back). The earlier left-to-right shade returns: deep navy behind the
@@ -34,6 +79,8 @@ function toTop() {
 
 export default function Footer() {
   const reduce = useReducedMotion()
+  const sceneRef = useRef(null)
+  const showScene = useNearScreen(sceneRef)
 
   return (
     <footer className="sf">
@@ -110,6 +157,18 @@ export default function Footer() {
           </motion.nav>
         </div>
 
+      </div>
+
+      {/* animated construction landscape, in its own strip above the bottom row */}
+      <div className="sf-scene" ref={sceneRef}>
+        {showScene && (
+          <Suspense fallback={null}>
+            <FooterAnimation />
+          </Suspense>
+        )}
+      </div>
+
+      <div className="frame">
         {/* bottom row */}
         <div className="sf-base">
           <p className="sf-copy">{FOOTER.copyright}</p>

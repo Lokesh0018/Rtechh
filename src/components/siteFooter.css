@@ -1,20 +1,33 @@
 /* ==========================================================================
-   Site footer (sf-*), 2026-12-02 second pass: a little shorter, on the earlier
-   left-to-right shade (navy → blue → sky blue → pale blue → peach → white).
-   Colours are the ones read off the earlier footer (footerBands.css).
+   Site footer (sf-*). 2026-12-02 third pass: one deep navy "dusk" background in
+   the site's palette (as the top bar, metrics band and closing card), so the
+   animated construction landscape at the bottom reads as a scene at dusk:
+   navy sky, a soft orange glow on the horizon, steel-blue silhouettes and the
+   brand-orange machinery. Layout unchanged.
    ========================================================================== */
 .sf {
   --sf-navy-a: #062449;
   --sf-navy-b: #0b3368;
-  --sf-ink: #0f1f33;
-  --sf-text: #2c3440;
-  --sf-muted: #4f5966;
-  --sf-blue: #0b5f9e;
-  --sf-orange: #c4560b;
+  --sf-ink: #ffffff;
+  --sf-text: #c3d3e0;
+  --sf-muted: #8fa8bc;
+  --sf-blue: #8fd2ff;
+  --sf-orange: #f5a04a;
   position: relative;
   font-family: var(--font);
   color: var(--sf-text);
-  background: linear-gradient(180deg, #d8ebfc 0%, #e0edf9 40%, #f3f7fb 100%);
+  overflow: hidden;
+  background:
+    radial-gradient(60% 80% at 100% 0%, rgba(16, 130, 204, 0.16) 0%, rgba(16, 130, 204, 0) 60%),
+    linear-gradient(180deg, #051a2b 0%, #072438 55%, #0a2f4a 100%);
+}
+/* orange → blue hairline along the top edge */
+.sf::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, #b9500a 0%, #f07a1a 25%, #1082cc 65%, #4fb3f6 100%);
 }
 .sf a {
   color: inherit;
@@ -22,7 +35,7 @@
 }
 .sf a:focus-visible,
 .sf button:focus-visible {
-  outline: 2px solid var(--sf-blue);
+  outline: 2px solid #ffffff;
   outline-offset: 3px;
   border-radius: 8px;
 }
@@ -142,7 +155,7 @@
   width: 32px;
   height: 32px;
   color: #ffffff;
-  background: var(--sf-navy-b);
+  background: linear-gradient(160deg, #1690dc 0%, #0d6fb0 100%);
   border-radius: 10px;
   transition: background-color 0.2s ease;
 }
@@ -207,7 +220,7 @@
   justify-content: space-between;
   gap: 10px 24px;
   padding-block: 12px;
-  border-top: 1px solid rgba(15, 31, 51, 0.12);
+  border-top: 1px solid rgba(150, 200, 235, 0.14);
   font-size: 0.85rem;
   color: var(--sf-muted);
 }
@@ -221,8 +234,8 @@
   gap: 8px;
   min-height: 38px;
   padding: 0 14px 0 5px;
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(11, 51, 104, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(150, 200, 235, 0.2);
   border-radius: 999px;
   transition:
     background-color 0.2s ease,
@@ -234,7 +247,7 @@
   width: 28px;
   height: 28px;
   color: #ffffff;
-  background: var(--sf-navy-b);
+  background: linear-gradient(160deg, #1690dc 0%, #0d6fb0 100%);
   border-radius: 50%;
 }
 .sf-credit-label,
@@ -260,8 +273,8 @@
     color 0.2s ease;
 }
 .sf-credit:hover {
-  background: #ffffff;
-  border-color: rgba(11, 51, 104, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(150, 200, 235, 0.4);
 }
 .sf-credit:hover .sf-credit-arrow {
   color: var(--sf-blue);
@@ -276,8 +289,8 @@
   font: inherit;
   font-weight: 600;
   color: var(--sf-ink);
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(11, 51, 104, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(150, 200, 235, 0.2);
   border-radius: 999px;
   cursor: pointer;
   transition:
@@ -285,8 +298,8 @@
     border-color 0.2s ease;
 }
 .sf-top:hover {
-  background: #ffffff;
-  border-color: rgba(11, 51, 104, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(150, 200, 235, 0.4);
 }
 .sf-top-ico {
   display: grid;
@@ -302,32 +315,8 @@
   transform: translateY(-2px);
 }
 
-/* ------------------------------------------- desktop: the left-to-right shade */
+/* ---------------------------------------------------------------- desktop */
 @media (min-width: 1100px) {
-  .sf {
-    /* the frame's left edge and width, so the navy always sits under the brand
-       column and the shade turns light in the gap before the contact column */
-    --sf-e: max(var(--gutter), (100% - 1440px) / 2);
-    --sf-w: (100% - 2 * var(--sf-e));
-    background: linear-gradient(
-      90deg,
-      var(--sf-navy-a) 0%,
-      #05234a calc(var(--sf-e) + var(--sf-w) * 0.1),
-      var(--sf-navy-b) calc(var(--sf-e) + var(--sf-w) * 0.24),
-      #1d508f calc(var(--sf-e) + var(--sf-w) * 0.275),
-      #4e84be calc(var(--sf-e) + var(--sf-w) * 0.3),
-      #96bee4 calc(var(--sf-e) + var(--sf-w) * 0.325),
-      #c8e3fb calc(var(--sf-e) + var(--sf-w) * 0.36),
-      #d8ebfc calc(var(--sf-e) + var(--sf-w) * 0.5),
-      #e0edf9 calc(var(--sf-e) + var(--sf-w) * 0.56),
-      #f0eeed calc(var(--sf-e) + var(--sf-w) * 0.63),
-      #fdefe2 calc(var(--sf-e) + var(--sf-w) * 0.7),
-      #feefdf calc(var(--sf-e) + var(--sf-w) * 0.75),
-      #fcf3ea calc(var(--sf-e) + var(--sf-w) * 0.85),
-      #f3f7fb calc(var(--sf-e) + var(--sf-w) * 0.95),
-      #eef7fe 100%
-    );
-  }
   .sf-main {
     grid-template-columns: 26% minmax(0, 1fr) minmax(0, 1.25fr);
     gap: 0;
@@ -338,13 +327,10 @@
   .sf-contact-col {
     padding-left: clamp(16px, 2.2vw, 36px);
   }
-  /* copyright sits on the navy, so it is light there */
   .sf-copy {
     width: 26%;
-    color: rgba(226, 236, 246, 0.85);
   }
   .sf-base {
-    border-top-color: rgba(15, 31, 51, 0.1);
     padding-right: 84px; /* keeps "Back to top" clear of the round WhatsApp button */
   }
 }
@@ -355,12 +341,14 @@
     grid-template-columns: 1fr 1fr;
     padding-bottom: 26px;
   }
-  /* the brand block on a full-width navy band at the top */
+  .sf-main {
+    padding-top: 34px;
+  }
   .sf-brand {
     grid-column: 1 / -1;
-    margin-inline: calc(-1 * var(--gutter));
-    padding: 30px var(--gutter) 26px;
-    background: linear-gradient(180deg, var(--sf-navy-a) 0%, var(--sf-navy-b) 100%);
+  }
+  .sf-base {
+    padding-right: 84px; /* keeps "Back to top" clear of the round WhatsApp button */
   }
   .sf-quick {
     grid-template-columns: repeat(4, minmax(0, auto));
@@ -398,5 +386,38 @@
   .sf-top,
   .sf-top-ico {
     transition: none;
+  }
+}
+
+/* ------------------------------------------- animated landscape strip
+   Holds FooterAnimation (ported from the SRV project): mountains, skyline,
+   turbines, crane, excavator and two lanes of site traffic. Its own height, so
+   it never covers footer text. */
+.sf-scene {
+  position: relative;
+  height: clamp(100px, 15vw, 140px);
+  margin-top: -6px;
+}
+/* dusk: a soft orange glow on the horizon behind the landscape */
+.sf-scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(55% 90% at 42% 100%, rgba(240, 122, 26, 0.22) 0%, rgba(240, 122, 26, 0) 70%);
+  pointer-events: none;
+}
+/* the bottom row sits on darker "ground" under the road, full width */
+.sf-scene + .frame {
+  position: relative;
+  box-shadow: 0 0 0 100vmax #04121e;
+  clip-path: inset(0 -100vmax);
+  background: #04121e;
+}
+.sf-scene + .frame .sf-base {
+  border-top: 0;
+}
+@media (max-width: 680px) {
+  .sf-scene {
+    height: 96px;
   }
 }
