@@ -424,7 +424,7 @@ export const FOOTER = {
   ],
   copyright: `© 2026 ${BRAND}. All Rights Reserved.`,
   motto: [], // removed at the client's request ("Think Ferro • Think Future")
-  credit: { label: 'Designed by', name: 'SHM', href: 'https://shmtechnologies.com' },
+  credit: { label: 'Website developed by', name: 'SHM Technologies', href: 'https://shmtechnologies.com' },
 }
 
 /* Routes that exist but are intentionally blank for now. */
