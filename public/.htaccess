@@ -26,6 +26,8 @@ AddType video/mp4 .mp4
 AddType image/webp .webp
 AddType image/avif .avif
 AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
+AddType image/x-icon .ico
 
 # Caching: the page itself is always checked for a newer version; the built
 # JavaScript/CSS (names change with every build) is kept for a year; photos, videos
