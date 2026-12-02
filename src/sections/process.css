@@ -1,0 +1,324 @@
+/* ==========================================================================
+   Our Process (home) — psx-*: steps scroll on the left, one large photo stays
+   on the right and changes with the step; the background takes a light tint
+   matched to the photo on show (set inline from PROCESS.steps[].tint).
+   ========================================================================== */
+/* one light steel-blue throughout (the colour of the "Construction & Erection" step
+   the user picked) — no longer changing with each step */
+.psx {
+  padding-block: clamp(36px, 4vw, 56px);
+  color: #41464e;
+  background: #e4ecf1;
+}
+
+/* header row: title left, intro + button right */
+.psx-head {
+  display: grid;
+  gap: 18px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+@media (min-width: 1000px) {
+  .psx-head {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: end;
+    gap: clamp(40px, 5vw, 80px);
+  }
+}
+.psx-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #0b5f9e;
+}
+.psx-label::before {
+  content: '';
+  width: 34px;
+  height: 3px;
+  background: #1082cc;
+  border-radius: 2px;
+}
+.psx-title {
+  margin-top: 12px;
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #1b1c21;
+}
+.psx-title span {
+  display: block;
+  color: #0b5f9e;
+}
+.psx-head-side p {
+  max-width: 46ch;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #41464e;
+}
+.psx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  min-height: 50px;
+  padding: 0 26px;
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #ffffff;
+  background: #1082cc;
+  border-radius: 999px;
+  transition: background 0.25s ease;
+}
+.psx-btn:hover,
+.psx-btn:focus-visible {
+  background: #2b95dc;
+}
+
+/* steps */
+.psx-grid {
+  display: grid;
+  gap: clamp(40px, 5vw, 80px);
+  align-items: start;
+}
+.psx-steps {
+  list-style: none;
+}
+.psx-cat {
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #0b5f9e;
+}
+.psx-name {
+  margin-top: 6px;
+  font-family: var(--font-head);
+  font-size: clamp(1.2rem, 2vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #1b1c21;
+}
+.psx-text {
+  max-width: 52ch;
+  margin-top: 10px;
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: #41464e;
+}
+
+/* every screen size works the same way (asked for: phones like the laptop): the
+   steps scroll, the photo stays in place and changes to the step being read, the
+   step being read is full strength with a blue line beside it, the others faded */
+.psx-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 18vh;
+  padding: 14px 0 14px 28px;
+  border-left: 2px solid rgba(27, 28, 33, 0.12);
+}
+.psx-step:first-child {
+  justify-content: flex-start;
+  padding-top: 0;
+}
+.psx-step::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #1082cc;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 0.6s ease;
+}
+.psx-step.is-on::before {
+  transform: scaleY(1);
+}
+.psx-step > * {
+  opacity: 0.3;
+  transition: opacity 0.5s ease;
+}
+.psx-step.is-on > * {
+  opacity: 1;
+}
+
+.psx-media {
+  display: block;
+  position: sticky;
+  z-index: 2;
+}
+/* one fixed frame: every photo is the same size and fills it */
+.psx-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  max-height: calc(100svh - var(--header-h) - 120px);
+  overflow: hidden;
+  border: 6px solid #ffffff;
+  border-radius: 18px;
+  background: #cfd6dc;
+  box-shadow: 0 40px 70px -40px rgba(20, 21, 25, 0.55);
+}
+.psx-shot {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.psx-shot.is-on {
+  opacity: 1;
+}
+.psx-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.psx-shot.is-on img {
+  transform: scale(1);
+}
+.psx-bar {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 14px;
+}
+.psx-bar span {
+  height: 4px;
+  background: rgba(27, 28, 33, 0.12);
+  border-radius: 2px;
+  transition: background 0.4s ease;
+}
+.psx-bar span.is-done {
+  background: #1082cc;
+}
+/* the current step's words under the photo: phones only */
+.psx-nows {
+  display: none;
+}
+
+/* desktop: steps on the left, the photo on the right */
+@media (min-width: 1000px) {
+  .psx-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+  .psx-text {
+    max-width: 64ch;
+  }
+  .psx-media {
+    top: calc(var(--header-h) + 40px);
+  }
+}
+/* phones and tablets (asked for, 2026-11-25): a white ground; one photo with the
+   progress line and its step's words under it. The photos stand side by side and
+   slide sideways — by themselves every few seconds (Process.jsx) or with a swipe.
+   Nothing is pinned to the screen any more: the earlier version kept the card in
+   place while the page scrolled, which left white under short texts and cut long
+   ones. (Before: backups/process-phone-sticky-2026-11-25.) */
+@media (max-width: 999px) {
+  .psx {
+    background: #ffffff;
+  }
+  .psx-head {
+    margin-bottom: 18px;
+  }
+  .psx-grid {
+    display: block;
+  }
+  /* the steps list is read by screen readers only here (the card shows the words) */
+  .psx-steps {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .psx-media {
+    position: static;
+  }
+  .psx-frame {
+    aspect-ratio: 4 / 3;
+    max-height: none;
+    border-width: 4px;
+    border-radius: 14px;
+    box-shadow: 0 24px 40px -28px rgba(20, 21, 25, 0.55);
+    touch-action: pan-y; /* up/down still scrolls the page; sideways swipes the photos */
+  }
+  /* side by side: each photo sits --o places from the one on show and slides when
+     that changes; only the one on show and its two neighbours are animated (the
+     others change places out of sight) */
+  .psx-shot,
+  .psx-shot.is-on {
+    opacity: 1;
+    transform: translateX(calc(var(--o) * 100%));
+    transition: none;
+  }
+  .psx-shot.is-near {
+    transition: transform 0.38s cubic-bezier(0.22, 0.61, 0.36, 1); /* was 0.65s: asked for faster */
+  }
+  .psx-shot img,
+  .psx-shot.is-on img {
+    transform: none;
+    transition: none;
+  }
+  .psx-bar {
+    margin-top: 12px;
+  }
+  /* the words: all eight in the same place, only the current one showing, so the
+     block is always as tall as the longest and nothing under it moves */
+  .psx-nows {
+    display: grid;
+    margin-top: 16px;
+  }
+  .psx-now {
+    grid-area: 1 / 1;
+    padding-left: 16px;
+    border-left: 2px solid #1082cc;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.35s ease,
+      visibility 0s linear 0.35s;
+  }
+  .psx-now.is-on {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.25s ease 0.08s,
+      visibility 0s;
+  }
+  .psx-now .psx-text {
+    margin-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psx-shot img,
+  .psx-shot.is-on img {
+    transform: none;
+    transition: none;
+  }
+  .psx-shot {
+    transition: opacity 0.3s linear;
+  }
+  .psx-step::before {
+    transition: none;
+  }
+}

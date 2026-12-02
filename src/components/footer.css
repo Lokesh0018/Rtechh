@@ -1,0 +1,971 @@
+/* ==========================================================================
+   Footer — compact, with a furnace rail, a slow watermark gear and molten light
+   flowing through the motto. Brand colours only:
+   navy #141519 · graphite · silver #A8B5C4 · white #F5F7FA · cyan #1082cc ·
+   orange #F59A23 · border #3b3d45
+   ========================================================================== */
+.footer.fz {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: clamp(40px, 4.5vw, 64px);
+  color: #a8b5c4;
+  /* steel-blue control-room tone, distinct from the navy sections above, lit from the floor */
+  background:
+    radial-gradient(70% 90% at 50% 130%, rgba(11, 95, 158, 0.42), rgba(11, 95, 158, 0) 70%),
+    radial-gradient(40% 60% at 90% 110%, rgba(245, 154, 35, 0.12), rgba(245, 154, 35, 0) 70%),
+    linear-gradient(180deg, #22232a 0%, #1b1c21 50%, #141519 100%);
+  box-shadow: 0 -24px 48px -24px rgba(0, 0, 0, 0.7);
+}
+.footer.fz::before {
+  display: none;
+}
+
+/* ---------------------------------------------------------- furnace rail */
+.fz-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(16, 130, 204, 0), rgba(16, 130, 204, 0.55) 20%, rgba(168, 181, 196, 0.35) 50%, rgba(245, 154, 35, 0.55) 80%, rgba(245, 154, 35, 0));
+}
+.fz-spark {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 120px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(245, 154, 35, 0), #f59a23 70%, #fff3dc);
+  box-shadow: 0 0 14px 3px rgba(245, 154, 35, 0.6);
+  animation: fz-run 7s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+@keyframes fz-run {
+  0% {
+    transform: translateX(-140px);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100vw);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------ background */
+.fz-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.fz-bg > * {
+  position: absolute;
+}
+.fz-grid {
+  inset: 0;
+  background:
+    linear-gradient(rgba(16, 130, 204, 0.05) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(16, 130, 204, 0.05) 1px, transparent 1px) 0 0 / 48px 48px;
+  -webkit-mask-image: radial-gradient(70% 90% at 50% 0%, #000 0%, transparent 85%);
+  mask-image: radial-gradient(70% 90% at 50% 0%, #000 0%, transparent 85%);
+}
+.fz-glow-a {
+  left: -10%;
+  top: -40%;
+  width: 50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 130, 204, 0.14), rgba(16, 130, 204, 0) 65%);
+}
+.fz-glow-b {
+  right: -10%;
+  bottom: -50%;
+  width: 50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 154, 35, 0.12), rgba(245, 154, 35, 0) 65%);
+}
+/* 3D scene canvas (fades in once three.js has built the first frame) */
+.fz-scene {
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+  /* full strength at the edges, softer behind the text columns */
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.45) 12%, rgba(0, 0, 0, 0.3) 30%, rgba(0, 0, 0, 0.3) 70%, rgba(0, 0, 0, 0.5) 86%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.45) 12%, rgba(0, 0, 0, 0.3) 30%, rgba(0, 0, 0, 0.3) 70%, rgba(0, 0, 0, 0.5) 86%, #000 100%);
+}
+.fz-scene.is-ready {
+  opacity: 0.85;
+}
+@media (max-width: 759px) {
+  .fz-scene.is-ready {
+    opacity: 0.55;
+  }
+}
+.fz-scene .fz-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* readability veil: deepest behind the text columns, opening toward the edges */
+.fz-veil {
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(27, 28, 34, 0.55) 0%, rgba(27, 28, 34, 0) 26%),
+    radial-gradient(50% 75% at 45% 42%, rgba(24, 25, 30, 0.62), rgba(24, 25, 30, 0) 100%);
+}
+/* slow-turning watermark gear */
+.fz-gear {
+  right: -90px;
+  top: 50%;
+  width: 420px;
+  height: 420px;
+  margin-top: -210px;
+  fill: none;
+  stroke: rgba(168, 181, 196, 0.08);
+  stroke-width: 1.2;
+  animation: fz-turn 80s linear infinite;
+}
+.fz-gear path {
+  fill: rgba(168, 181, 196, 0.02);
+}
+@keyframes fz-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --------------------------------------------------------------- columns */
+.fz-grid-cols {
+  position: relative;
+  display: grid;
+  gap: 32px;
+}
+@media (min-width: 760px) {
+  .fz-grid-cols {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+@media (min-width: 1100px) {
+  .fz-grid-cols {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(32px, 4vw, 64px);
+  }
+}
+.fz-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+.fz-name {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #f5f7fa;
+}
+.fz-tag {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #a8b5c4;
+}
+.fz-summary {
+  max-width: 46ch;
+  margin-top: 14px;
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: #8f9cab;
+}
+.fz-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #f5f7fa;
+}
+.fz-h::before {
+  content: '';
+  width: 20px;
+  height: 2px;
+  background: #f59a23;
+}
+
+/* contact */
+.fz-contact {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  list-style: none;
+}
+.fz-contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #c9cdd2;
+}
+.fz-ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: #1082cc;
+  background: rgba(16, 130, 204, 0.08);
+  border: 1px solid rgba(16, 130, 204, 0.3);
+  transition:
+    background 0.35s var(--ease),
+    color 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+.fz-contact li:hover .fz-ico {
+  color: #08121e;
+  background: #1082cc;
+  box-shadow: 0 0 16px rgba(16, 130, 204, 0.5);
+}
+.fz-contact a,
+.fz-contact address {
+  padding-top: 4px;
+  font-style: normal;
+  color: inherit;
+  text-decoration: none;
+}
+.fz-contact a:hover {
+  color: #ffffff;
+}
+.fz-phones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+}
+
+/* navigation */
+.fz-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 18px;
+  margin-top: 14px;
+  list-style: none;
+}
+.fz-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: 3px 0;
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  color: #a8b5c4;
+  text-decoration: none;
+  transition: color 0.3s var(--ease);
+}
+.fz-links a svg {
+  width: 0;
+  opacity: 0;
+  color: #1082cc;
+  transition:
+    width 0.35s var(--ease),
+    opacity 0.35s var(--ease),
+    margin 0.35s var(--ease);
+}
+.fz-links a:hover,
+.fz-links a:focus-visible {
+  color: #ffffff;
+}
+.fz-links a:hover svg,
+.fz-links a:focus-visible svg {
+  width: 13px;
+  margin-right: 6px;
+  opacity: 1;
+}
+
+/* ----------------------------------------------------------------- motto */
+.fz-motto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px clamp(14px, 2vw, 28px);
+  margin-top: clamp(28px, 3.5vw, 44px);
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 4.4vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.fz-motto-word {
+  position: relative;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(168, 181, 196, 0.35);
+  white-space: nowrap;
+}
+/* molten light flowing through the outline letters */
+.fz-motto-word::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  -webkit-text-stroke: 0;
+  background: linear-gradient(100deg, rgba(245, 154, 35, 0) 35%, #ffd08a 46%, #f59a23 52%, rgba(245, 154, 35, 0) 64%);
+  background-size: 300% 100%;
+  background-position: 120% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: fz-pour 6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+.fz-motto-word.is-late::after {
+  animation-delay: 1.1s;
+}
+@keyframes fz-pour {
+  0% {
+    background-position: 120% 0;
+  }
+  45%,
+  100% {
+    background-position: -20% 0;
+  }
+}
+.fz-motto-dot {
+  width: 0.2em;
+  height: 0.2em;
+  border-radius: 50%;
+  background: #f59a23;
+  box-shadow: 0 0 14px rgba(245, 154, 35, 0.8);
+  animation: fz-dot 3s ease-in-out infinite;
+}
+@keyframes fz-dot {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+/* ------------------------------------------------------------------ base */
+.fz-base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: clamp(22px, 3vw, 34px);
+  padding-block: 16px 20px;
+  border-top: 1px solid rgba(59, 61, 69, 0.55);
+  font-family: var(--font);
+  font-size: 0.75rem;
+  color: #8f9cab;
+}
+.fz-base-tag {
+  margin-left: 10px;
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #6b7a8b;
+}
+.fz-base a {
+  font-weight: 800;
+  color: #f5f7fa;
+  text-decoration: none;
+}
+.fz-base a:hover {
+  color: #1082cc;
+}
+.fz-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  font-family: var(--font);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #f5f7fa;
+  background: rgba(33, 34, 40, 0.8);
+  border: 1px solid rgba(59, 61, 69, 0.9);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.35s var(--ease);
+}
+.fz-top-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #08121e;
+  background: #1082cc;
+  transition: transform 0.35s var(--ease);
+}
+.fz-top-ring::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(16, 130, 204, 0.6);
+  animation: fz-ping 2.2s ease-out infinite;
+}
+@keyframes fz-ping {
+  from {
+    opacity: 0.9;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+.fz-top:hover {
+  border-color: #1082cc;
+}
+.fz-top:hover .fz-top-ring {
+  transform: translateY(-2px);
+}
+/* keep clear of the floating WhatsApp button */
+@media (max-width: 759px) {
+  .fz-base {
+    padding-bottom: 84px;
+  }
+}
+@media (min-width: 760px) {
+  .fz-base {
+    padding-right: 84px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fz-spark,
+  .fz-gear,
+  .fz-motto-word::after,
+  .fz-motto-dot,
+  .fz-top-ring::after {
+    animation: none;
+  }
+  .fz-spark,
+  .fz-motto-word::after {
+    display: none;
+  }
+}
+
+/* ---- contrast on the steel-blue footer: bright silver text with a soft dark halo ---- */
+.fz-grid-cols,
+.fz-base {
+  text-shadow: 0 1px 10px rgba(4, 10, 20, 0.75);
+}
+.fz-tag {
+  color: #d5dee8;
+}
+.fz-summary {
+  color: #d5dee8;
+}
+.fz-contact li {
+  color: #f5f7fa;
+}
+.fz-links a {
+  color: #e2e7eb;
+}
+.fz-links a:hover,
+.fz-links a:focus-visible {
+  color: #ffffff;
+}
+.fz-base {
+  color: #d5dee8;
+  border-top-color: rgba(168, 181, 196, 0.25);
+}
+.fz-base-tag {
+  color: #a8b5c4;
+}
+.fz-ico {
+  background: rgba(16, 130, 204, 0.16);
+  border-color: rgba(16, 130, 204, 0.5);
+  color: #5aaee6;
+}
+/* ---------------------------------------------------------------------------
+   Footer, larger and on the same dark steel as the header bar: one flat
+   background, one accent colour (blue), roomier spacing and bigger type.
+   --------------------------------------------------------------------------- */
+.footer.fz {
+  padding-top: clamp(56px, 6vw, 92px);
+  background: #17181d;
+  box-shadow: none;
+  border-top: 1px solid rgba(168, 181, 196, 0.12);
+}
+.fz-glow-a,
+.fz-glow-b,
+.fz-spark {
+  display: none;
+}
+.fz-rail {
+  background: linear-gradient(90deg, rgba(16, 130, 204, 0), rgba(16, 130, 204, 0.5) 50%, rgba(16, 130, 204, 0));
+}
+.fz-name {
+  font-size: 1.6rem;
+}
+.fz-tag {
+  font-size: 0.625rem;
+}
+.fz-summary {
+  margin-top: 18px;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+.fz-h {
+  font-size: 0.75rem;
+}
+.fz-h::before {
+  background: #1082cc;
+}
+.fz-contact {
+  gap: 14px;
+  margin-top: 18px;
+}
+.fz-contact li {
+  font-size: 0.9375rem;
+}
+.fz-ico {
+  width: 32px;
+  height: 32px;
+}
+.fz-links {
+  gap: 10px 22px;
+  margin-top: 18px;
+}
+.fz-links a {
+  font-size: 0.9375rem;
+}
+.fz-base {
+  margin-top: clamp(32px, 4vw, 52px);
+  padding-block: 22px 26px;
+  font-size: 0.8125rem;
+}
+@media (min-width: 1100px) {
+  .fz-grid-cols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+}
+
+/* warm light from the bottom edge, and furnace sparks rising through the footer */
+.footer.fz {
+  background:
+    radial-gradient(60% 55% at 50% 118%, rgba(245, 154, 35, 0.16), rgba(245, 154, 35, 0) 70%),
+    #17181d;
+}
+.fz-embers {
+  inset: 0;
+  overflow: hidden;
+}
+.fz-embers i {
+  position: absolute;
+  bottom: -10px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #ffc46b;
+  box-shadow:
+    0 0 6px 2px rgba(245, 154, 35, 0.65),
+    0 0 14px 4px rgba(245, 154, 35, 0.22);
+  opacity: 0;
+  animation: fz-rise var(--d) linear var(--t) infinite;
+}
+@keyframes fz-rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(var(--dx), -540px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fz-embers {
+    display: none;
+  }
+}
+.fz-tag {
+  white-space: nowrap;
+}
+@media (min-width: 1100px) {
+  .fz-grid-cols {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   White footer: dark text, blue accents, the orange sparks still rising from the
+   warm bottom edge, and small blue dots drifting down from the top.
+   --------------------------------------------------------------------------- */
+.footer.fz {
+  color: #4b5058;
+  background:
+    radial-gradient(60% 55% at 50% 118%, rgba(245, 154, 35, 0.14), rgba(245, 154, 35, 0) 70%),
+    #ffffff;
+  border-top: 1px solid rgba(27, 28, 33, 0.08);
+}
+.fz-name {
+  color: #1b1c21;
+}
+.fz-tag {
+  color: #6b7380;
+}
+.fz-summary {
+  color: #4b5058;
+}
+.fz-h {
+  color: #1b1c21;
+}
+.fz-contact li {
+  color: #41464e;
+}
+.fz-contact a:hover {
+  color: #0b5f9e;
+}
+.fz-ico {
+  color: #1082cc;
+  background: rgba(16, 130, 204, 0.08);
+  border-color: rgba(16, 130, 204, 0.3);
+}
+.fz-contact li:hover .fz-ico {
+  color: #ffffff;
+  background: #1082cc;
+}
+.fz-links a {
+  color: #41464e;
+}
+.fz-links a:hover,
+.fz-links a:focus-visible {
+  color: #0b5f9e;
+}
+.fz-base {
+  color: #6b7380;
+  border-top-color: rgba(27, 28, 33, 0.1);
+}
+.fz-base-tag {
+  color: #8a929b;
+}
+.fz-base a {
+  color: #1b1c21;
+}
+/* sparks read on white: a deeper orange with a softer glow */
+.fz-embers i {
+  background: #f59a23;
+  box-shadow:
+    0 0 6px 2px rgba(245, 154, 35, 0.45),
+    0 0 12px 3px rgba(245, 154, 35, 0.18);
+}
+.fz-dust {
+  inset: 0;
+  overflow: hidden;
+}
+.fz-dust i {
+  position: absolute;
+  top: -8px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: rgba(11, 95, 158, 0.38);
+  opacity: 0;
+  animation: fz-fall var(--d) linear var(--t) infinite;
+}
+@keyframes fz-fall {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(var(--dx), 540px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fz-dust {
+    display: none;
+  }
+}
+/* on white the dark halo behind the text is not needed */
+.fz-grid-cols,
+.fz-base {
+  text-shadow: none;
+}
+/* stronger text on white so nothing washes out */
+.fz-name,
+.fz-h {
+  color: #14161a;
+}
+.fz-tag {
+  color: #3d424a;
+}
+.fz-summary {
+  color: #2e333a;
+}
+.fz-contact li,
+.fz-links a {
+  font-weight: 500;
+  color: #1f2328;
+}
+.fz-base {
+  color: #3d424a;
+  border-top-color: rgba(27, 28, 33, 0.14);
+}
+.fz-base-tag {
+  color: #5c636d;
+}
+.fz-credit {
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  color: #3d424a;
+}
+.fz-credit strong {
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #0b5f9e;
+}
+/* "SHM" opens the SHM Technologies website */
+.fz-credit a {
+  text-decoration: none;
+}
+.fz-credit a:hover strong,
+.fz-credit a:focus-visible strong {
+  color: #1082cc;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.fz-credit a:focus-visible {
+  outline: 2px solid #1082cc;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+/* tighter top space, like the sections above */
+.footer.fz {
+  padding-top: clamp(40px, 4.5vw, 64px);
+}
+
+/* ---------------------------------------------------------------------------
+   Header-bar colours, mirrored so the logo keeps its place on the left: deep
+   navy behind the logo and the brand text, fading into a light blue that runs
+   to the right edge, where the contact details and links are. Narrow screens
+   stack the columns, so there the background stays light and the logo sits
+   on its own navy tile instead.
+   --------------------------------------------------------------------------- */
+.footer.fz {
+  --fz-brand: 380px; /* width of the brand column on wide screens */
+  /* narrow screens: light blue fading to white */
+  background: linear-gradient(180deg, #d6e6f5 0%, #eef5fb 60%, #ffffff 100%);
+}
+/* below the wide layout the brand column is narrow: let the tagline wrap */
+@media (max-width: 1199px) {
+  .fz-tag {
+    white-space: normal;
+  }
+}
+/* narrow screens: the logo on a navy tile */
+.fz-logo-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  padding: 8px 10px;
+  background: linear-gradient(145deg, #2a5f93 0%, #163f6b 100%);
+  border-radius: 14px;
+  box-shadow: 0 12px 24px -14px rgba(8, 30, 56, 0.8);
+}
+@media (min-width: 1200px) {
+  .footer.fz {
+    /* where the brand column starts: the frame's left edge */
+    --fz-e: max(var(--gutter), (100% - 1440px) / 2);
+    background: linear-gradient(
+      90deg,
+      #163f6b 0%,
+      #1b4a7c calc(var(--fz-e) + 160px),
+      #24578b calc(var(--fz-e) + var(--fz-brand) - 10px),
+      /* an eased blend (smoothstep) in the gap after the brand column, so the join
+         is soft and the light blue is fully there before the contact column */
+      #366696 calc(var(--fz-e) + var(--fz-brand) + 14px),
+      #6289b0 calc(var(--fz-e) + var(--fz-brand) + 38px),
+      #95b2cf calc(var(--fz-e) + var(--fz-brand) + 62px),
+      #c1d5e9 calc(var(--fz-e) + var(--fz-brand) + 86px),
+      #d3e4f4 calc(var(--fz-e) + var(--fz-brand) + 110px),
+      /* light blue across the contact column, then fading to white on the right */
+      #dbe9f6 62%,
+      #f1f7fc 82%,
+      #ffffff 100%
+    );
+  }
+  /* the brand track is the brand column plus 72px of room after it: the blue
+     blends into light blue in that room, so the contact column starts on light blue */
+  .fz-grid-cols {
+    grid-template-columns: calc(var(--fz-brand) + 72px) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .fz-brand {
+    padding-right: 72px;
+  }
+  /* on the navy the logo needs no tile, and the brand text turns light */
+  .fz-logo-mark {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .fz-name {
+    color: #ffffff;
+  }
+  .fz-tag {
+    color: #b9d3ea;
+  }
+  .fz-summary {
+    color: rgba(226, 236, 246, 0.9);
+  }
+  /* bottom row: the copyright sits on the navy (light text); the tagline is
+     already in the brand column, so it is not repeated here */
+  .fz-base > p:first-child {
+    color: rgba(226, 236, 246, 0.88);
+  }
+  .fz-base-tag {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Dark · light · orange · white (asked). Wide screens: dark charcoal (the header's
+   colour) behind the logo and brand text, blending into light steel across the
+   contact column and on to white at the right edge; orange for the accents
+   (heading lines, contact icons, link arrows, hovers, the top line, SHM).
+   Narrow screens: the brand sits on a dark band across the top, the contact
+   details and links on light steel fading to white below.
+   (Previous navy/light-blue version: backups/footer_2026-11-14.css)
+   --------------------------------------------------------------------------- */
+.footer.fz {
+  background: linear-gradient(180deg, #e9edf1 0%, #f3f5f7 55%, #ffffff 100%);
+  border-top: 0;
+}
+.fz-rail {
+  background: linear-gradient(90deg, rgba(245, 154, 35, 0), #f59a23 30%, #f59a23 70%, rgba(245, 154, 35, 0));
+}
+.fz-h::before {
+  background: #f59a23;
+}
+.fz-ico {
+  color: #d97a0c;
+  background: rgba(245, 154, 35, 0.1);
+  border-color: rgba(245, 154, 35, 0.38);
+}
+.fz-contact li:hover .fz-ico {
+  color: #ffffff;
+  background: #f59a23;
+  box-shadow: 0 6px 14px -6px rgba(217, 122, 12, 0.6);
+}
+.fz-contact a:hover,
+.fz-links a:hover,
+.fz-links a:focus-visible {
+  color: #c45c0a;
+}
+.fz-links a svg {
+  color: #e0861a;
+}
+.fz-credit strong {
+  color: #c45c0a;
+}
+.fz-credit a:hover strong,
+.fz-credit a:focus-visible strong {
+  color: #e0861a;
+}
+.fz-credit a:focus-visible {
+  outline-color: #e0861a;
+}
+/* the falling dots: soft steel grey instead of blue */
+.fz-dust i {
+  background: rgba(61, 66, 74, 0.28);
+}
+
+/* narrow screens: the brand on a dark band across the top */
+@media (max-width: 1199px) {
+  .fz-brand {
+    margin-top: calc(-1 * clamp(40px, 4.5vw, 64px));
+    margin-inline: calc(-1 * var(--gutter));
+    padding: clamp(28px, 4vw, 44px) var(--gutter);
+    background: linear-gradient(160deg, #23262d 0%, #17181d 100%);
+    border-bottom: 3px solid #f59a23;
+  }
+  .fz-logo-mark {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .fz-name {
+    color: #ffffff;
+  }
+  .fz-tag {
+    color: #f5b25a;
+  }
+  .fz-summary {
+    color: rgba(232, 235, 239, 0.86);
+  }
+}
+/* two columns here: the dark band spans both */
+@media (min-width: 760px) and (max-width: 1199px) {
+  .fz-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1200px) {
+  .footer.fz {
+    background: linear-gradient(
+      90deg,
+      #17181d 0%,
+      #1c1e23 calc(var(--fz-e) + 160px),
+      #22252b calc(var(--fz-e) + var(--fz-brand) - 10px),
+      /* an eased blend in the gap after the brand column, dark into light steel */
+      #3a3e46 calc(var(--fz-e) + var(--fz-brand) + 14px),
+      #6c727b calc(var(--fz-e) + var(--fz-brand) + 38px),
+      #a6acb4 calc(var(--fz-e) + var(--fz-brand) + 62px),
+      #d2d7dc calc(var(--fz-e) + var(--fz-brand) + 86px),
+      #e2e6ea calc(var(--fz-e) + var(--fz-brand) + 110px),
+      /* light steel across the contact column, then white on the right */
+      #e7ebee 62%,
+      #f4f6f8 82%,
+      #ffffff 100%
+    );
+  }
+  .fz-tag {
+    color: #f5b25a;
+  }
+  .fz-summary {
+    color: rgba(232, 235, 239, 0.86);
+  }
+  .fz-base > p:first-child {
+    color: rgba(232, 235, 239, 0.8);
+  }
+}

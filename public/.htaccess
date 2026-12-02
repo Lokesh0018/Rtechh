@@ -1,0 +1,44 @@
+# R TECHH website on Hostinger (Apache / LiteSpeed): upload the contents of the
+# build (dist) into public_html. This file is copied into every build from public/.
+
+Options -MultiViews
+DirectoryIndex index.html
+
+# Page addresses (/about, /global, /services/...) are handled by the React app:
+# anything that is not a real file or folder is answered with index.html, so a page
+# can be refreshed or opened from a link without a 404.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# Compression for text files
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+# Video and modern image types
+AddType video/mp4 .mp4
+AddType image/webp .webp
+AddType image/avif .avif
+AddType font/woff2 .woff2
+
+# Caching: the page itself is always checked for a newer version; the built
+# JavaScript/CSS (names change with every build) is kept for a year; photos, videos
+# and fonts for a week (their names do not change, so a replaced photo shows up
+# within a week at most — or at once if it is given a new name).
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(jpg|jpeg|png|webp|avif|svg|gif|ico|mp4|woff2)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>

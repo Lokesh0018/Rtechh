@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Menu dropdown (desktop, Services and Projects): a white rounded card under the
+   menu word — one row per link, a grey symbol and the name; the current page and
+   the row under the pointer in soft orange.
+   ========================================================================== */
+.ndd {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -8px;
+  z-index: 5;
+  min-width: 240px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow:
+    0 22px 44px -16px rgba(15, 23, 42, 0.32),
+    0 2px 6px rgba(15, 23, 42, 0.06);
+}
+/* invisible bridge over the gap between the menu word and the card, so moving the
+   mouse down to the card doesn't close it */
+.ndd::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  height: 16px;
+}
+.ndd li + li {
+  margin-top: 2px;
+}
+.ndd a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: #4b5563;
+  text-decoration: none;
+  border-radius: 10px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.ndd svg {
+  flex: none;
+  color: #6b7280;
+  transition: color 0.2s ease;
+}
+.ndd a:hover,
+.ndd a:focus-visible,
+.ndd a.is-current {
+  color: #ea580c;
+  background: #fde9dd;
+}
+.ndd a:hover svg,
+.ndd a:focus-visible svg,
+.ndd a.is-current svg {
+  color: #ea580c;
+}
+.ndd a:focus-visible {
+  outline: 2px solid rgba(234, 88, 12, 0.45);
+  outline-offset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ndd a,
+  .ndd svg {
+    transition: none;
+  }
+}

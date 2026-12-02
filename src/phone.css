@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Phone fixes (screens under 640px). Loaded after everything else; `:root` in
+   front of each selector makes these win over the component stylesheets.
+   1. Small capital-letter labels were 9–10px on phones; they become 11px so they
+      can be read (still small labels).
+   2. Project cards are a little more compact, so the long project list scrolls
+      less on a phone.
+   ========================================================================== */
+@media (max-width: 639px) {
+  /* 1. readable small labels */
+  :root .fz-tag,
+  :root .fz-base-tag,
+  :root .fpx-status,
+  :root .ahx-stat dt,
+  :root .apx-card-tag,
+  :root .svx-feature-tag,
+  :root .svx-thumb-tag,
+  :root .pj2-status-pill,
+  :root .sd-rp-status,
+  :root .pd2-nav-link em,
+  :root .gfx-tag,
+  :root .glx-stats dt,
+  :root .glx-regions-head,
+  :root .glx-region-codes abbr,
+  :root .gpx-pin-label,
+  :root .glx-region,
+  :root .glx-label,
+  :root .ct-card-label {
+    font-size: 0.6875rem;
+  }
+
+  /* 2. compact project cards */
+  :root .pjx-grid {
+    gap: 10px;
+  }
+  :root .prc {
+    padding: 14px 16px 16px;
+  }
+  :root .prc-cap {
+    margin-top: 8px;
+    font-size: 1.25rem;
+  }
+  :root .prc-client {
+    margin-top: 6px;
+    font-size: 0.875rem;
+  }
+  :root .prc-place {
+    margin: 2px 0 10px;
+  }
+  :root .prc-scope {
+    padding-top: 9px;
+  }
+}

@@ -1,0 +1,217 @@
+/* ==========================================================================
+   Featured projects (home) — fpx-*: light blue-grey section, centred heading,
+   a sliding row of tall photo cards with a white capacity badge and a dark
+   glass panel for the client, alloy and location.
+   ========================================================================== */
+.fpx {
+  padding-block: clamp(36px, 4vw, 56px);
+  overflow: hidden;
+  color: #41464e;
+  background: #edf2f7;
+}
+
+/* heading */
+.fpx-head {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+  text-align: center;
+}
+.fpx-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  font-family: var(--font);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #0b5f9e;
+  background: #ffffff;
+  border: 1px solid rgba(16, 130, 204, 0.2);
+  border-radius: 999px;
+  box-shadow: 0 8px 16px -12px rgba(16, 130, 204, 0.6);
+}
+.fpx-pill span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1082cc;
+}
+.fpx-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #1b1c21;
+}
+.fpx-title span {
+  position: relative;
+  display: inline-block;
+  color: #0b5f9e;
+}
+.fpx-title span::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: -6px;
+  height: 4px;
+  background: #1082cc;
+  border-radius: 2px;
+}
+
+/* the row glides left forever; the list is drawn twice, so moving it by half its
+   width (plus half a gap) lands exactly where it started */
+/* (no fade at the left and right ends — removed on request) */
+.fpx-marquee {
+  overflow: hidden;
+}
+.fpx-row {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  padding: 10px 0 24px;
+  list-style: none;
+  animation: fpx-glide 48s linear infinite;
+}
+.fpx-marquee:hover .fpx-row,
+.fpx-marquee:focus-within .fpx-row {
+  animation-play-state: paused;
+}
+@keyframes fpx-glide {
+  to {
+    transform: translateX(calc(-50% - 9px));
+  }
+}
+.fpx-card {
+  display: flex;
+  flex: 0 0 clamp(240px, 21vw, 290px);
+}
+.fpx-card > .fpx-link {
+  flex: 1;
+}
+/* photo on top, dark panel below it: the photo is never covered or cropped */
+.fpx-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-decoration: none;
+  background: #0b2440;
+  border-radius: 16px;
+  box-shadow: 0 22px 36px -26px rgba(20, 21, 25, 0.6);
+  transition: transform 0.35s ease;
+}
+.fpx-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0f3254;
+}
+.fpx-photo img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.fpx-link:hover,
+.fpx-link:focus-visible {
+  transform: translateY(-4px);
+}
+.fpx-link:hover img,
+.fpx-link:focus-visible img {
+  transform: scale(1.05);
+}
+.fpx-status {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  font-family: var(--font);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+  background: rgba(11, 95, 158, 0.88);
+  border-radius: 999px;
+}
+.fpx-status span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+/* dark glass panel along the bottom, with the capacity badge on its top edge */
+.fpx-panel {
+  position: relative;
+  display: grid;
+  flex: 1;
+  align-content: start;
+  justify-items: center;
+  gap: 6px;
+  min-height: 116px;
+  padding: 28px 16px 18px;
+  text-align: center;
+  background: linear-gradient(180deg, #0f3254, #0b2440);
+}
+.fpx-badge {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  padding: 7px 14px;
+  font-family: var(--font-head);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #1b1c21;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px -10px rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, -50%);
+}
+.fpx-name {
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+}
+.fpx-meta {
+  font-family: var(--font);
+  font-size: 0.75rem;
+  color: #c9d6e2;
+}
+
+/* reduced motion: the row stays still and scrolls sideways; the copy is hidden */
+@media (prefers-reduced-motion: reduce) {
+  .fpx-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .fpx-row {
+    animation: none;
+    padding-inline: max(var(--gutter), calc((100vw - 1440px) / 2));
+  }
+  .fpx-card[aria-hidden='true'] {
+    display: none;
+  }
+  .fpx-link,
+  .fpx-link img {
+    transition: none;
+  }
+  .fpx-link:hover,
+  .fpx-link:hover img {
+    transform: none;
+  }
+}

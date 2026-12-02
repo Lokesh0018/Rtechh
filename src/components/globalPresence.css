@@ -1,0 +1,543 @@
+/* ==========================================================================
+   International footprint (gpx-*): deep navy, a dotted world map with the
+   countries pinned at their real coordinates and arcs from Visakhapatnam,
+   a dossier for the selected country and the full country list.
+   ========================================================================== */
+.gpx {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(44px, 5.5vw, 80px);
+  color: #c9cdd2;
+  background: linear-gradient(170deg, #1c1d23 0%, #17181d 55%, #141519 100%);
+  scroll-margin-top: 60px;
+}
+.gpx-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(45% 55% at 38% 62%, rgba(16, 130, 204, 0.12), rgba(16, 130, 204, 0) 70%),
+    radial-gradient(30% 40% at 100% 100%, rgba(245, 154, 35, 0.1), rgba(245, 154, 35, 0) 70%),
+    linear-gradient(rgba(16, 130, 204, 0.04) 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(90deg, rgba(16, 130, 204, 0.04) 1px, transparent 1px) 0 0 / 80px 80px;
+}
+.pg-projects .gpx .label {
+  color: #8cc4ec;
+}
+.gpx-head {
+  display: grid;
+  gap: 20px;
+  align-items: end;
+}
+@media (min-width: 900px) {
+  .gpx-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 40px;
+  }
+}
+.gpx-title {
+  margin-top: 12px;
+  font-family: var(--font-head);
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #f5f7fa;
+}
+.gpx-title .split-word.is-accent {
+  color: #f59a23;
+}
+.gpx-text {
+  max-width: 70ch;
+  margin-top: 12px;
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: #c9cdd2;
+}
+.gpx-stats {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+}
+.gpx-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  min-width: 118px;
+  padding: 12px 16px;
+  background: rgba(33, 34, 40, 0.7);
+  border: 1px solid #3b3d45;
+  border-top: 2px solid #1082cc;
+}
+.gpx-stats > div + div {
+  border-top-color: #f59a23;
+}
+.gpx-stats dd {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #f5f7fa;
+}
+.gpx-stats dt {
+  font-family: var(--font);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #a8b5c4;
+}
+
+.gpx-body {
+  display: grid;
+  gap: 14px;
+  margin-top: clamp(22px, 3vw, 36px);
+}
+@media (min-width: 1100px) {
+  .gpx-body {
+    grid-template-columns: minmax(0, 1.55fr) minmax(330px, 1fr);
+    gap: 18px;
+  }
+}
+
+/* ------------------------------------------------------------------- map */
+.gpx-map-wrap {
+  position: relative;
+  padding: clamp(10px, 1.4vw, 16px);
+  background: rgba(28, 29, 35, 0.6);
+  border: 1px solid rgba(59, 61, 69, 0.9);
+}
+.gpx-map {
+  position: relative;
+  aspect-ratio: 134 / 84;
+  overflow: hidden;
+}
+.gpx-dots,
+.gpx-arcs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.gpx-dots {
+  pointer-events: none;
+  user-select: none;
+}
+.gpx-arcs {
+  overflow: visible;
+  pointer-events: none;
+}
+.gpx-arc {
+  fill: none;
+  stroke: rgba(140, 196, 236, 0.5);
+  stroke-width: 0.32;
+  stroke-linecap: round;
+  transition:
+    stroke 0.4s var(--ease),
+    stroke-width 0.4s var(--ease);
+}
+.gpx-route.is-on .gpx-arc {
+  stroke: #f59a23;
+  stroke-width: 0.5;
+}
+/* a spark travelling out along the selected route */
+.gpx-comet {
+  fill: none;
+  stroke: #ffd08a;
+  stroke-width: 0.75;
+  stroke-linecap: round;
+  stroke-dasharray: 0.08 1;
+  stroke-dashoffset: 0.08;
+  animation: gpx-comet 1.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes gpx-comet {
+  from {
+    stroke-dashoffset: 0.08;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+.gpx-scan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 16%;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(16, 130, 204, 0), rgba(16, 130, 204, 0.12), rgba(16, 130, 204, 0));
+  transform: translateX(-100%);
+  animation: gpx-scan 8s linear infinite;
+}
+@keyframes gpx-scan {
+  to {
+    transform: translateX(640%);
+  }
+}
+
+/* pins */
+.gpx-pin {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.gpx-pin-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f59a23;
+  box-shadow: 0 0 0 3px rgba(245, 154, 35, 0.22);
+  transition:
+    transform 0.3s var(--ease),
+    background 0.3s var(--ease);
+}
+.gpx-pin-dot::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 154, 35, 0.75);
+  animation: gpx-ping 2.6s ease-out infinite;
+  animation-delay: calc(var(--i) * 0.32s);
+}
+@keyframes gpx-ping {
+  from {
+    opacity: 0.9;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+.gpx-pin.is-home .gpx-pin-dot {
+  width: 12px;
+  height: 12px;
+  background: #1082cc;
+  box-shadow: 0 0 0 4px rgba(16, 130, 204, 0.25);
+}
+.gpx-pin.is-home .gpx-pin-dot::after {
+  border-color: rgba(16, 130, 204, 0.8);
+}
+.gpx-pin.is-on .gpx-pin-dot {
+  background: #ffd08a;
+  transform: scale(1.35);
+}
+.gpx-pin-label {
+  position: absolute;
+  left: 21px;
+  top: 50%;
+  padding: 1px 5px;
+  font-family: var(--font-head);
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: #d5dee8;
+  background: rgba(20, 21, 25, 0.78);
+  border: 1px solid rgba(168, 181, 196, 0.25);
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition:
+    color 0.3s var(--ease),
+    background 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+.gpx-pin.is-home .gpx-pin-label {
+  color: #ffffff;
+  background: #1082cc;
+  border-color: #1082cc;
+}
+.gpx-pin.is-on .gpx-pin-label {
+  color: #04121c;
+  background: #f59a23;
+  border-color: #f59a23;
+}
+.gpx-pin:hover .gpx-pin-label {
+  border-color: #f59a23;
+}
+.gpx-pin:focus-visible {
+  outline: 2px solid #1082cc;
+  outline-offset: 1px;
+  border-radius: 50%;
+}
+.gpx-map-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-family: var(--font);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #a8b5c4;
+}
+.gpx-home-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1082cc;
+}
+
+/* ------------------------------------------------------------- dossier */
+.gpx-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.gpx-dossier {
+  position: relative;
+  flex: 1;
+  min-height: 260px;
+  padding: 18px 20px 20px;
+  background: linear-gradient(160deg, rgba(33, 34, 40, 0.9), rgba(20, 21, 25, 0.95));
+  border: 1px solid #3b3d45;
+}
+.gpx-dossier-mark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #1082cc, #f59a23);
+}
+.gpx-d-region {
+  font-family: var(--font);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #8cc4ec;
+}
+.gpx-d-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+.gpx-d-code {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #04121c;
+  background: #f59a23;
+}
+.gpx-d-name {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #f5f7fa;
+}
+.gpx-d-count {
+  margin-top: 12px;
+  font-family: var(--font-head);
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #1082cc;
+  font-variant-numeric: tabular-nums;
+}
+.gpx-d-label {
+  margin-top: 14px;
+  font-family: var(--font);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #a8b5c4;
+}
+.gpx-d-list {
+  display: grid;
+  gap: 7px;
+  margin-top: 8px;
+  list-style: none;
+}
+.gpx-d-list li {
+  position: relative;
+  padding-left: 16px;
+  font-family: var(--font);
+  font-size: 0.8438rem;
+  line-height: 1.5;
+  color: #d5dee8;
+}
+.gpx-d-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  background: #f59a23;
+  transform: rotate(45deg);
+}
+.gpx-d-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 0;
+  font-family: var(--font);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #1082cc;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition:
+    gap 0.3s var(--ease),
+    color 0.3s var(--ease);
+}
+.gpx-d-go:hover {
+  gap: 12px;
+  color: #8cc4ec;
+}
+
+/* country list */
+.gpx-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  list-style: none;
+}
+.gpx-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  overflow: hidden;
+  padding: 8px 10px;
+  text-align: left;
+  color: #c9cdd2;
+  background: rgba(33, 34, 40, 0.7);
+  border: 1px solid #3b3d45;
+  cursor: pointer;
+  transition:
+    color 0.3s var(--ease),
+    background 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+.gpx-item:hover {
+  color: #f5f7fa;
+  border-color: rgba(16, 130, 204, 0.5);
+}
+.gpx-item.is-on {
+  color: #f5f7fa;
+  background: rgba(30, 43, 58, 0.95);
+  border-color: #f59a23;
+}
+.gpx-item-code {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 22px;
+  font-family: var(--font-head);
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #8cc4ec;
+  border: 1px solid rgba(16, 130, 204, 0.4);
+  transition:
+    color 0.3s var(--ease),
+    background 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+.gpx-item.is-on .gpx-item-code {
+  color: #04121c;
+  background: #f59a23;
+  border-color: #f59a23;
+}
+.gpx-item-name {
+  overflow: hidden;
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.gpx-item-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: #f59a23;
+  transform-origin: 0 50%;
+  animation: gpx-progress linear forwards;
+}
+@keyframes gpx-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* narrower screens: map, then the country strip, then the dossier */
+@media (max-width: 1099px) {
+  .gpx-list {
+    order: -1;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+  .gpx-list > li {
+    flex: none;
+  }
+  .gpx-dossier {
+    min-height: 0;
+  }
+}
+@media (max-width: 699px) {
+  .gpx-pin:not(.is-on):not(.is-home) .gpx-pin-label {
+    display: none;
+  }
+  .gpx-pin-dot {
+    width: 7px;
+    height: 7px;
+  }
+  .gpx-pin-dot::after {
+    inset: -4px;
+  }
+  .gpx-pin.is-home .gpx-pin-dot {
+    width: 9px;
+    height: 9px;
+  }
+  .gpx-stats > div {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gpx-pin-dot::after,
+  .gpx-scan,
+  .gpx-comet {
+    animation: none;
+  }
+  .gpx-comet {
+    display: none;
+  }
+}

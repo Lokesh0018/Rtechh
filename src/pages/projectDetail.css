@@ -1,0 +1,299 @@
+/* ==========================================================================
+   One project's page, kept simple and professional: on the Projects page's
+   steel-silver background, one white sheet — key figures in a row, the project
+   details, a row of site photos where there are any — then related projects (the
+   Projects page cards) and previous / next as plain links.
+   ========================================================================== */
+.pdx,
+.pdx-rel {
+  color: #1b1c21;
+  background: #e9edf0;
+}
+.pdx {
+  padding-block: clamp(32px, 4vw, 56px) clamp(16px, 2vw, 24px);
+}
+.pdx-sheet {
+  padding: clamp(22px, 2.6vw, 36px);
+  background: #ffffff;
+  border: 1px solid rgba(22, 24, 29, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px -30px rgba(22, 24, 29, 0.35);
+}
+.pdx-h {
+  font-family: var(--font-head);
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #16181d;
+}
+
+/* key figures: one row, a thin line between */
+.pdx-figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 18px 0;
+  margin: 0 0 clamp(22px, 2.6vw, 32px);
+  padding-bottom: clamp(22px, 2.6vw, 32px);
+  border-bottom: 1px solid #e6e9ed;
+}
+.pdx-figs > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 0 clamp(16px, 2vw, 28px);
+  border-left: 1px solid #e6e9ed;
+}
+.pdx-figs > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+/* phones: two by two, each row starting flush left */
+@media (max-width: 600px) {
+  .pdx-figs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pdx-figs > div:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+.pdx-figs dt {
+  font-family: var(--font);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b7785;
+}
+.pdx-figs dd {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #16181d;
+}
+
+/* the details, full width, then the photos in a row under them */
+.pdx-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(26px, 3vw, 40px);
+}
+.pdx-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 clamp(20px, 2.4vw, 36px);
+  margin: 14px 0 0;
+}
+@media (min-width: 640px) {
+  .pdx-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .pdx-details {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.pdx-details > div {
+  padding: 14px 0;
+  border-bottom: 1px solid #eceef1;
+}
+.pdx-details dt {
+  font-family: var(--font);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b7785;
+}
+.pdx-details dd {
+  margin: 4px 0 0;
+  font-family: var(--font);
+  font-size: 0.9688rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #1b1c21;
+}
+.pdx-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #c76f06;
+  text-decoration: none;
+}
+.pdx-more:hover {
+  color: #f59a23;
+}
+/* the credit for a free-licence header photo */
+.pdx-credit {
+  margin-top: 14px;
+  font-family: var(--font);
+  font-size: 0.75rem;
+  color: #6b7785;
+}
+.pdx-credit a {
+  color: #0b5f9e;
+}
+.pdx-photos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .pdx-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .pdx-photos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.pdx-photos button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  cursor: zoom-in;
+}
+.pdx-photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.pdx-photos button:hover img {
+  transform: scale(1.03);
+}
+.pdx-photos p {
+  margin-top: 8px;
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  color: #4a5563;
+}
+
+/* related projects */
+.pdx-rel {
+  padding-block: clamp(20px, 2.6vw, 32px) clamp(40px, 5vw, 72px);
+}
+.pdx-rel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.pdx-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #1b1c21;
+  text-decoration: none;
+}
+.pdx-all:hover {
+  color: #c76f06;
+}
+.pdx-rel-grid {
+  display: grid;
+  gap: 14px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pdx-rel-grid > li {
+  display: flex;
+}
+@media (min-width: 700px) {
+  .pdx-rel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .pdx-rel-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* previous / next: plain links */
+.pdx-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: clamp(28px, 3vw, 40px);
+  padding-top: 20px;
+  border-top: 1px solid rgba(22, 24, 29, 0.12);
+}
+.pdx-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 48%;
+  color: #1b1c21;
+  text-decoration: none;
+}
+.pdx-nav-link span {
+  display: grid;
+  gap: 2px;
+  font-family: var(--font-head);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.pdx-nav-link em {
+  font-family: var(--font);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 600;
+  color: #6b7785;
+}
+.pdx-nav-link svg {
+  flex: none;
+  color: #c76f06;
+  transition: transform 0.25s ease;
+}
+.pdx-nav-link:hover {
+  color: #c76f06;
+}
+.pdx-nav-link:hover svg {
+  transform: translateX(-3px);
+}
+.pdx-nav-link.is-next {
+  margin-left: auto;
+  text-align: right;
+}
+.pdx-nav-link.is-next:hover svg {
+  transform: translateX(3px);
+}
+@media (max-width: 600px) {
+  .pdx-nav-link {
+    max-width: 100%;
+  }
+}
+.pdx a:focus-visible,
+.pdx button:focus-visible,
+.pdx-rel a:focus-visible {
+  outline: 2px solid #f59a23;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdx-photos img,
+  .pdx-nav-link svg {
+    transition: none;
+  }
+}

@@ -1,0 +1,385 @@
+/* ==========================================================================
+   Services: the nine services as tall photo cards in a sliding row — a tag at the
+   top, the title, a short line and a white "Explore Service" pill with a navy
+   arrow at the bottom. Logo colours: steel silver background (the gear), copper
+   label (the furnace fire).
+   ========================================================================== */
+.sv-row-sec {
+  padding-block: clamp(28px, 3.4vw, 48px);
+  background: linear-gradient(180deg, #f3f5f7 0%, #e1e6eb 100%);
+}
+.sv-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.sv-row-hint {
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #b8650b;
+}
+
+/* the row slides by on its own, right to left, looping (the nine cards are repeated
+   once so the loop is seamless); it pauses while pointed at */
+/* (no white fade on the left and right edges — removed on request) */
+.sv-row {
+  margin-top: 18px;
+  padding-block: 6px 14px;
+  overflow: hidden;
+}
+.sv-track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: sv-slide 70s linear infinite;
+}
+.sv-row:hover .sv-track,
+.sv-row:focus-within .sv-track {
+  animation-play-state: paused;
+}
+@keyframes sv-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.sv-slide {
+  flex: none;
+  width: clamp(260px, 24vw, 320px);
+  margin-right: 18px;
+}
+/* reduced motion: no sliding — a normal row you can swipe or scroll */
+.sv-track.is-still {
+  animation: none;
+}
+.sv-row:has(.is-still) {
+  overflow-x: auto;
+  -webkit-mask-image: none;
+  mask-image: none;
+  padding-inline: var(--gutter);
+}
+
+/* one card */
+.sv-tile {
+  position: relative;
+  display: flex;
+  height: clamp(380px, 32vw, 440px);
+  overflow: hidden;
+  isolation: isolate;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 18px;
+  box-shadow: 0 22px 40px -26px rgba(11, 42, 74, 0.7);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sv-tile:hover {
+  transform: translateY(-4px);
+}
+.sv-tile img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sv-tile:hover img {
+  transform: scale(1.06);
+}
+/* darker towards the bottom so the white text reads */
+.sv-tile-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, rgba(8, 22, 38, 0.9) 0%, rgba(8, 22, 38, 0.55) 40%, rgba(8, 22, 38, 0.08) 70%),
+    linear-gradient(180deg, rgba(8, 22, 38, 0.35) 0%, rgba(8, 22, 38, 0) 22%);
+}
+/* small tag, top left */
+.sv-tile-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  max-width: calc(100% - 28px);
+  padding: 4px 10px;
+  overflow: hidden;
+  font-family: var(--font);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+/* title, short line and the pill, at the bottom */
+.sv-tile-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+  padding: 20px 18px 18px;
+}
+.sv-tile-title {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.sv-tile-text {
+  display: -webkit-box;
+  overflow: hidden;
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.sv-tile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 5px 5px 5px 16px;
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #0b2a4a;
+  background: #ffffff;
+  border-radius: 999px;
+}
+.sv-tile-go {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: #ffffff;
+  background: #0b2a4a;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+.sv-tile:hover .sv-tile-go {
+  transform: rotate(45deg);
+}
+.sv-tile:focus-visible {
+  outline: 3px solid #1082cc;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Core capabilities, in the logo's colours: white field, steel silver cards (the
+   gear), blue labels (PROWESS), orange accents (the furnace fire) and one charcoal
+   wide card (the logo's backdrop). An orange bar slides across a card on hover.
+   ========================================================================== */
+.svc {
+  padding-block: clamp(36px, 4.2vw, 60px);
+  background: #ffffff;
+}
+.svc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #b8650b;
+}
+.svc-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: #f59a23;
+}
+.svc-title {
+  margin-top: 10px;
+  font-family: var(--font-head);
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: #16181d;
+}
+/* headings use one highlight colour across the page: the site's orange */
+.svc-title span {
+  color: #f59a23;
+}
+.svc-grid {
+  display: grid;
+  gap: 14px;
+  margin: clamp(18px, 2.4vw, 28px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .svc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .svc-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1200px) {
+  .svc-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .svc-grid > .is-wide {
+    grid-column: span 2;
+  }
+}
+.svc-grid > li {
+  display: flex;
+}
+.svc-card {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 18px 20px;
+  overflow: hidden;
+  text-decoration: none;
+  background: linear-gradient(180deg, #f6f8fa 0%, #eaeef2 100%);
+  border: 1px solid rgba(22, 24, 29, 0.08);
+  border-radius: 14px;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+/* orange bar that slides across the top on hover */
+.svc-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f59a23, #ffc46b);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.svc-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(217, 122, 12, 0.4);
+}
+.svc-card:hover::before {
+  transform: scaleX(1);
+}
+.svc-card:focus-visible {
+  outline: 2px solid #f59a23;
+  outline-offset: 3px;
+}
+.svc-cat {
+  font-family: var(--font);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0b6fb8;
+}
+.svc-name {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #16181d;
+}
+.svc-text {
+  font-family: var(--font);
+  font-size: 0.8438rem;
+  line-height: 1.55;
+  color: #4a5563;
+}
+/* the wide card (complete EPC): charcoal like the logo's backdrop, orange label */
+.is-wide .svc-card {
+  justify-content: center;
+  background: linear-gradient(135deg, #1c1f25 0%, #2a2e36 100%);
+  border-color: transparent;
+}
+.is-wide .svc-cat {
+  color: #f59a23;
+}
+.is-wide .svc-name {
+  font-size: 1.25rem;
+  color: #ffffff;
+}
+.is-wide .svc-text {
+  max-width: 52ch;
+  color: #b9c1cb;
+}
+
+/* phones (asked for: professional, no long text on mobile): two small cards a row,
+   just the category and the name (each card opens its own page with the full
+   text); the last one (complete EPC) runs across both, dark */
+@media (max-width: 639px) {
+  .svc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .svc-grid > .is-wide {
+    grid-column: span 2;
+  }
+  .svc-card {
+    justify-content: flex-start;
+    gap: 7px;
+    min-height: 96px;
+    padding: 14px 13px 15px;
+    border-radius: 12px;
+  }
+  .svc-cat {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+  }
+  .svc-name {
+    font-size: 0.93rem;
+    line-height: 1.28;
+  }
+  .svc-text {
+    display: none;
+  }
+  .is-wide .svc-card {
+    min-height: 0;
+    padding: 16px 16px 17px;
+  }
+  .is-wide .svc-name {
+    font-size: 1.08rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-card,
+  .svc-card::before {
+    transition: none;
+  }
+  .svc-card:hover {
+    transform: none;
+  }
+  .sv-tile,
+  .sv-tile img,
+  .sv-tile-go {
+    transition: none;
+  }
+  .sv-tile:hover,
+  .sv-tile:hover img,
+  .sv-tile:hover .sv-tile-go {
+    transform: none;
+  }
+}

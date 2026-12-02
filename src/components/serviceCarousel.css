@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Services page: the centre-focus carousel of the nine services
+   (ServiceCarousel.jsx) — the Services card (servicesRow.css .sv-tile) large in
+   the middle, smaller on each side; a "01 / 09" count (no arrows).
+   ========================================================================== */
+.svx-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.svx-count {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #16181d;
+  font-variant-numeric: tabular-nums;
+}
+.svx-count span {
+  font-weight: 600;
+  color: #9aa3ae;
+}
+.svx-stage {
+  position: relative;
+  margin-top: 14px;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* each card sits in the middle of the stage and is moved sideways and sized by script */
+.svx-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+.svx-card .sv-tile {
+  width: 100%;
+  height: 100%;
+}
+.svx-card .sv-tile,
+.svx-card .sv-tile img {
+  -webkit-user-drag: none;
+}
+/* the side cards: a little quieter than the one in the middle */
+.svx-card:not(.is-on) .sv-tile {
+  cursor: pointer;
+  filter: saturate(0.85) brightness(0.92);
+}
+.svx-card:not(.is-on) .sv-tile-btn {
+  opacity: 0;
+}
+.svx-card .sv-tile-btn {
+  transition: opacity 0.4s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .svx-card .sv-tile-btn {
+    transition: none;
+  }
+}

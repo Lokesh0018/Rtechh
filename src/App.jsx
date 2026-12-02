@@ -1,0 +1,81 @@
+import { motion, useReducedMotion } from 'framer-motion'
+import { Suspense, lazy, useEffect } from 'react'
+import { Route, Routes, useLocation } from 'react-router-dom'
+import Footer from './components/Footer.jsx'
+import Header from './components/Header.jsx'
+import WhatsAppButton from './components/WhatsAppButton.jsx'
+import useLenis, { getLenis } from './hooks/useLenis.js'
+import Home from './pages/Home.jsx'
+
+// Inner pages are code-split: the home page no longer downloads their code
+// (or GSAP, which only About and Engineering use) before it can show.
+const AboutPage = lazy(() => import('./pages/AboutPage.jsx'))
+const ContactPage = lazy(() => import('./pages/ContactPage.jsx'))
+const EngineeringPage = lazy(() => import('./pages/EngineeringPage.jsx'))
+const GalleryPage = lazy(() => import('./pages/GalleryPage.jsx'))
+const GlobalPage = lazy(() => import('./pages/GlobalPage.jsx'))
+const NotFound = lazy(() => import('./pages/NotFound.jsx'))
+const ProjectDetail = lazy(() => import('./pages/ProjectDetail.jsx'))
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage.jsx'))
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail.jsx'))
+const ServicesPage = lazy(() => import('./pages/ServicesPage.jsx'))
+
+// shown for the fraction of a second while a page's code arrives
+function PageLoading() {
+  return <div className="page-loading" aria-busy="true" aria-label="Loading page" />
+}
+
+/* Every new page starts at the top (filter changes on the same page do not scroll). */
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const lenis = getLenis()
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true })
+    else window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
+
+export default function App() {
+  useLenis()
+  const location = useLocation()
+  const reduce = useReducedMotion()
+  return (
+    <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <ScrollToTop />
+      {/* (the blue scroll-progress line along the top was removed: asked for) */}
+      <Header />
+      <main id="main">
+        {/* Enter-only page transition: the new page fades up immediately.
+            (Waiting for the old page to exit made navigation feel slow.) */}
+        <motion.div
+            key={location.pathname}
+            initial={reduce ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <Suspense fallback={<PageLoading />}>
+            <Routes location={location}>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/services" element={<ServicesPage />} />
+              <Route path="/services/:slug" element={<ServiceDetail />} />
+              <Route path="/projects" element={<ProjectsPage />} />
+              <Route path="/projects/:id" element={<ProjectDetail />} />
+              <Route path="/engineering" element={<EngineeringPage />} />
+              <Route path="/gallery" element={<GalleryPage />} />
+              <Route path="/global" element={<GlobalPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+            </Suspense>
+        </motion.div>
+      </main>
+      <Footer />
+      <WhatsAppButton />
+    </>
+  )
+}

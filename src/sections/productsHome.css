@@ -1,0 +1,460 @@
+/* ==========================================================================
+   Ferro alloy products (home) — pdx-*: centred heading; a list of the alloys on a
+   small timeline (left) beside one card for the chosen alloy with a real site
+   photo (right); arrows and dots below. Logo colours: navy text, R TECHH blue.
+   (Earlier version: backups/productsHome_2026-11-14.css)
+   ========================================================================== */
+.pdx {
+  padding-block: clamp(40px, 4.6vw, 64px);
+  color: #41464e;
+  background: linear-gradient(180deg, #f6f8fb 0%, #eef3f8 100%);
+}
+
+/* heading */
+.pdx-head {
+  display: grid;
+  justify-items: center;
+  margin-bottom: clamp(24px, 3vw, 40px);
+  text-align: center;
+}
+.pdx-label,
+.pdx-card-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #0b5f9e;
+}
+.pdx-label::before,
+.pdx-card-label::before {
+  content: '';
+  flex: none;
+  width: 40px;
+  height: 3px;
+  background: #1082cc;
+  border-radius: 2px;
+}
+.pdx-title {
+  margin-top: 12px;
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #16181d;
+}
+.pdx-title span {
+  color: #0b6fb8;
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .pdx-head .pdx-label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+  }
+  .pdx-head .pdx-label::before {
+    display: none;
+  }
+}
+.pdx-intro {
+  max-width: 60ch;
+  margin-top: 12px;
+  font-family: var(--font);
+  font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+  line-height: 1.6;
+  color: #56606b;
+}
+
+/* list + card */
+.pdx-body {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 1000px) {
+  .pdx-body {
+    grid-template-columns: minmax(270px, 0.34fr) minmax(0, 1fr);
+    gap: clamp(20px, 2.4vw, 32px);
+    align-items: stretch;
+  }
+}
+
+/* --- the alloy list on its timeline --- */
+.pdx-list {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  padding-left: 36px;
+}
+/* the line runs from the first dot to the last; the blue part reaches the chosen one */
+.pdx-rail {
+  position: absolute;
+  left: 9px;
+  top: calc((100% - 48px) / 10);
+  bottom: calc((100% - 48px) / 10);
+  width: 2px;
+  background: #d3dce6;
+  border-radius: 2px;
+}
+.pdx-rail-fill {
+  display: block;
+  width: 100%;
+  height: calc(var(--pdx-fill, 0) * 100%);
+  background: #1082cc;
+  border-radius: 2px;
+  transition: height 0.35s ease;
+}
+.pdx-tab {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 66px;
+  padding: 0;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.pdx-tab:focus-visible {
+  outline: none;
+}
+.pdx-tab:focus-visible .pdx-tab-card {
+  box-shadow: 0 0 0 3px rgba(16, 130, 204, 0.35);
+}
+.pdx-dot {
+  position: absolute;
+  top: 50%;
+  left: -35px;
+  width: 20px;
+  height: 20px;
+  background: #ffffff;
+  border: 2px solid #a9b8c7;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+.pdx-tab.is-past .pdx-dot {
+  border-color: #1082cc;
+}
+.pdx-tab.is-on .pdx-dot {
+  background: #1082cc;
+  border-color: #1082cc;
+  box-shadow: inset 0 0 0 3px #ffffff;
+}
+.pdx-tab-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 10px 16px 10px 12px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 42, 68, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 10px 22px -20px rgba(15, 42, 68, 0.45);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.pdx-tab:hover:not(.is-on) .pdx-tab-card {
+  border-color: rgba(16, 130, 204, 0.4);
+}
+.pdx-tab.is-on .pdx-tab-card {
+  background: linear-gradient(135deg, #1373b8 0%, #0b4f86 100%);
+  border-color: transparent;
+  box-shadow: 0 18px 32px -18px rgba(11, 79, 134, 0.75);
+}
+.pdx-thumb {
+  flex: none;
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  background: #d5dde5;
+  border: 2px solid #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px -6px rgba(15, 42, 68, 0.5);
+}
+.pdx-tab-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.pdx-tab-sym {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #16181d;
+}
+.pdx-tab-full {
+  font-family: var(--font);
+  font-size: 0.875rem;
+  color: #5b6672;
+  white-space: nowrap;
+}
+.pdx-tab.is-on .pdx-tab-sym {
+  color: #ffffff;
+}
+.pdx-tab.is-on .pdx-tab-full {
+  color: rgba(255, 255, 255, 0.85);
+}
+.pdx-tab-arrow {
+  flex: none;
+  margin-left: auto;
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.pdx-tab.is-on .pdx-tab-arrow {
+  opacity: 1;
+}
+
+/* --- the chosen alloy --- */
+.pdx-card {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  overflow: hidden;
+  padding: clamp(16px, 2.4vw, 32px);
+  background: #ffffff;
+  border: 1px solid rgba(15, 42, 68, 0.07);
+  border-radius: 22px;
+  box-shadow: 0 30px 60px -44px rgba(15, 42, 68, 0.45);
+}
+/* a soft pale-blue panel behind the photo */
+.pdx-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 54%;
+  background: linear-gradient(160deg, #eaf2fa 0%, #dde9f5 100%);
+  clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%);
+}
+.pdx-info,
+.pdx-photo {
+  position: relative;
+}
+@media (min-width: 760px) {
+  .pdx-card {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+    gap: clamp(18px, 2.4vw, 32px);
+    align-items: start;
+  }
+}
+.pdx-card-label {
+  font-size: 0.75rem;
+  gap: 12px;
+}
+.pdx-card-label::before {
+  width: 34px;
+}
+.pdx-symbol {
+  margin-top: 12px;
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #16181d;
+}
+.pdx-full {
+  margin-top: 4px;
+  font-family: var(--font);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  font-weight: 500;
+  color: #5b6672;
+}
+.pdx-text {
+  max-width: 34ch;
+  margin-top: 12px;
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #4b5563;
+}
+.pdx-points {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  list-style: none;
+  border-top: 1px solid rgba(15, 42, 68, 0.08);
+}
+.pdx-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #2f3842;
+}
+.pdx-points svg {
+  flex: none;
+  margin-top: 1px;
+  padding: 2px;
+  box-sizing: content-box;
+  color: #ffffff;
+  background: #1082cc;
+  border-radius: 50%;
+}
+.pdx-makeup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.pdx-makeup span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 13px;
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  color: #3a434e;
+  background: #eef4fa;
+  border-radius: 999px;
+}
+.pdx-makeup strong {
+  font-family: var(--font-head);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0b5f9e;
+}
+/* the photo */
+.pdx-photo {
+  width: 100%;
+  aspect-ratio: 16 / 10.5;
+  margin: 0;
+  overflow: hidden;
+  background: #cfd6dc;
+  border: 5px solid #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 26px 44px -30px rgba(15, 42, 68, 0.6);
+}
+.pdx-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* arrows and dots */
+.pdx-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 3vw, 40px);
+  margin-top: clamp(18px, 2.4vw, 28px);
+}
+.pdx-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #0f2a44;
+  background: #ffffff;
+  border: 1px solid rgba(15, 42, 68, 0.18);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.pdx-arrow:hover {
+  color: #1082cc;
+  border-color: #1082cc;
+}
+.pdx-dots {
+  display: flex;
+  align-items: center;
+}
+.pdx-dot-btn {
+  box-sizing: content-box;
+  width: 9px;
+  height: 9px;
+  padding: 6px;
+  background: #c6d1dc;
+  background-clip: content-box;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+.pdx-dot-btn.is-on {
+  background-color: #1082cc;
+}
+
+/* phones and tablets: the alloys become a row of chips that scrolls sideways,
+   the photo goes on top of the card */
+@media (max-width: 999px) {
+  .pdx-list {
+    display: flex;
+    gap: 10px;
+    padding: 2px 2px 14px;
+    margin-bottom: -8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .pdx-list::-webkit-scrollbar {
+    display: none;
+  }
+  .pdx-rail,
+  .pdx-dot,
+  .pdx-tab-arrow {
+    display: none;
+  }
+  .pdx-tab {
+    flex: none;
+    width: auto;
+    min-height: 0;
+    scroll-snap-align: start;
+  }
+  .pdx-tab-card {
+    gap: 10px;
+    padding: 8px 14px 8px 8px;
+    box-shadow: none;
+  }
+  .pdx-tab.is-on .pdx-tab-card {
+    box-shadow: 0 8px 14px -10px rgba(11, 79, 134, 0.7);
+  }
+  .pdx-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+  .pdx-tab-sym {
+    font-size: 1.05rem;
+  }
+  .pdx-tab-full {
+    font-size: 0.8125rem;
+  }
+}
+@media (max-width: 759px) {
+  .pdx-card::before {
+    display: none;
+  }
+  .pdx-photo {
+    order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdx-rail-fill,
+  .pdx-dot,
+  .pdx-tab-card,
+  .pdx-tab-arrow {
+    transition: none;
+  }
+}

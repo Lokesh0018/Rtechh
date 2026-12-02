@@ -1,0 +1,245 @@
+/* ==========================================================================
+   Home hero (hx-*): R TECHH's own text over a simple full-width slider of real
+   project photographs (cross-fade + slow zoom). Big condensed title, checked
+   points, rounded buttons, thin side arrows, two white cards on the bottom
+   edge. Navy + cyan only.
+   ========================================================================== */
+.hx {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  /* the photo fills the whole first screen, so no white shows under it (asked) */
+  min-height: max(600px, 100svh);
+  overflow: hidden;
+  color: #d5dee8;
+  background: #17181d;
+}
+
+/* ------------------------------------------------------------ photographs */
+.hx-slides {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hx-slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hx-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: hx-zoom 3s ease-out forwards;
+}
+@keyframes hx-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1.01);
+  }
+}
+.hx-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(23, 24, 29, 0.88) 0%, rgba(23, 24, 29, 0.6) 40%, rgba(23, 24, 29, 0.2) 75%, rgba(23, 24, 29, 0.1) 100%),
+    linear-gradient(180deg, rgba(23, 24, 29, 0.55) 0%, rgba(23, 24, 29, 0) 22%);
+}
+
+/* ------------------------------------------------------------------ copy */
+.hx-layout {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding-top: calc(var(--header-h) + 24px);
+  padding-bottom: 72px;
+}
+.hx-copy {
+  max-width: 660px;
+}
+.hx-tag {
+  font-family: var(--font);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #8cc4ec;
+}
+.hx-title {
+  margin-top: 8px;
+  font-family: 'Teko', var(--font-head);
+  font-size: clamp(4.2rem, 9vw, 7.6rem);
+  font-weight: 600;
+  line-height: 0.82;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  /* brushed silver letters with a light that sweeps across from the left */
+  color: transparent;
+  background-image:
+    linear-gradient(100deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0.7) 47.5%, #ffffff 50%, rgba(255, 255, 255, 0.7) 52.5%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(180deg, #d4dae0 0%, #a7b1ba 40%, #6e7984 57%, #b3bcc4 100%);
+  background-size:
+    250% 100%,
+    100% 100%;
+  background-position:
+    110% 0,
+    0 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.35));
+  animation: hx-shine 4s ease-in-out 1.2s infinite;
+}
+@keyframes hx-shine {
+  0% {
+    background-position:
+      110% 0,
+      0 0;
+  }
+  55%,
+  100% {
+    background-position:
+      -10% 0,
+      0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-title {
+    animation: none;
+  }
+}
+.hx-tagline {
+  margin-top: 10px;
+  font-family: 'Teko', var(--font-head);
+  font-size: clamp(1.45rem, 2.6vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+.hx-points {
+  display: grid;
+  gap: 11px;
+  margin-top: 22px;
+  list-style: none;
+}
+.hx-points li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font);
+  font-size: 0.9688rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #f5f7fa;
+}
+.hx-check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: #ffffff;
+  background: #1082cc;
+  border-radius: 50%;
+}
+.hx-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+/* rounded buttons in the site's blue, the label followed by the logo in a white disc */
+.hx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 5px 5px 5px 26px;
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+.hx-btn.is-solid {
+  color: #ffffff;
+  background: #1082cc;
+  border: 1px solid #1082cc;
+}
+.hx-btn.is-solid:hover,
+.hx-btn.is-solid:focus-visible {
+  background: #2b95dc;
+  border-color: #2b95dc;
+}
+.hx-btn.is-line {
+  color: #ffffff;
+  background: rgba(16, 130, 204, 0.08);
+  border: 1px solid rgba(16, 130, 204, 0.75);
+}
+.hx-btn.is-line:hover,
+.hx-btn.is-line:focus-visible {
+  background: rgba(16, 130, 204, 0.2);
+}
+.hx-btn-logo {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  overflow: hidden;
+  /* the logo on navy blue, like the brand photo */
+  background: linear-gradient(145deg, #1f5285 0%, #0f2d50 55%, #0a1d36 100%);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 6px 12px -6px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease;
+}
+.hx-btn:hover .hx-btn-logo,
+.hx-btn:focus-visible .hx-btn-logo {
+  transform: scale(1.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-btn-logo {
+    transition: none;
+  }
+  .hx-btn:hover .hx-btn-logo {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------- smaller screens */
+@media (max-width: 1023px) {
+  .hx-layout {
+    padding-bottom: 56px;
+  }
+}
+@media (max-width: 760px) {
+  .hx {
+    min-height: max(580px, 100svh);
+  }
+  .hx-shade {
+    background:
+      linear-gradient(0deg, rgba(23, 24, 29, 0.92) 0%, rgba(23, 24, 29, 0.6) 55%, rgba(23, 24, 29, 0.3) 100%),
+      linear-gradient(180deg, rgba(23, 24, 29, 0.55) 0%, rgba(23, 24, 29, 0) 22%);
+  }
+  .hx-layout {
+    align-items: flex-end;
+    padding-bottom: 44px;
+  }
+  .hx-points li {
+    font-size: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-img {
+    animation: none;
+  }
+}

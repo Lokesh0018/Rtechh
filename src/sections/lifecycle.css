@@ -1,0 +1,232 @@
+/* ==========================================================================
+   Execution lifecycle (home) — lcf-*: in the style of the client's example picture.
+   A centred heading (short orange line, orange label, title, one line), then five
+   wide bands, alternating sides: the stage's big grey number, a short orange bar,
+   its name and one line on a light ground; a photo reaching the screen's edge with
+   a slanted edge and an orange stripe along it. White between the bands.
+   Bands as tall as the example's so the photos show whole subjects; phones keep
+   the bands side by side, smaller.
+   (Earlier versions in backups/lifecycle-arc-2026-11-23, -accordion-2026-11-23,
+   -etsl-2026-11-23 and -zigzag-2026-11-19.)
+   ========================================================================== */
+.lcf {
+  --ink: #0e1d36;
+  --text: #4a5160;
+  --num: #8b9099;
+  --band-bg: #f4f5f7;
+  --orange: #f59a23;
+  /* space between the screen's left edge and the .frame */
+  --edge: calc((100vw - min(100vw - 2 * var(--gutter), 1440px)) / 2);
+  --pad-y: clamp(24px, 3.2vw, 44px);
+  --gap: 6px;
+  /* the section made smaller (asked for): lower bands, and a narrower photo side so
+     each photo still shows its subject (very short, wide bands cut the photos) */
+  --band: clamp(150px, 12.5vw, 210px);
+  --slant: clamp(40px, 4.6vw, 84px);
+  padding-block: var(--pad-y);
+  background: #ffffff;
+  /* the photos slide in from 48 px outside the screen; clip them so they never make
+     the page wider than the screen (on phones that zoomed the whole home page out and
+     showed an empty strip on the right — seen on rtechh.com, 2026-11-25) */
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* heading, centred */
+.lcf-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.lcf-line {
+  display: block;
+  width: 56px;
+  height: 3px;
+  background: var(--orange);
+  border-radius: 2px;
+}
+.lcf-label {
+  margin-top: 10px;
+  font-family: var(--font);
+  font-size: clamp(0.72rem, 0.8vw, 0.82rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e27b10;
+}
+.lcf-title {
+  margin-top: 6px;
+  font-family: var(--font-head);
+  font-size: clamp(1.6rem, 2.3vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.lcf-sub {
+  max-width: 60ch;
+  margin-top: 8px;
+  font-family: var(--font);
+  font-size: clamp(0.92rem, 1.05vw, 1.05rem);
+  line-height: 1.55;
+  color: var(--text);
+}
+
+/* the bands */
+.lcf-list {
+  display: grid;
+  gap: var(--gap);
+  margin-top: clamp(16px, 2vw, 26px);
+  list-style: none;
+}
+/* the photo side is 40% wide so a photo's subject fits the band's height whole
+   (asked for: the computer was cut) */
+.lcf-band {
+  display: grid;
+  grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+  height: var(--band);
+  background: var(--band-bg);
+}
+.lcf-band.is-flip {
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+}
+.lcf-band.is-flip .lcf-media {
+  order: -1;
+}
+
+/* words: number, orange bar, name and line */
+.lcf-copy {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(14px, 1.6vw, 26px);
+  padding: 10px clamp(16px, 3vw, 48px) 10px calc(var(--edge) + clamp(0px, 2vw, 40px));
+}
+.is-flip .lcf-copy {
+  padding: 10px calc(var(--edge) + clamp(0px, 2vw, 40px)) 10px clamp(18px, 3.4vw, 64px);
+}
+.lcf-no {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 3vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--num);
+}
+.lcf-bar {
+  width: 3px;
+  height: clamp(36px, 3.8vw, 56px);
+  background: var(--orange);
+  border-radius: 2px;
+}
+.lcf-name {
+  font-family: var(--font-head);
+  font-size: clamp(1.1rem, 1.6vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.lcf-text {
+  max-width: 50ch;
+  margin-top: 6px;
+  font-family: var(--font);
+  font-size: clamp(0.9rem, 1.02vw, 1.05rem);
+  line-height: 1.5;
+  color: var(--text);
+}
+
+/* photo with a slanted edge (the side facing the words), an orange stripe on it */
+.lcf-media {
+  position: relative;
+  min-width: 0;
+}
+.lcf-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+}
+.is-flip .lcf-media img {
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+.lcf-stripe {
+  position: absolute;
+  inset: 0;
+  background: var(--orange);
+  /* a short slanted stripe lying along the photo's edge, 30%–75% of its height */
+  clip-path: polygon(
+    calc(var(--slant) * 0.7 - 7px) 30%,
+    calc(var(--slant) * 0.7 + 3px) 30%,
+    calc(var(--slant) * 0.25 + 3px) 75%,
+    calc(var(--slant) * 0.25 - 7px) 75%
+  );
+}
+.is-flip .lcf-stripe {
+  clip-path: polygon(
+    calc(100% - var(--slant) * 0.3 - 3px) 30%,
+    calc(100% - var(--slant) * 0.3 + 7px) 30%,
+    calc(100% - var(--slant) * 0.75 + 7px) 75%,
+    calc(100% - var(--slant) * 0.75 - 3px) 75%
+  );
+}
+
+/* `zoomOut` (an upright photo): a narrower panel at the screen's edge, so the photo is
+   shown smaller and more of it fits the band's height (laptops and tablets; on phones
+   the panel is already close to square) */
+@media (min-width: 768px) {
+  .lcf-media.is-zoomout {
+    justify-self: end;
+    width: auto;
+    height: 100%;
+    aspect-ratio: 2 / 1;
+    max-width: 100%;
+  }
+  .is-flip .lcf-media.is-zoomout {
+    justify-self: start;
+  }
+}
+
+/* phones: the same bands, smaller — a photo beside the words, still alternating
+   (so the section stays short) */
+@media (max-width: 767px) {
+  .lcf {
+    --band: auto;
+    --slant: 22px;
+    --gap: 6px;
+    padding-block: 40px 44px;
+  }
+  .lcf-band,
+  .lcf-band.is-flip {
+    min-height: 124px;
+    grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
+  }
+  .lcf-band.is-flip {
+    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+  }
+  .lcf-copy,
+  .is-flip .lcf-copy {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: 10px;
+    padding: 14px 10px 14px var(--gutter);
+  }
+  .is-flip .lcf-copy {
+    padding: 14px var(--gutter) 14px 12px;
+  }
+  .lcf-no {
+    font-size: 1.5rem;
+  }
+  .lcf-bar {
+    display: none;
+  }
+  .lcf-name {
+    font-size: 1rem;
+  }
+  .lcf-text {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+}

@@ -1,0 +1,132 @@
+import { ArrowLeft } from 'lucide-react'
+import { useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import Design3D from '../components/Design3D.jsx'
+import EnquiryBand from '../components/EnquiryBand.jsx'
+import Lightbox from '../components/Lightbox.jsx'
+import ServiceHeroWide from '../components/ServiceHeroWide.jsx'
+import { Label, Reveal, RevealImage } from '../components/Reveal.jsx'
+import { ServiceDeliver, ServiceFeatures, ServiceProcess, ServiceShowcase } from '../components/ServiceSections.jsx'
+import SplitHeading from '../components/SplitHeading.jsx'
+import { findService } from '../data/related.js'
+import usePageTitle from '../hooks/usePageTitle.js'
+import NotFound from './NotFound.jsx'
+
+// Every service and capability page uses the site's one page header like the About
+// page (asked for, 2026-11-23): the photo fills the whole header behind the words
+// under a soft dark shade; breadcrumb, orange label and highlighted word, the
+// figures in one row. (The framed form — photo in a frame beside the words — is
+// still in ServiceHeroWide as `framed` if wanted back.) Per page: `compact` a lower header with a smaller heading (long
+// titles), `focus` places the photo, `trimBottom` cuts a strip off its bottom.
+// (The earlier variants — ServiceHero, ServiceHeroNavy, PageHero — are still in
+// components/ if they're wanted back.)
+const HERO = {
+  'ferro-alloy-design-engineering': { compact: true },
+  'heavy-steel-fabrication-erection': { compact: true },
+  // the client's HD photo of the fabrication yard (plates, flanges, a shell)
+  'heavy-equipment-fabrication-supply-vizag': { compact: true, focus: '50% 50%' },
+  'ferro-alloy-epc-contracts': { focus: '50% 40%' },
+  'om-services': { compact: true },
+  'project-management-services': { compact: true, focus: '50% 60%' },
+}
+
+// the second photo in each service's header: on the right, behind the slanted white
+// line, like the Services page (asked for, 2026-12-02). Each is a photo that service's
+// own page already shows further down, different from its main header photo.
+const SIDE = {
+  'ferro-alloy-design-engineering': { src: '/assets/ferro-alloy/saf-furnace-plant-structure-hd.jpg', focus: '50% 55%' },
+  'heavy-steel-fabrication-erection': { src: '/assets/industry/sinter-plant-crane-hd.jpg', focus: '50% 50%' },
+  'heavy-equipment-fabrication-supply-vizag': { src: '/assets/ferro-alloy/plate-rolling-furnace-shell-hd.jpg', focus: '62% 50%' },
+  'ferro-alloy-epc-contracts': { src: '/assets/industry/fecr-smelting-plant-hd.jpg', focus: '62% 50%' },
+  'briquetting-plants': { src: '/assets/briquetting/high-pressure-roller-press-hd.jpg', focus: '55% 55%' },
+  'sintering-plants': { src: '/assets/sintering/sinter-pellet-conveyor-hd.jpg', focus: '50% 50%' },
+  'metal-recovery-plant': { src: '/assets/metal-recovery/slag-crushing-conveyor-circuit-hd.jpg', focus: '62% 50%' },
+  'om-services': { src: '/assets/industry/saf-furnace-tapping-hd.jpg', focus: '50% 42%' },
+  // (a site photo, not the second office photo: cut to the tall panel that one showed
+  // only a close-up of a face)
+  'project-management-services': { src: '/assets/industry/saf-structural-erection-hd.jpg', focus: '50% 50%' },
+}
+
+/* Full service page (9 services with complete source content). */
+function ServiceView({ s }) {
+  const [box, setBox] = useState(null)
+  const photos = s.gallery?.items || []
+  const crumbs = [{ label: 'SERVICES', to: '/services' }, { label: s.cardTitle.toUpperCase() }]
+  const h = HERO[s.slug] || {}
+  return (
+    <div className="pg pg-sd">
+      <ServiceHeroWide
+        orange
+        eyebrow={s.tag}
+        title={s.title}
+        intro={s.intro}
+        image={s.heroImage}
+        imageAlt={s.title}
+        crumbs={crumbs}
+        stats={s.stats}
+        trimBottom={h.trimBottom}
+        compact={h.compact}
+        focus={h.focus}
+        side={SIDE[s.slug]}
+      />
+
+      <ServiceDeliver s={s} />
+      <ServiceFeatures features={s.features} />
+      {s.process && <ServiceProcess process={s.process} />}
+
+      {photos.length > 0 && (
+        <>
+          <ServiceShowcase gallery={s.gallery} onOpen={setBox} lightboxOpen={box !== null} />
+          <Lightbox items={photos.map((p) => ({ src: p.src, alt: p.alt, title: p.title, tag: p.tag, text: p.desc }))} index={box} onChange={setBox} />
+        </>
+      )}
+
+      <EnquiryBand title={s.cta.title} text={s.cta.text} secondary={{ label: 'VIEW PROJECTS', to: '/projects' }} />
+    </div>
+  )
+}
+
+/* Core capability page (11 capabilities; source gives a summary and, for most, a longer description). */
+function CapabilityView({ c }) {
+  return (
+    <div className="pg pg-sd">
+      <ServiceHeroWide
+        short
+        orange
+        compact={c.title.length > 26}
+        eyebrow={c.category.toUpperCase()}
+        title={c.title}
+        intro={c.summary}
+        image={c.images[0]}
+        imageAlt={c.title}
+        crumbs={[{ label: 'SERVICES', to: '/services' }, { label: c.title.toUpperCase() }]}
+      />
+      <section className="sd-main">
+        <div className="frame sd-cap-grid">
+          <div>
+            <Link to="/services" className="sd-back">
+              <ArrowLeft size={16} aria-hidden="true" /> Back to All Capabilities
+            </Link>
+            <Label>CAPABILITY</Label>
+            <SplitHeading text={c.title} className="pg-title" accentLast={1} />
+            <Reveal as="p" className="sd-body sd-body-lg">
+              {c.description || c.summary}
+            </Reveal>
+          </div>
+          <RevealImage src={c.images[1]} alt={c.title} className="sd-cap-img" />
+        </div>
+      </section>
+      {/* R TECHH's own 3D CAD models, on the capabilities they belong to */}
+      {c.renders?.length > 0 && <Design3D ids={c.renders} text={c.rendersText} cols={c.renders.length % 4 === 0 ? 4 : 3} />}
+      <EnquiryBand title={`Ready to Start Your ${c.title} Project?`} text="Consult our senior technical engineers for plant design, equipment sizing, or turnkey proposal execution." secondary={{ label: 'VIEW PROJECTS', to: '/projects' }} />
+    </div>
+  )
+}
+
+export default function ServiceDetail() {
+  const { slug } = useParams()
+  const item = findService(slug)
+  usePageTitle(item ? item.cardTitle || item.title : 'Not found')
+  if (!item) return <NotFound />
+  return item.kind === 'service' ? <ServiceView key={slug} s={item} /> : <CapabilityView key={slug} c={item} />
+}

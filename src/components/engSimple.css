@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Engineering page, simple: the six disciplines as plain photo cards on a steel
+   silver field (logo colours: silver background, blue labels, the site's orange
+   for the highlighted heading words — one highlight colour across the page).
+   ========================================================================== */
+
+/* the page header, from the user's reference (2026-11-23): the plant photo across
+   the whole first screen, a dark see-through navy shade on the left only (the
+   furnace on the right stays bright), a short orange line above the two-line
+   heading */
+.pg-eng .swh.is-light .swh-shade {
+  background:
+    linear-gradient(90deg, rgba(6, 16, 30, 0.86) 0%, rgba(6, 16, 30, 0.74) 30%, rgba(6, 16, 30, 0.42) 50%, rgba(6, 16, 30, 0.1) 64%, rgba(6, 16, 30, 0) 74%),
+    linear-gradient(180deg, rgba(6, 16, 30, 0.35) 0%, rgba(6, 16, 30, 0) 22%);
+}
+.pg-eng .swh-title {
+  max-width: none;
+}
+.pg-eng .swh-title::before {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  margin-bottom: clamp(16px, 2.4vh, 26px);
+  background: #f59a23;
+  border-radius: 2px;
+}
+.pg-eng .swh-intro {
+  max-width: 58ch;
+}
+/* phones: the words cover most of the photo, so the shade covers it all */
+@media (max-width: 899px) {
+  .pg-eng .swh.is-light .swh-shade {
+    background: linear-gradient(180deg, rgba(6, 16, 30, 0.5) 0%, rgba(6, 16, 30, 0.8) 100%);
+  }
+}
+.egp {
+  padding-block: clamp(40px, 4.6vw, 68px);
+  background: #eef1f4;
+}
+.egp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #b8650b;
+}
+.egp-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: #f59a23;
+}
+.egp-heading {
+  margin-top: 10px;
+  font-family: var(--font-head);
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: #16181d;
+}
+.egp-heading span {
+  color: #f59a23;
+}
+.egp-sub {
+  max-width: 64ch;
+  margin-top: 10px;
+  font-family: var(--font);
+  font-size: clamp(0.9375rem, 1.1vw, 1.0313rem);
+  line-height: 1.6;
+  color: #4a5563;
+}
+.egp-grid {
+  display: grid;
+  gap: 16px;
+  margin: clamp(20px, 2.6vw, 30px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .egp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .egp-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.egp-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(22, 24, 29, 0.08);
+  border-radius: 14px;
+}
+.egp-photo {
+  height: clamp(150px, 13vw, 180px);
+  margin: 0;
+  overflow: hidden;
+}
+.egp-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.egp-body {
+  padding: 16px 18px 20px;
+}
+.egp-area {
+  font-family: var(--font);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #0b6fb8;
+}
+.egp-title {
+  margin-top: 6px;
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #16181d;
+}
+.egp-text {
+  margin-top: 6px;
+  font-family: var(--font);
+  font-size: 0.8438rem;
+  line-height: 1.55;
+  color: #4a5563;
+}
+
+/* phones (asked for: professional, no long text on mobile): the disciplines two a
+   row as small photo cards — photo, label and name (the full text stays on wider
+   screens) */
+@media (max-width: 639px) {
+  .egp {
+    padding-block: 34px;
+  }
+  .egp-sub {
+    font-size: 0.92rem;
+  }
+  .egp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .egp-card {
+    border-radius: 12px;
+  }
+  .egp-photo {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .egp-body {
+    padding: 11px 12px 13px;
+  }
+  .egp-area {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+  }
+  .egp-title {
+    margin-top: 4px;
+    font-size: 0.88rem;
+    line-height: 1.28;
+  }
+  .egp-text,
+  .egp-tags {
+    display: none;
+  }
+}
+
+/* the 4-stage workflow reuses the service-page steps; on this page its heading
+   highlight and label use the same orange as the rest of the page */
+.pg-eng .sdp-eyebrow {
+  color: #b8650b;
+}
+.pg-eng .sdp-title span {
+  color: #f59a23;
+}

@@ -1,0 +1,292 @@
+/* ==========================================================================
+   Closing call-to-action, built to the R TECHH reference design: one rounded
+   dark-blue banner whose background is the reference picture (blue kiln left,
+   ladle pouring right, molten river along the bottom) with its metal moving
+   (pourScene.js). Centred: the question between two thin lines, the heading, a
+   line of text and two buttons; the original logo on the left, over the kiln.
+   Sizes follow the reference at full width (1657 px) and scale with --k (the
+   banner's width ÷ 1657) on smaller screens.
+   ========================================================================== */
+.ebx {
+  padding-block: clamp(28px, 3.4vw, 48px);
+  background: #ffffff;
+}
+.ebx-box {
+  --k: 1;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #ffffff;
+  background-color: #0a3a7c;
+  background-repeat: no-repeat;
+  border-radius: max(16px, calc(24px * var(--k)));
+  box-shadow: 0 34px 64px -40px rgba(6, 28, 69, 0.85);
+}
+
+/* the moving picture over the still one; it fades in once it is ready */
+.ebx-pour,
+.ebx-sparks {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ebx-pour {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.ebx-pour.is-live {
+  opacity: 1;
+}
+.ebx-sparks {
+  z-index: 1;
+}
+/* a soft darkening behind the words (only where the words sit over the picture's
+   busier parts: tablets and phones) */
+.ebx-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------- wide banners */
+.ebx-box.is-wide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(357px * var(--k));
+  padding: calc(50px * var(--k)) 0 calc(58px * var(--k));
+}
+/* the original logo, unchanged, placed on the left (over the kiln) by the script */
+.ebx-logo {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.45));
+}
+.ebx-box.is-wide .ebx-logo {
+  position: absolute;
+}
+/* a soft dark glow behind the logo so it stands clear of the bright kiln */
+.ebx-box.is-wide .ebx-logo::before,
+.ebx-box.is-mini .ebx-logo::before {
+  content: '';
+  position: absolute;
+  inset: -22% -30%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(4, 18, 46, 0.72) 0%, rgba(4, 18, 46, 0.4) 55%, rgba(4, 18, 46, 0) 100%);
+  pointer-events: none;
+}
+.ebx-logo .brand-logo,
+.ebx-logo iframe {
+  display: block;
+  border: 0;
+}
+
+/* ------------------------------------------------------------------ words */
+.ebx-copy {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+}
+/* the question between two thin lines */
+.ebx-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(28px * var(--k));
+  font-family: var(--font);
+  font-size: max(12px, calc(19px * var(--k)));
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+.ebx-eyebrow::before,
+.ebx-eyebrow::after {
+  content: '';
+  flex: none;
+  width: calc(90px * var(--k));
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(170, 205, 255, 0) 0%, rgba(190, 218, 255, 0.85) 100%);
+  border-radius: 2px;
+}
+.ebx-eyebrow::after {
+  background: linear-gradient(270deg, rgba(170, 205, 255, 0) 0%, rgba(190, 218, 255, 0.85) 100%);
+}
+.ebx-title {
+  margin-top: calc(16px * var(--k));
+  font-family: var(--font-head);
+  font-size: max(26px, calc(58px * var(--k)));
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 3px 16px rgba(0, 12, 40, 0.35);
+}
+.ebx-box.is-long .ebx-title {
+  font-size: max(22px, calc(40px * var(--k)));
+}
+.ebx-text {
+  margin-top: calc(10px * var(--k));
+  font-family: var(--font);
+  font-size: max(15px, calc(26px * var(--k)));
+  font-weight: 400;
+  line-height: 1.35;
+  color: rgba(228, 238, 252, 0.92);
+  text-wrap: balance;
+}
+.ebx-box.is-long .ebx-text {
+  font-size: max(15px, calc(21px * var(--k)));
+}
+
+/* ---------------------------------------------------------------- buttons */
+.ebx-acts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: max(12px, calc(30px * var(--k)));
+  margin-top: calc(32px * var(--k));
+}
+.ebx-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: max(10px, calc(16px * var(--k)));
+  min-height: max(46px, calc(66px * var(--k)));
+  padding: 0 max(20px, calc(34px * var(--k)));
+  overflow: hidden;
+  font-family: var(--font);
+  font-size: max(15px, calc(24px * var(--k)));
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: #ffffff;
+  text-decoration: none;
+  background: rgba(6, 32, 78, 0.45);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: max(10px, calc(12px * var(--k)));
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+.ebx-btn svg {
+  flex: none;
+  width: max(16px, calc(20px * var(--k)));
+  height: max(16px, calc(20px * var(--k)));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ebx-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(10, 48, 108, 0.6);
+  border-color: #ffffff;
+  box-shadow: 0 14px 30px -16px rgba(120, 190, 255, 0.7);
+}
+.ebx-btn:hover svg {
+  transform: translate(2px, -2px);
+}
+.ebx-btn:active {
+  transform: translateY(0);
+}
+/* the main button: solid white with navy words */
+.ebx-btn.is-primary {
+  color: #0d3b85;
+  background: linear-gradient(180deg, #ffffff 0%, #e6edf6 100%);
+  border-color: #ffffff;
+  box-shadow:
+    0 12px 26px -10px rgba(0, 8, 30, 0.6),
+    inset 0 -2px 0 rgba(10, 40, 90, 0.08);
+}
+.ebx-btn.is-primary:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f6fb 100%);
+  box-shadow:
+    0 18px 34px -14px rgba(255, 150, 50, 0.55),
+    0 0 0 4px rgba(255, 255, 255, 0.12);
+}
+.ebx-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* -------------------------------------------------- tablets and phones */
+/* the laptop banner's design, only smaller (asked for, 2026-11-27): the logo on the
+   left over the kiln, the words in the middle, the ladle on the right, the two
+   buttons side by side. Sizes follow --m (the banner's width ÷ 358, set by the
+   script). The stacked phone card used before is in backups/enquiryband_stack_2026-11-27. */
+.ebx-box.is-mini {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(140px * var(--m));
+  padding: calc(14px * var(--m)) 0 calc(16px * var(--m));
+  border-radius: min(24px, calc(14px * var(--m)));
+}
+.ebx-box.is-mini .ebx-logo {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.ebx-box.is-mini .ebx-eyebrow {
+  gap: calc(6px * var(--m));
+  font-size: calc(7.5px * var(--m));
+}
+.ebx-box.is-mini .ebx-eyebrow::before,
+.ebx-box.is-mini .ebx-eyebrow::after {
+  width: calc(14px * var(--m));
+  height: 1px;
+}
+.ebx-box.is-mini .ebx-title {
+  margin-top: calc(4px * var(--m));
+  font-size: calc(15px * var(--m));
+  line-height: 1.12;
+}
+.ebx-box.is-mini.is-long .ebx-title {
+  font-size: calc(12px * var(--m));
+}
+.ebx-box.is-mini .ebx-text,
+.ebx-box.is-mini.is-long .ebx-text {
+  margin-top: calc(4px * var(--m));
+  font-size: calc(9.5px * var(--m));
+  line-height: 1.3;
+}
+.ebx-box.is-mini .ebx-acts {
+  flex-wrap: nowrap;
+  gap: calc(6px * var(--m));
+  margin-top: calc(9px * var(--m));
+}
+.ebx-box.is-mini .ebx-btn {
+  min-height: calc(28px * var(--m));
+  padding: 0 calc(8px * var(--m));
+  gap: calc(4px * var(--m));
+  font-size: calc(9.5px * var(--m));
+  white-space: nowrap;
+  border-width: 1px;
+  border-radius: calc(7px * var(--m));
+}
+.ebx-box.is-mini .ebx-btn svg {
+  width: calc(10px * var(--m));
+  height: calc(10px * var(--m));
+}
+@media (max-width: 599px) {
+  .ebx {
+    padding-block: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ebx-pour,
+  .ebx-btn,
+  .ebx-btn svg {
+    transition: none;
+  }
+  .ebx-btn:hover {
+    transform: none;
+  }
+}

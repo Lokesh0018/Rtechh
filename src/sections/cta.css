@@ -1,0 +1,78 @@
+/* Closing call to action (home): soft pill buttons, each with its arrow in a round
+   button at the end — blue for the main action, white for the second. */
+
+/* the site photo: keep the crane and steel frame in view on the right */
+.cta .cta-bg {
+  object-position: 62% 40%;
+}
+/* phones and tablets (asked for, 2026-11-25: "background photo static ga pettu"): the
+   photo stays still — no drifting with the scroll (Cta.jsx sets that movement inline,
+   hence !important), which also showed a light strip above it */
+@media (max-width: 999px) {
+  .cta .cta-bg {
+    transform: none !important;
+  }
+}
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 58px;
+  padding: 6px 6px 6px 26px;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.cta-btn.is-solid {
+  color: #ffffff;
+  background: linear-gradient(180deg, #1a8fdb 0%, #0f78bd 100%);
+  box-shadow:
+    0 16px 30px -16px rgba(16, 130, 204, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.cta-btn.is-light {
+  color: #1b1c21;
+  background: linear-gradient(180deg, #ffffff 0%, #e6ebef 100%);
+  box-shadow:
+    0 16px 30px -16px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 #ffffff;
+}
+.cta-btn-ico {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+/* a navy-blue disc holding the logo (like the brand photo), on both buttons */
+.cta-btn-ico {
+  overflow: hidden;
+  background: linear-gradient(145deg, #1f5285 0%, #0f2d50 55%, #0a1d36 100%);
+  box-shadow:
+    0 6px 12px -6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.25s ease;
+}
+.cta-btn:hover,
+.cta-btn:focus-visible {
+  transform: translateY(-2px);
+}
+.cta-btn:hover .cta-btn-ico,
+.cta-btn:focus-visible .cta-btn-ico {
+  transform: scale(1.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-btn,
+  .cta-btn-ico {
+    transition: none;
+  }
+  .cta-btn:hover,
+  .cta-btn:hover .cta-btn-ico {
+    transform: none;
+  }
+}

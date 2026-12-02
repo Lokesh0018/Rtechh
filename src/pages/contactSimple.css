@@ -1,0 +1,385 @@
+/* ==========================================================================
+   Contact, simple: one light section that fits one laptop screen — contact details
+   and the map on the left, the enquiry form in a white card on the right, both
+   columns the same height. Logo colours: steel silver field, white cards, navy
+   text, blue links, orange heading highlight.
+   ========================================================================== */
+.ctx {
+  padding-block: clamp(20px, 2.4vw, 32px);
+  background: #eef1f4;
+}
+.ctx-grid {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+}
+@media (min-width: 1000px) {
+  .ctx-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+    align-items: stretch;
+  }
+}
+
+/* left: details + map (the map fills the rest of the column) */
+.ctx-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ctx-list {
+  display: grid;
+  margin: 0;
+  padding: 2px 20px;
+  list-style: none;
+  background: #ffffff;
+  border: 1px solid rgba(22, 24, 29, 0.08);
+  border-radius: 16px;
+}
+.ctx-list > li {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  padding-block: 11px;
+}
+.ctx-list > li + li {
+  border-top: 1px solid rgba(22, 24, 29, 0.08);
+}
+.ctx-label {
+  font-family: var(--font);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #b8650b;
+}
+/* both phone numbers and the WhatsApp button on one line */
+.ctx-phones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+.ctx-value {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f2a44;
+  text-decoration: none;
+}
+.ctx-value:hover {
+  color: #1082cc;
+}
+.ctx-text {
+  max-width: 48ch;
+  font-family: var(--font);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #3a434e;
+}
+.ctx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  background: #1a9e55;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+.ctx-btn:hover {
+  background: #158a49;
+}
+.ctx-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #0b6fb8;
+  text-decoration: none;
+}
+.ctx-link:hover {
+  color: #0f2a44;
+}
+.ctx-map {
+  flex: 1;
+  min-height: 160px;
+  overflow: hidden;
+  background: #dde3e9;
+  border-radius: 16px;
+}
+.ctx-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  border: 0;
+}
+
+/* right: the form */
+.ctx-form-card {
+  padding: clamp(18px, 2vw, 26px);
+  background: #ffffff;
+  border: 1px solid rgba(22, 24, 29, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 24px 50px -40px rgba(15, 42, 68, 0.5);
+}
+.ctx-form-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #16181d;
+}
+.ctx-form-title span {
+  color: #f59a23;
+}
+.ctx-form {
+  display: grid;
+  gap: 10px 14px;
+  margin-top: 14px;
+}
+/* six narrow columns: two fields to a row, three to a row, or the full row */
+@media (min-width: 640px) {
+  .ctx-form {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .ctx-field.is-half {
+    grid-column: span 3;
+  }
+  .ctx-field.is-third {
+    grid-column: span 2;
+  }
+  .ctx-field.is-wide,
+  .ctx-submit {
+    grid-column: 1 / -1;
+  }
+}
+.ctx-field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.ctx-field label {
+  font-family: var(--font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #3a434e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ctx-field label span {
+  color: #d97a0c;
+}
+.ctx-field input,
+.ctx-field select,
+.ctx-field textarea {
+  width: 100%;
+  padding: 9px 12px;
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  color: #16181d;
+  background: #f6f8fa;
+  border: 1px solid rgba(22, 24, 29, 0.14);
+  border-radius: 10px;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+.ctx-field textarea {
+  resize: vertical;
+}
+.ctx-field input:focus,
+.ctx-field select:focus,
+.ctx-field textarea:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #1082cc;
+  box-shadow: 0 0 0 3px rgba(16, 130, 204, 0.15);
+}
+.ctx-field.has-error input,
+.ctx-field.has-error textarea {
+  border-color: #c2410c;
+}
+.ctx-error {
+  font-family: var(--font);
+  font-size: 0.78rem;
+  color: #c2410c;
+}
+.ctx-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0 22px;
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #1082cc;
+  border: 1px solid #1082cc;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.ctx-submit:hover {
+  background: #0b6fb8;
+}
+.ctx-submit.is-outline {
+  color: #0f2a44;
+  background: none;
+  border-color: rgba(22, 24, 29, 0.25);
+}
+.ctx-sent {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin-top: 18px;
+  color: #3a434e;
+}
+.ctx-sent svg {
+  color: #1a9e55;
+}
+.ctx-sent h3 {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #16181d;
+}
+.ctx-sent-meta {
+  font-size: 0.875rem;
+  color: #6b7785;
+}
+
+/* ---------------------------------------------------------------------------
+   Phones (asked for: professional on mobile): a shorter photo header; the two
+   numbers side by side and full-width WhatsApp / directions buttons; a neat map;
+   a tighter form — capacity and product side by side, 16px text so phones don't
+   zoom in while typing, a full-width send button
+   --------------------------------------------------------------------------- */
+@media (max-width: 639px) {
+  .pg-contact .swh {
+    height: clamp(380px, 60svh, 520px);
+    min-height: 0;
+  }
+  .ctx {
+    padding-block: 16px 28px;
+  }
+  .ctx-grid {
+    gap: 14px;
+  }
+  .ctx-info {
+    gap: 12px;
+  }
+  .ctx-list {
+    padding: 4px 16px;
+    border-radius: 14px;
+  }
+  .ctx-list > li {
+    justify-items: stretch;
+    padding-block: 13px;
+  }
+  .ctx-phones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+  }
+  .ctx-value {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+  .ctx-btn {
+    grid-column: 1 / -1;
+    justify-content: center;
+    min-height: 42px;
+    margin-top: 4px;
+    border-radius: 10px;
+  }
+  .ctx-link {
+    justify-content: center;
+    min-height: 40px;
+    margin-top: 8px;
+    border: 1px solid rgba(11, 111, 184, 0.35);
+    border-radius: 10px;
+  }
+  .ctx-map {
+    flex: none;
+    height: 190px;
+    border-radius: 14px;
+  }
+  .ctx-map iframe {
+    min-height: 190px;
+  }
+  .ctx-form-card {
+    padding: 18px 16px 18px;
+    border-radius: 16px;
+  }
+  .ctx-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 10px;
+  }
+  .ctx-field,
+  .ctx-submit {
+    grid-column: 1 / -1;
+  }
+  /* the two short optional fields share a row */
+  .ctx-field:has(#ct-capacity),
+  .ctx-field:has(#ct-product) {
+    grid-column: span 1;
+  }
+  .ctx-field label {
+    font-size: 0.76rem;
+  }
+  .ctx-field input,
+  .ctx-field select,
+  .ctx-field textarea {
+    padding: 11px 12px;
+    font-size: 1rem;
+  }
+  .ctx-submit {
+    width: 100%;
+    min-height: 48px;
+  }
+}
+
+/* phones: the header's words lie over the engineers and their white drawing (the
+   user's photo, 2026-11-25), so the photo is shaded more behind the words to keep
+   them readable; laptops keep the shade on the left only */
+@media (max-width: 899px) {
+  .pg-contact .swh.is-light .swh-shade {
+    background: linear-gradient(180deg, rgba(12, 12, 14, 0.3) 0%, rgba(12, 12, 14, 0.72) 48%, rgba(12, 12, 14, 0.88) 100%);
+  }
+}
+/* laptops and tablets (asked for, 2026-12-02: like the user's picture, no blue on the
+   left): the whole picture shows, under the top bar, at its own shape (1981 × 794), so
+   nothing is cut and nothing is zoomed; only a light neutral shade behind the words —
+   the picture is already a little darker on that side */
+@media (min-width: 900px) {
+  /* the photo fills the whole first screen (asked for, 2026-12-02: at the picture's own
+     shape a white strip of the next section showed at the bottom of the screen) */
+  .pg-contact .swh {
+    min-height: 0;
+    height: 100svh;
+    padding-top: var(--header-h);
+    padding-bottom: 0;
+  }
+  .pg-contact .swh-photo {
+    top: var(--header-h);
+    height: calc(100% - var(--header-h));
+  }
+  .pg-contact .swh.is-light .swh-shade {
+    top: var(--header-h);
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.18) 34%, rgba(0, 0, 0, 0) 54%);
+  }
+  .pg-contact .swh-title,
+  .pg-contact .swh-intro {
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  }
+}

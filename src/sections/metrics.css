@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Technical metrics (mx-*): four rounded cards on a light strip. The active card
+   is filled soft orange; the highlight moves from card to card by itself.
+   ========================================================================== */
+.mx {
+  padding-block: clamp(32px, 3.5vw, 48px);
+  /* light tint of the logo's molten amber */
+  background: #fdf1e2;
+}
+.mx-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #4b5058;
+}
+.mx-title::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: #e08a1e;
+}
+.mx-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 22px 0 0;
+}
+.mx-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 26px 24px 28px;
+  background: #ffffff;
+  border: 1.5px solid rgba(184, 101, 11, 0.22);
+  border-radius: 14px;
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+/* the highlighted card: a soft light-orange fill, text stays dark */
+.mx-stat.is-on {
+  background: linear-gradient(160deg, #fde7c8 0%, #fbd9ad 100%);
+  border-color: rgba(224, 138, 30, 0.6);
+  box-shadow: 0 16px 30px -22px rgba(184, 101, 11, 0.55);
+}
+.mx-figure {
+  order: 1;
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  color: #1e1f25;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.35s ease;
+}
+.mx-caption {
+  order: 2;
+  font-family: var(--font);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #4b5058;
+  transition: color 0.35s ease;
+}
+.mx-dash {
+  margin: 0 4px;
+}
+.mx-unit {
+  margin-left: 6px;
+  font-size: 0.5em;
+  font-weight: 700;
+  color: #b8650b;
+  transition: color 0.35s ease;
+}
+.mx-words {
+  font-size: 0.78em;
+}
+.mx-stat.is-on .mx-figure {
+  color: #1e1f25;
+}
+.mx-stat.is-on .mx-caption {
+  color: #41464e;
+}
+.mx-stat.is-on .mx-unit {
+  color: #9a540a;
+}
+
+@media (max-width: 1100px) {
+  .mx-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* phones: still side by side (asked for: like the laptop), two by two, smaller */
+@media (max-width: 520px) {
+  .mx-row {
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .mx-stat {
+    gap: 8px;
+    padding: 16px 14px 18px;
+    border-radius: 12px;
+  }
+  .mx-figure {
+    font-size: 1.35rem;
+  }
+  .mx-words {
+    white-space: normal;
+    line-height: 1.15;
+  }
+  .mx-caption {
+    font-size: 0.78rem;
+  }
+}

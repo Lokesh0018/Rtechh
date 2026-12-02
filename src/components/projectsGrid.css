@@ -1,0 +1,211 @@
+/* ==========================================================================
+   Projects page grid (pjg-*): made like the client's example of an industrial
+   portfolio page (asked for). White ground; the headings in a row on the left,
+   small and bold, the chosen one orange-red; a three-column grid of nearly square
+   photos with slightly rounded corners, each with a bold name, a grey line and a
+   small "More details" link that turn orange when pointed at.
+   ========================================================================== */
+.pjg {
+  --pjg-accent: #f0532d; /* the example's orange-red */
+  --pjg-ink: #1a1c2b;
+  padding-block: clamp(36px, 4.5vw, 64px) clamp(48px, 6vw, 88px);
+  background: #ffffff;
+}
+.pjg-in {
+  width: min(100% - 2 * var(--gutter), 1180px);
+  margin-inline: auto;
+}
+
+/* the headings */
+.pjg-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px clamp(20px, 2.6vw, 36px);
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.pjg-tab {
+  padding: 4px 0;
+  font: inherit;
+  color: var(--pjg-ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.pjg-tab:hover,
+.pjg-tab:focus-visible,
+.pjg-tab.is-on {
+  color: var(--pjg-accent);
+}
+.pjg-tab:focus-visible {
+  outline: 2px solid var(--pjg-accent);
+  outline-offset: 3px;
+}
+
+/* the grid */
+.pjg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(30px, 3vw, 44px) clamp(14px, 1.8vw, 26px);
+  margin-top: clamp(22px, 2.6vw, 34px);
+  list-style: none;
+}
+.pjg-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: inherit;
+  text-decoration: none;
+}
+.pjg-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 11 / 10;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #e4e6e9;
+}
+.pjg-photo img,
+.pjg-photo .prj-plain {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.pjg-name {
+  margin-top: 16px;
+  font-family: var(--font);
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--pjg-ink);
+  transition: color 0.2s ease;
+}
+.pjg-meta {
+  margin-top: 6px;
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: #6f727a;
+}
+.pjg-more-link {
+  margin-top: 14px;
+  font-family: var(--font);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--pjg-ink);
+  transition: color 0.2s ease;
+}
+/* pointing at a card: its name and link turn orange, the photo eases in */
+.pjg-card:hover .pjg-name,
+.pjg-card:hover .pjg-more-link,
+.pjg-card:focus-visible .pjg-name,
+.pjg-card:focus-visible .pjg-more-link {
+  color: var(--pjg-accent);
+}
+.pjg-card:hover .pjg-photo img,
+.pjg-card:focus-visible .pjg-photo img {
+  transform: scale(1.04);
+}
+.pjg-card:focus-visible {
+  outline: 2px solid var(--pjg-accent);
+  outline-offset: 4px;
+}
+
+/* page numbers: small and plain, the current one orange-red */
+.pjg-pages {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: clamp(32px, 3.6vw, 48px);
+}
+.pjg-page {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 6px;
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--pjg-ink);
+  background: transparent;
+  border: 1px solid #dfe1e5;
+  border-radius: 4px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+.pjg-page:hover:not(:disabled),
+.pjg-page:focus-visible {
+  color: var(--pjg-accent);
+  border-color: var(--pjg-accent);
+}
+.pjg-page.is-on {
+  color: #ffffff;
+  background: var(--pjg-accent);
+  border-color: var(--pjg-accent);
+}
+.pjg-page:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.pjg-page:focus-visible {
+  outline: 2px solid var(--pjg-accent);
+  outline-offset: 2px;
+}
+
+/* image credits, folded away */
+.pjg-credits {
+  margin-top: clamp(32px, 4vw, 52px);
+  font-family: var(--font);
+  font-size: 0.75rem;
+  color: #7a7c80;
+}
+.pjg-credits summary {
+  cursor: pointer;
+}
+.pjg-credits ul {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  padding-left: 16px;
+}
+.pjg-credits a {
+  color: inherit;
+}
+
+/* tablets: two across; phones: two across, smaller words */
+@media (max-width: 899px) {
+  .pjg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 519px) {
+  .pjg-grid {
+    gap: 24px 12px;
+  }
+  .pjg-name {
+    margin-top: 10px;
+    font-size: 0.875rem;
+  }
+  .pjg-meta {
+    font-size: 0.75rem;
+  }
+  .pjg-more-link {
+    margin-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pjg-photo img {
+    transition: none;
+  }
+}
