@@ -58,8 +58,9 @@ export default function Header() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  // Blank inner pages have no dark hero behind the bar, so it is always solid there.
-  const isSolid = solid || pathname !== '/' || open
+  // Every page: a flat, clear bar at the very top, the navy pill from the first
+  // scroll (asked for, 2026-12-02: inner pages used to show the pill at once)
+  const isSolid = solid || open
 
   return (
     <>
