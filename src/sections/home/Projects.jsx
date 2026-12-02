@@ -1,7 +1,9 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import { PROJECTS } from '../../data/home.js'
+import usePauseOffscreen from '../../hooks/usePauseOffscreen.js'
 import './Projects.css'
 
 /* Featured projects (home): a light section with a centred heading and a row of tall
@@ -37,6 +39,8 @@ function Card({ p, copy }) {
 }
 
 export default function Projects() {
+  const rootRef = useRef(null)
+  usePauseOffscreen(rootRef) // the endless photo strip rests while off screen
   const reduce = useReducedMotion()
 
   // "FEATURED PROJECT EXPERIENCE" → "FEATURED PROJECT" + underlined blue "EXPERIENCE"
@@ -44,7 +48,7 @@ export default function Projects() {
   const last = words.pop()
 
   return (
-    <section className="fpx" id="projects" aria-labelledby="projects-h">
+    <section ref={rootRef} className="fpx" id="projects" aria-labelledby="projects-h">
       <div className="frame fpx-head">
         <motion.p
           className="fpx-pill"

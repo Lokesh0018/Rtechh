@@ -4339,3 +4339,10 @@ body:has(.lbx, .lightbox) .header {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* sections marked off screen (hooks/usePauseOffscreen.js): their never-ending
+   CSS animations rest until the section scrolls back into view */
+[data-offscreen],
+[data-offscreen] * {
+  animation-play-state: paused !important;
+}

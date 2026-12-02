@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import { HERO, HERO_SLIDES } from '../../data/home.js'
+import usePauseOffscreen from '../../hooks/usePauseOffscreen.js'
 import './Hero.css'
 
 /* Home hero: R TECHH's own text over a simple full-width slider of real project
@@ -31,6 +32,7 @@ export default function Hero() {
   const ref = useRef(null)
   const touchX = useRef(null)
   const inView = useInView(ref)
+  usePauseOffscreen(ref) // the title's light sweep (a CSS loop) rests while off screen
   const [i, setI] = useState(0)
   const n = HERO_SLIDES.length
   const go = useCallback((k) => setI(((k % n) + n) % n), [n])
