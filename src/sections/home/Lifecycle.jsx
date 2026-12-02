@@ -1,39 +1,29 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { useRef } from 'react'
 import { LIFECYCLE } from '../../data/home.js'
 import './Lifecycle.css'
 
-/* Execution lifecycle (home), in the style of the client's example picture: a
-   centred heading (short orange line, orange label, title, one line), then the
-   five main stages as wide bands that alternate sides — on one side the stage's
-   big grey number, a short orange bar, its name and one line; on the other a photo
-   reaching the screen's edge, cut with a slanted edge, an orange stripe along it.
-   (The example's small line icons are left out, as with the site's other cards.)
-   (Earlier versions: backups/lifecycle-arc-2026-11-23 — round photos on a line —,
-   lifecycle-accordion-2026-11-23, lifecycle-etsl-2026-11-23 and
-   lifecycle-zigzag-2026-11-19.) */
+/* Execution lifecycle (home), redesigned 2026-12-02: the five stages as one
+   connected timeline. A track runs across the section with a numbered node per
+   stage; when the section comes into view an orange line draws along it and the
+   nodes light up in turn. Under each node a card: photo with a "Stage 0x" chip,
+   the stage name and its one line. Phones: a vertical timeline (line and nodes
+   on the left, cards on the right). Same words (LIFECYCLE) and photos as before.
+   (Earlier version: alternating wide bands with slanted photos.) */
 
 const STAGES = LIFECYCLE.stages
 
-// one R TECHH photo per stage, in stage order (the first two are R TECHH's own
-// office); `focus` keeps the subject in the wide band
+// one R TECHH photo per stage, in stage order; `focus` keeps the subject in frame
 const PHOTOS = [
-  // his hand and pen on the drawings, not his face (asked for)
   { src: '/images/office/office-drawing-markup-hd.jpg', alt: 'Engineer marking up a client’s drawings', focus: '62% 48%' },
-  // the whole computer with the drawing on it, not the engineer's head (asked for):
-  // the same office photo cut to the monitor and the desk beside it
   { src: '/images/office/office-cad-screen.jpg', alt: 'Detailed drawing being prepared in CAD', focus: '45% 50%' },
-  // the welder photo the user supplied (2026-11-25), in place of saw_welding.jpg; it is
-  // upright, so the band shows the welder and the arc (the upper part)
-  { src: '/images/workshop/fabrication-welding-hd.jpg', alt: 'A welder at work on steel sections in the workshop', focus: '60% 19%' },
-  { src: '/images/industry/saf-structural-erection-hd.jpg', alt: 'Structural steel erection', focus: '50% 30%' },
-  // upright photo in the same wide panel as the other four (asked for, 2026-12-01: a
-  // narrower "zoomed out" panel was tried the same day and turned down); framed on the
-  // flame and the ladle under it
-  { src: '/images/industry/saf-furnace-tapping-hd.jpg', alt: 'Furnace in operation at commissioning', focus: '50% 38%' },
+  { src: '/images/workshop/fabrication-welding-hd.jpg', alt: 'A welder at work on steel sections in the workshop', focus: '60% 22%' },
+  { src: '/images/industry/saf-structural-erection-hd.jpg', alt: 'Structural steel erection', focus: '50% 35%' },
+  { src: '/images/industry/saf-furnace-tapping-hd.jpg', alt: 'Furnace in operation at commissioning', focus: '50% 40%' },
 ]
 
 const pad = (n) => String(n).padStart(2, '0')
-// "CONCEPT TO COMMISSIONING" → "Concept to Commissioning"
+// "OUR EXECUTION LIFECYCLE" → "Our Execution Lifecycle"
 const titleCase = (s) =>
   s
     .toLowerCase()
@@ -43,49 +33,63 @@ const titleCase = (s) =>
 
 export default function Lifecycle() {
   const reduce = useReducedMotion()
-  // each band's parts come in as it scrolls into view (quick), every time
-  const enter = (from = {}, delay = 0) =>
+  const trackRef = useRef(null)
+  const shown = useInView(trackRef, { once: true, margin: '0px 0px -20% 0px' })
+  const on = reduce || shown
+
+  // "Concept to Commissioning" → the last word in blue
+  const words = titleCase(LIFECYCLE.heading).split(' ')
+  const last = words.pop()
+
+  const rise = (delay = 0) =>
     reduce
       ? { initial: false }
       : {
-          initial: { opacity: 0, ...from },
-          whileInView: { opacity: 1, x: 0, y: 0 },
-          viewport: { once: false, amount: 0.3 },
-          transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1], delay },
+          initial: { opacity: 0, y: 24 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, margin: '0px 0px -10% 0px' },
+          transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1], delay },
         }
 
   return (
-    <section className="lcf" id="lifecycle" aria-labelledby="life-h">
-      <motion.div className="frame lcf-head" {...enter({ y: 16 })}>
-        <span className="lcf-line" aria-hidden="true" />
-        <p className="lcf-label">{LIFECYCLE.label}</p>
-        <h2 className="lcf-title" id="life-h">
-          {titleCase(LIFECYCLE.heading)}
-        </h2>
-        <p className="lcf-sub">{LIFECYCLE.text}</p>
-      </motion.div>
+    <section className="lcx" id="lifecycle" aria-labelledby="life-h">
+      <div className="frame">
+        <motion.div className="lcx-head" {...rise()}>
+          <p className="lcx-label">
+            <span className="lcx-label-dot" aria-hidden="true" />
+            {titleCase(LIFECYCLE.label)}
+          </p>
+          <h2 className="lcx-title" id="life-h">
+            {words.join(' ')} <span>{last}</span>
+          </h2>
+          <p className="lcx-sub">{LIFECYCLE.text}</p>
+        </motion.div>
 
-      <ol className="lcf-list">
-        {STAGES.map((s, i) => {
-          const flip = i % 2 === 1 // photo on the left
-          return (
-            <li key={s.title} className={`lcf-band${flip ? ' is-flip' : ''}`}>
-              <motion.div className="lcf-copy" {...enter({ y: 14 }, 0.05)}>
-                <span className="lcf-no">{pad(i + 1)}</span>
-                <span className="lcf-bar" aria-hidden="true" />
-                <div>
-                  <h3 className="lcf-name">{s.title}</h3>
-                  <p className="lcf-text">{s.text}</p>
+        <ol className={`lcx-steps ${on ? 'is-on' : ''}`} ref={trackRef} style={{ '--n': STAGES.length }}>
+          {/* the track and the orange line that draws along it */}
+          <span className="lcx-track" aria-hidden="true">
+            <i className="lcx-fill" />
+          </span>
+
+          {STAGES.map((s, i) => (
+            <li key={s.title} className="lcx-step" style={{ '--i': i }}>
+              <span className="lcx-node" aria-hidden="true">
+                {pad(i + 1)}
+              </span>
+              <motion.article className="lcx-card" {...rise(0.08 * i)}>
+                <div className="lcx-media">
+                  <img src={PHOTOS[i].src} alt={PHOTOS[i].alt} loading="lazy" decoding="async" style={{ objectPosition: PHOTOS[i].focus }} />
+                  <span className="lcx-chip">Stage {pad(i + 1)}</span>
                 </div>
-              </motion.div>
-              <motion.div className={`lcf-media${PHOTOS[i].zoomOut ? ' is-zoomout' : ''}`} {...enter({ x: flip ? -48 : 48 })}>
-                <img src={PHOTOS[i].src} alt={PHOTOS[i].alt} loading="lazy" decoding="async" style={{ objectPosition: PHOTOS[i].focus }} />
-                <i className="lcf-stripe" aria-hidden="true" />
-              </motion.div>
+                <div className="lcx-copy">
+                  <h3 className="lcx-name">{s.title}</h3>
+                  <p className="lcx-text">{s.text}</p>
+                </div>
+              </motion.article>
             </li>
-          )
-        })}
-      </ol>
+          ))}
+        </ol>
+      </div>
     </section>
   )
 }
