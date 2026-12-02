@@ -243,3 +243,280 @@
     animation: none;
   }
 }
+
+/* ======================================================= DETAIL PASS (2026-12-02)
+   Same text and photos; refined to match the navy / blue / orange used across the
+   site: navy overlay, frosted eyebrow chip, orange tagline diamonds, ringed checks,
+   orange + glass buttons (the logo discs are gone: the logo already sits in the
+   bar), and a slider bar with counter, caption, progress and prev / next. */
+
+/* navy overlay instead of charcoal, plus a soft fade into the page at the bottom */
+.hx {
+  background: #061a2b;
+}
+.hx-shade {
+  background:
+    linear-gradient(90deg, rgba(4, 20, 34, 0.9) 0%, rgba(4, 20, 34, 0.62) 38%, rgba(4, 20, 34, 0.18) 72%, rgba(4, 20, 34, 0.08) 100%),
+    linear-gradient(180deg, rgba(4, 20, 34, 0.55) 0%, rgba(4, 20, 34, 0) 22%, rgba(4, 20, 34, 0) 70%, rgba(4, 20, 34, 0.75) 100%);
+}
+.hx-layout {
+  padding-bottom: 24px;
+}
+
+/* eyebrow: frosted chip with an orange dot */
+.hx-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 7px 15px 7px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #e3f0fa;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.hx-tag-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f07a1a;
+  box-shadow: 0 0 0 4px rgba(240, 122, 26, 0.25);
+}
+
+/* tagline: words with small orange diamonds between them */
+.hx-tagline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 14px;
+  letter-spacing: 0.05em;
+}
+.hx-tagline > span {
+  display: inline-flex;
+  align-items: center;
+}
+.hx-diamond {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin: 0 clamp(10px, 1.2vw, 16px);
+  background: #f07a1a;
+  transform: rotate(45deg) translateY(-2px);
+  border-radius: 1px;
+}
+
+/* points: checks with a soft glowing ring */
+.hx-points {
+  gap: 12px;
+  margin-top: 26px;
+}
+.hx-check {
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(160deg, #1690dc 0%, #0d6fb0 100%);
+  box-shadow: 0 0 0 4px rgba(16, 130, 204, 0.22);
+}
+
+/* buttons: orange primary, frosted outline secondary, arrows that nudge */
+.hx-actions {
+  gap: 12px;
+  margin-top: 34px;
+}
+.hx-btn {
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 26px;
+  font-size: 1rem;
+  font-weight: 700;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.hx-btn svg {
+  transition: transform 0.2s ease;
+}
+.hx-btn.is-solid,
+.hx-btn.is-solid:hover,
+.hx-btn.is-solid:focus-visible {
+  background: linear-gradient(180deg, #d4610d 0%, #b9500a 100%);
+  border: 0;
+  box-shadow:
+    0 14px 28px -12px rgba(212, 97, 13, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.hx-btn.is-solid:hover {
+  transform: translateY(-2px);
+}
+.hx-btn.is-solid:hover svg {
+  transform: translateX(3px);
+}
+.hx-btn.is-line {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.hx-btn.is-line:hover,
+.hx-btn.is-line:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+.hx-btn.is-line:hover svg {
+  transform: translate(2px, -2px);
+}
+.hx-btn:focus-visible,
+.hx-arrow:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------- slider bar */
+.hx-bar {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(140px, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 36px);
+  padding-block: 18px 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.hx-now {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+  font-family: var(--font);
+}
+.hx-count {
+  flex: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(227, 240, 250, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+.hx-count b {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+.hx-caption {
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #e3f0fa;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.hx-progress {
+  display: flex;
+  gap: 6px;
+}
+.hx-seg {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.hx-seg.is-done {
+  background: rgba(255, 255, 255, 0.7);
+}
+.hx-fill {
+  position: absolute;
+  inset: 0;
+  background: #f07a1a;
+  transform-origin: 0 50%;
+  animation: hx-fill linear forwards;
+}
+.hx-fill.is-paused {
+  animation-play-state: paused;
+}
+@keyframes hx-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.hx-nav {
+  display: flex;
+  gap: 8px;
+}
+.hx-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.hx-arrow:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* phones: stacked copy, bar shows counter + progress + arrows, caption hidden */
+@media (max-width: 760px) {
+  .hx-shade {
+    background:
+      linear-gradient(0deg, rgba(4, 20, 34, 0.94) 0%, rgba(4, 20, 34, 0.62) 55%, rgba(4, 20, 34, 0.3) 100%),
+      linear-gradient(180deg, rgba(4, 20, 34, 0.55) 0%, rgba(4, 20, 34, 0) 22%);
+  }
+  .hx-layout {
+    padding-bottom: 20px;
+  }
+  .hx-tag {
+    margin-bottom: 14px;
+    font-size: 0.75rem;
+  }
+  .hx-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0 20px;
+  }
+  .hx-bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding-block: 14px 22px;
+    padding-right: 72px; /* clear of the round WhatsApp button */
+  }
+  .hx-caption {
+    display: none;
+  }
+  .hx-arrow {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-btn,
+  .hx-btn svg,
+  .hx-arrow {
+    transition: none;
+  }
+  .hx-btn.is-solid:hover {
+    transform: none;
+  }
+  .hx-fill {
+    animation: none;
+    transform: scaleX(1);
+  }
+}

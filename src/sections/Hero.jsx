@@ -1,10 +1,9 @@
 import '@fontsource/teko/500.css'
 import '@fontsource/teko/600.css'
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
-import { Check } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import BrandLogo from '../components/BrandLogo.jsx'
 import { EASE } from '../components/Reveal.jsx'
 import { HERO, HERO_SLIDES } from '../data/home.js'
 import './hero.css'
@@ -17,6 +16,9 @@ import './hero.css'
 // seconds per photograph — the same as the slow zoom (hero.css, hx-zoom 3s), so the
 // next photo comes as soon as the zoom ends (asked for, 2026-11-26: it used to wait)
 const STEP = 3
+
+// "FOUNDED DECEMBER 2011" → "Founded December 2011"
+const titleCase = (t) => t.toLowerCase().replace(/(^|\s)\w/g, (c) => c.toUpperCase())
 
 const rise = (reduce, delay) => ({
   initial: reduce ? false : { opacity: 0, y: 26 },
@@ -80,14 +82,22 @@ export default function Hero() {
 
       <div className="frame hx-layout">
         <div className="hx-copy">
+          {/* "FOUNDED DECEMBER 2011" as a frosted chip with an orange dot */}
           <motion.p className="hx-tag" {...rise(reduce, 0.15)}>
-            {HERO.eyebrow}
+            <span className="hx-tag-dot" aria-hidden="true" />
+            {titleCase(HERO.eyebrow)}
           </motion.p>
           <motion.h1 id="hero-title" className="hx-title" {...rise(reduce, 0.25)}>
             {HERO.title}
           </motion.h1>
-          <motion.p className="hx-tagline" {...rise(reduce, 0.37)}>
-            {HERO.tagline}
+          {/* "DESIGN • ENGINEERING • CONSTRUCTION" with small orange diamonds */}
+          <motion.p className="hx-tagline" aria-label={HERO.tagline} {...rise(reduce, 0.37)}>
+            {HERO.tagline.split('•').map((w, k) => (
+              <span key={w} aria-hidden="true">
+                {k > 0 && <i className="hx-diamond" />}
+                {w.trim()}
+              </span>
+            ))}
           </motion.p>
           <motion.ul className="hx-points" {...rise(reduce, 0.5)}>
             {HERO.points.map((p) => (
@@ -103,16 +113,37 @@ export default function Hero() {
             {HERO.actions.map((a) => (
               <Link key={a.label} to={a.to} className={`hx-btn ${a.primary ? 'is-solid' : 'is-line'}`}>
                 {a.label}
-                {/* the R TECHH logo in a round button after the label */}
-                <span className="hx-btn-logo" aria-hidden="true">
-                  <BrandLogo width={26} />
-                </span>
+                {a.primary ? <ArrowRight size={18} aria-hidden="true" /> : <ArrowUpRight size={18} aria-hidden="true" />}
               </Link>
             ))}
           </motion.div>
         </div>
       </div>
 
+      {/* slider bar: which photo (01 / 05), what it shows, progress, prev / next */}
+      <div className="frame hx-bar">
+        <div className="hx-now" aria-live="polite">
+          <span className="hx-count">
+            <b>{String(i + 1).padStart(2, '0')}</b> / {String(n).padStart(2, '0')}
+          </span>
+          <span className="hx-caption">{s.caption}</span>
+        </div>
+        <div className="hx-progress" aria-hidden="true">
+          {HERO_SLIDES.map((x, k) => (
+            <span key={x.image} className={`hx-seg ${k < i ? 'is-done' : ''}`}>
+              {k === i && <i key={i} className={`hx-fill ${playing ? '' : 'is-paused'}`} style={{ animationDuration: `${STEP}s` }} />}
+            </span>
+          ))}
+        </div>
+        <div className="hx-nav">
+          <button type="button" className="hx-arrow" onClick={() => go(i - 1)} aria-label="Previous photo">
+            <ChevronLeft size={18} />
+          </button>
+          <button type="button" className="hx-arrow" onClick={() => go(i + 1)} aria-label="Next photo">
+            <ChevronRight size={18} />
+          </button>
+        </div>
+      </div>
     </section>
   )
 }
