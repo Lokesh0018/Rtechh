@@ -120,3 +120,57 @@
     font-size: 0.78rem;
   }
 }
+
+/* --------------------------------------------- NAVY THEME (2026-12-02)
+   Recoloured to match the top bar: a deep navy band, frosted dark cards, white
+   figures, orange units, and the moving highlight in the bar's active blue. */
+.mx {
+  position: relative;
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(16, 130, 204, 0.22) 0%, rgba(16, 130, 204, 0) 55%),
+    linear-gradient(135deg, #061f31 0%, #08304a 55%, #0b4566 100%);
+}
+.mx-title {
+  color: #b9d3e6;
+}
+.mx-title::before {
+  background: #f07a1a;
+}
+.mx-stat {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(150, 200, 235, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.mx-stat:hover {
+  border-color: rgba(150, 200, 235, 0.35);
+}
+.mx-figure {
+  color: #ffffff;
+}
+.mx-caption {
+  color: #b9c9d6;
+}
+.mx-unit {
+  color: #f5a04a;
+}
+/* the highlighted card: filled in the bar's active blue */
+.mx-stat.is-on {
+  background: linear-gradient(160deg, #1690dc 0%, #0d6fb0 100%);
+  border-color: rgba(120, 200, 250, 0.6);
+  box-shadow:
+    0 18px 34px -18px rgba(16, 130, 204, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.mx-stat.is-on .mx-figure {
+  color: #ffffff;
+}
+.mx-stat.is-on .mx-caption {
+  color: #e3f2fc;
+}
+.mx-stat.is-on .mx-unit {
+  color: #ffd6a8;
+}
+/* the unit switches colour with the card at once, so orange never sits on the blue */
+.mx-unit {
+  transition: none;
+}
