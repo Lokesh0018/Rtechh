@@ -1,0 +1,472 @@
+/* ==========================================================================
+   About page header (abh-*), 2026-12-02: split hero on navy — words on the left,
+   the team photo framed on the right, figure cards under the words.
+   ========================================================================== */
+.abh {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(860px, 100svh);
+  display: flex;
+  align-items: center;
+  padding: calc(var(--header-h) + clamp(48px, 6vw, 84px)) 0 clamp(56px, 7vw, 96px);
+  color: #c3d3e0;
+  background:
+    radial-gradient(55% 70% at 0% 0%, rgba(16, 130, 204, 0.22) 0%, rgba(16, 130, 204, 0) 60%),
+    radial-gradient(45% 55% at 100% 100%, rgba(240, 122, 26, 0.12) 0%, rgba(240, 122, 26, 0) 60%),
+    linear-gradient(160deg, #051a2b 0%, #072a42 55%, #0a3756 100%);
+}
+.abh-grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(150, 200, 235, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 200, 235, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse at 25% 35%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 25% 35%, #000 0%, transparent 70%);
+}
+.abh-in {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 640px);
+  grid-template-areas:
+    'copy'
+    'stats';
+  row-gap: 36px;
+}
+
+/* ------------------------------------------------------------------ words */
+.abh-copy {
+  grid-area: copy;
+  align-self: end;
+}
+.abh-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 7px 15px 7px 12px;
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #cfe3f1;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(150, 200, 235, 0.22);
+  border-radius: 999px;
+}
+.abh-label-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f07a1a;
+  box-shadow: 0 0 0 4px rgba(240, 122, 26, 0.22);
+}
+.abh-title {
+  margin: 20px 0 0;
+  font-family: var(--font-head);
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+/* "R TECHH" stays together on its own line under "ABOUT" */
+.abh-name {
+  display: block;
+  white-space: nowrap;
+}
+.abh-r {
+  color: #1d9bf0;
+}
+.abh-t {
+  color: #f5911e;
+}
+.abh-intro {
+  max-width: 54ch;
+  margin: 22px 0 0;
+  font-family: var(--font);
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.7;
+  color: #b9c9d6;
+}
+.abh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+.abh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  font-family: var(--font);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 999px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.abh-btn svg {
+  transition: transform 0.2s ease;
+}
+.abh-btn.is-primary {
+  background: linear-gradient(180deg, #d4610d 0%, #b9500a 100%);
+  box-shadow:
+    0 14px 28px -12px rgba(212, 97, 13, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.abh-btn.is-primary:hover {
+  transform: translateY(-2px);
+}
+.abh-btn.is-primary:hover svg {
+  transform: translateX(3px);
+}
+.abh-btn.is-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.abh-btn.is-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.abh-btn.is-ghost:hover svg {
+  transform: translate(2px, -2px);
+}
+.abh-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------- background photo */
+.abh-bg {
+  position: absolute;
+  inset: 0 0 0 36%;
+  z-index: -2;
+  /* fades in from the navy on its left edge */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 18%, #000 42%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.55) 18%, #000 42%);
+}
+.abh-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* soft navy at the top (under the bar) and the bottom, a little colour grading */
+.abh-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(5, 26, 43, 0.55) 0%, rgba(5, 26, 43, 0) 26%, rgba(5, 26, 43, 0) 70%, rgba(5, 26, 43, 0.85) 100%),
+    linear-gradient(90deg, rgba(5, 26, 43, 0.35) 30%, rgba(5, 26, 43, 0) 60%);
+  pointer-events: none;
+}
+/* frosted badge on the photo side, bottom right */
+.abh-badge {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px 12px 12px;
+  font-family: var(--font);
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: #c9d8e4;
+  background: rgba(6, 31, 49, 0.72);
+  border: 1px solid rgba(150, 200, 235, 0.25);
+  border-radius: 16px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 34px -16px rgba(0, 0, 0, 0.7);
+}
+.abh-badge svg {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  color: #ffffff;
+  background: linear-gradient(160deg, #1690dc 0%, #0d6fb0 100%);
+  border-radius: 10px;
+}
+.abh-badge b {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* ----------------------------------------------------------------- figures */
+.abh-stats {
+  grid-area: stats;
+  align-self: start;
+  max-width: 560px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.abh-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+  padding: 16px 16px 14px;
+  background: rgba(6, 31, 49, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(150, 200, 235, 0.18);
+  border-radius: 16px;
+}
+.abh-stat dd {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.abh-stat dt {
+  font-family: var(--font);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #8fb1c9;
+}
+.abh-stat:first-child {
+  border-color: rgba(240, 122, 26, 0.45);
+}
+.abh-stat:first-child dd {
+  color: #f5a04a;
+}
+
+/* ------------------------------------------------------------ smaller screens */
+@media (max-width: 999px) {
+  /* the photo fills the whole header behind a deeper navy shade */
+  .abh-bg {
+    inset: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .abh-shade {
+    background:
+      linear-gradient(180deg, rgba(5, 26, 43, 0.7) 0%, rgba(5, 26, 43, 0.82) 45%, rgba(5, 26, 43, 0.95) 100%);
+  }
+  .abh-badge {
+    position: static;
+    justify-self: start;
+  }
+  .abh-in {
+    grid-template-areas:
+      'copy'
+      'stats'
+      'badge';
+  }
+  .abh-badge {
+    grid-area: badge;
+  }
+}
+@media (max-width: 520px) {
+  .abh-btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  .abh-stats {
+    gap: 8px;
+  }
+  .abh-stat {
+    padding: 12px 10px;
+  }
+  .abh-stat dd {
+    font-size: 1.05rem;
+  }
+  .abh-stat dt {
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abh-btn,
+  .abh-btn svg {
+    transition: none;
+  }
+  .abh-btn.is-primary:hover {
+    transform: none;
+  }
+}
+
+/* ===================================================== detail pass (2026-12-02)
+   headline glow + gradients, accent bar, intro rule, strength chips, stat icons,
+   hover lift */
+.abh-title {
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.35);
+}
+.abh-r,
+.abh-t {
+  text-shadow: none;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.abh-r {
+  background-image: linear-gradient(180deg, #4fb3f6 0%, #1082cc 100%);
+}
+.abh-t {
+  background-image: linear-gradient(180deg, #ffb15c 0%, #f07a1a 100%);
+}
+.abh-accent {
+  display: block;
+  width: 88px;
+  height: 4px;
+  margin-top: 22px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #f07a1a 0%, #f5a04a 45%, #1690dc 100%);
+}
+.abh-intro {
+  margin-top: 20px;
+  padding-left: 16px;
+  border-left: 2px solid rgba(240, 122, 26, 0.7);
+}
+
+/* strengths */
+.abh-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.abh-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px 7px 9px;
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #e3f0fa;
+  background: rgba(6, 31, 49, 0.5);
+  border: 1px solid rgba(150, 200, 235, 0.2);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.abh-chips svg {
+  color: #4fb3f6;
+}
+
+/* figure cards: icon, hover lift with an orange top edge */
+.abh-stat {
+  position: relative;
+  overflow: hidden;
+  padding-top: 50px;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+.abh-stat::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, #f07a1a, #1690dc);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s ease;
+}
+.abh-stat:hover {
+  transform: translateY(-3px);
+  background: rgba(6, 31, 49, 0.7);
+  border-color: rgba(150, 200, 235, 0.35);
+}
+.abh-stat:hover::before {
+  transform: scaleX(1);
+}
+.abh-stat-ico {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: #ffffff;
+  background: linear-gradient(160deg, #1690dc 0%, #0d6fb0 100%);
+  border-radius: 9px;
+}
+.abh-stat:first-child .abh-stat-ico {
+  background: linear-gradient(160deg, #f07a1a 0%, #c4560b 100%);
+}
+
+@media (max-width: 520px) {
+  .abh-stat {
+    padding-top: 44px;
+  }
+  .abh-stat-ico {
+    top: 10px;
+    left: 10px;
+    width: 24px;
+    height: 24px;
+  }
+  .abh-chips li {
+    font-size: 0.76rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .abh-stat,
+  .abh-stat::before {
+    transition: none;
+  }
+  .abh-stat:hover {
+    transform: none;
+  }
+}
+
+/* compact spacing so the words, chips, buttons and figures fit the first screen */
+.abh {
+  padding-top: calc(var(--header-h) + clamp(28px, 3.5vw, 48px));
+  padding-bottom: clamp(48px, 5vw, 72px);
+}
+.abh-in {
+  grid-template-columns: minmax(0, 700px);
+  row-gap: 26px;
+}
+.abh-title {
+  margin-top: 16px;
+  font-size: clamp(2.6rem, 5.2vw, 4.3rem);
+}
+.abh-accent {
+  margin-top: 16px;
+}
+.abh-intro {
+  margin-top: 16px;
+}
+.abh-chips {
+  margin-top: 16px;
+  gap: 6px;
+}
+.abh-chips li {
+  font-size: 0.78rem;
+  padding: 6px 11px 6px 8px;
+}
+.abh-actions {
+  margin-top: 22px;
+}

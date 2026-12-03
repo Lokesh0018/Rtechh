@@ -1294,7 +1294,7 @@ h3,
 /* flat state: a soft dark shade at the top keeps the white words readable on the photo */
 .header::before {
   display: block;
-  background: linear-gradient(180deg, rgba(3, 18, 30, 0.55) 0%, rgba(3, 18, 30, 0) 100%);
+  background: linear-gradient(180deg, rgba(3, 18, 30, 0.62) 0%, rgba(3, 18, 30, 0.18) 70%, rgba(3, 18, 30, 0) 100%);
   opacity: 1;
   box-shadow: none;
 }
@@ -1571,4 +1571,43 @@ html::-webkit-scrollbar-thumb {
 }
 html::-webkit-scrollbar-thumb:hover {
   background: #1279ab;
+}
+
+/* clear bar over a light page top (Gallery, Global): navy words, no dark shade.
+   From the first scroll the usual navy pill takes over. */
+.header.is-light::before {
+  opacity: 0;
+}
+.header.is-light .nav-link,
+.header.is-light .nav-caret {
+  color: #0f1f33;
+}
+.header.is-light .nav-link:hover {
+  color: #0b5f9e;
+}
+.header.is-light .nav-item:not(:last-child):hover {
+  background: rgba(11, 51, 104, 0.08);
+}
+.header.is-light .nav-item:not(:last-child):has(> .nav-link.active) .nav-link,
+.header.is-light .nav-item:not(:last-child):has(> .nav-link.active) .nav-caret {
+  color: #ffffff;
+}
+.header.is-light .nav-item:last-child .nav-link {
+  color: #ffffff;
+}
+.header.is-light .brand-name {
+  -webkit-text-fill-color: #0f1f33;
+  color: #0f1f33;
+}
+.header.is-light .brand-tag {
+  color: #4f5966;
+}
+.header.is-light .burger {
+  color: #0f1f33;
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(11, 51, 104, 0.2);
+}
+.header.is-light a:focus-visible,
+.header.is-light button:focus-visible {
+  outline-color: #0b5f9e;
 }

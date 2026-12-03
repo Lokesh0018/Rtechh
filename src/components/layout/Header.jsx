@@ -8,6 +8,9 @@ import BrandLogo from '../ui/BrandLogo.jsx'
 import NavDrop from './NavDrop.jsx'
 
 const EASE = [0.16, 1, 0.3, 1]
+// routes whose page starts on a light background: before the first scroll the clear
+// bar shows navy words there instead of white
+const LIGHT_TOP = ['/gallery', '/global']
 // menu items that open the white dropdown (a symbol per row) instead of the plain
 // small list (desktop only)
 const DROPS = { SERVICES: SERVICES_DROP, PROJECTS: PROJECTS_DROP }
@@ -61,11 +64,13 @@ export default function Header() {
   // Every page: a flat, clear bar at the very top, the navy pill from the first
   // scroll (asked for, 2026-12-02: inner pages used to show the pill at once)
   const isSolid = solid || open
+  // pages whose top is light (cream / pale photo): the clear bar uses navy words there
+  const lightTop = !isSolid && LIGHT_TOP.includes(pathname)
 
   return (
     <>
       <motion.header
-        className={`header ${isSolid ? 'is-solid' : ''}`}
+        className={`header ${isSolid ? 'is-solid' : ''}${lightTop ? ' is-light' : ''}`}
         animate={{ y: hidden ? '-100%' : '0%' }}
         transition={{ duration: 0.45, ease: EASE }}
       >
