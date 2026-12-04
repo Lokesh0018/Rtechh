@@ -163,7 +163,15 @@ const PHOTO_OF = (() => {
 // { src, alt, own, credit? }: alt is empty for representative photos (they don't show
 // this project); credit is set for the Wikimedia Commons photos; src is null where
 // there is no matching photograph
-export const projectPhoto = (p) => PHOTO_OF[p.id]
+// Enhanced representative image for Metkore; retain the pool order for other projects.
+const PROJECT_COVER_OVERRIDES = {
+  'metkore-mrp': {
+    src: '/images/projects/metkore-alloys-mrp-4k.webp',
+    alt: 'Rotary scrubber shell fabrication in an industrial workshop',
+    own: false,
+  },
+}
+export const projectPhoto = (p) => PROJECT_COVER_OVERRIDES[p.id] || PHOTO_OF[p.id]
 
 export function relatedToProject(project, limit = 3) {
   const same = PROJECTS.filter((p) => p.id !== project.id && (p.product === project.product || p.country === project.country))

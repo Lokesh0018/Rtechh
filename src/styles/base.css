@@ -342,15 +342,21 @@ button {
 /* while a photo is open full screen (or the phone menu is open) the WhatsApp button
    steps out of the way, so it never covers the viewer's next / close buttons
    (asked for: it sat over the "next" arrow on phones) */
-body:has(.lbx, .lightbox, .mobile-menu) .whatsapp {
+body:has(.lbx, .lightbox, .mobile-menu, .pjw-backdrop) .whatsapp {
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
 }
 /* the top bar too while a photo is open, so the viewer's own close button (top
-   right) is never under the menu button */
-body:has(.lbx, .lightbox) .header {
+   right) is never under the menu button (and while a project's window is open) */
+body:has(.lbx, .lightbox, .pjw-backdrop) .header {
   visibility: hidden;
+}
+/* a project's window: the navbar fades right away (asked for) */
+html.pjw-open .header {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* 4 — header -------------------------------------------------------------- */

@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Suspense, lazy, useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import Footer from './components/layout/Footer.jsx'
 import Header from './components/layout/Header.jsx'
 import WhatsAppButton from './components/layout/WhatsAppButton.jsx'
@@ -15,7 +15,6 @@ const EngineeringPage = lazy(() => import('./pages/EngineeringPage.jsx'))
 const GalleryPage = lazy(() => import('./pages/GalleryPage.jsx'))
 const GlobalPage = lazy(() => import('./pages/GlobalPage.jsx'))
 const NotFound = lazy(() => import('./pages/NotFound.jsx'))
-const ProjectDetail = lazy(() => import('./pages/ProjectDetail.jsx'))
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage.jsx'))
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail.jsx'))
 const ServicesPage = lazy(() => import('./pages/ServicesPage.jsx'))
@@ -23,6 +22,12 @@ const ServicesPage = lazy(() => import('./pages/ServicesPage.jsx'))
 // shown for the fraction of a second while a page's code arrives
 function PageLoading() {
   return <div className="page-loading" aria-busy="true" aria-label="Loading page" />
+}
+
+// an old /projects/<id> address: the Projects page with that project's window open
+function ProjectRedirect() {
+  const { id } = useParams()
+  return <Navigate to={`/projects?project=${encodeURIComponent(id)}`} replace />
 }
 
 /* Every new page starts at the top (filter changes on the same page do not scroll). */
@@ -64,7 +69,9 @@ export default function App() {
               <Route path="/services" element={<ServicesPage />} />
               <Route path="/services/:slug" element={<ServiceDetail />} />
               <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/projects/:id" element={<ProjectDetail />} />
+              {/* (the separate project page was removed: asked for) old addresses open
+                  the project's window on the Projects page */}
+              <Route path="/projects/:id" element={<ProjectRedirect />} />
               <Route path="/engineering" element={<EngineeringPage />} />
               <Route path="/gallery" element={<GalleryPage />} />
               <Route path="/global" element={<GlobalPage />} />

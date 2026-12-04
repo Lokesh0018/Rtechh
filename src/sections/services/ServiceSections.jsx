@@ -309,7 +309,7 @@ export function ServiceRelated({ slug }) {
         <ul className="sdr-grid">
           {list.map((p, i) => (
             <motion.li key={p.id} {...rise(reduce, (i % 3) * 0.06)}>
-              <Link to={`/projects/${p.id}`} className="sdr-card">
+              <Link to={`/projects?project=${p.id}`} className="sdr-card">
                 <span className="sdr-top">
                   <span className="sdr-status">{p.status}</span>
                   {p.product && <span className="sdr-alloy">{p.product}</span>}

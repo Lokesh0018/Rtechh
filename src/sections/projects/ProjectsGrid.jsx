@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Gauge, MapPin } from 'lucide-react'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { projectPhoto } from '../../data/related.js'
 import './ProjectsGrid.css'
 
@@ -19,7 +19,8 @@ import './ProjectsGrid.css'
    project a white rounded card: the photo with the product as an orange tag, the
    name, the capacity and the place with small icons, and "View project" with an
    arrow; pointing at a card lifts it, eases the photo in and draws an orange line
-   along its top. The cards come in one after another. */
+   along its top. The cards come in one after another. A card opens its project in
+   a window over the page (ProjectModal.jsx), in place of the separate page. */
 
 // the headings: furnace (MVA) projects by their main alloy, then the other plants
 export const GROUPS = [
@@ -50,6 +51,13 @@ export default function ProjectsGrid({ projects }) {
   const groups = GROUPS.map((g) => ({ ...g, list: projects.filter((p) => groupOf(p) === g.id) })).filter((g) => g.list.length)
   // (the "All" heading was removed: asked for; the first heading opens)
   const tabs = groups
+  const [params] = useSearchParams()
+  // a card opens its project in a window over this page (?project=…)
+  const openLink = (id) => {
+    const next = new URLSearchParams(params)
+    next.set('project', id)
+    return `?${next.toString()}`
+  }
   const [pick, setPick] = useState(groups[0]?.id)
   const active = tabs.find((t) => t.id === pick) || tabs[0]
   if (!active) return null
@@ -111,7 +119,7 @@ export default function ProjectsGrid({ projects }) {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.45, ease: 'easeOut', delay: Math.min(i, 9) * 0.04 }}
                 >
-                  <Link to={`/projects/${p.id}`} className="pjg-card">
+                  <Link to={openLink(p.id)} state={{ fromCard: true }} preventScrollReset className="pjg-card" aria-haspopup="dialog">
                     <span className="pjg-photo">
                       {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <span className="prj-plain" aria-hidden="true" />}
                       {p.product && <span className="pjg-tag">{p.product}</span>}

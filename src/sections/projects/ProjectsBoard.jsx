@@ -32,7 +32,7 @@ export const ALLOYS = [
    Also used for "Related projects" on each project's page. */
 export function RegisterCard({ p }) {
   return (
-    <Link to={`/projects/${p.id}`} className={`prc is-${p.status}`}>
+    <Link to={`/projects?project=${p.id}`} className={`prc is-${p.status}`}>
       {p.product && (
         <span className="prc-top">
           <span className="prc-alloy">{p.product}</span>
@@ -62,7 +62,7 @@ export function ProjectPhotoCard({ p, delay = 0 }) {
   const photo = projectPhoto(p)
   const view = { once: true, margin: '0px 0px -8% 0px' }
   return (
-    <Link to={`/projects/${p.id}`} className="pjc" aria-label={`${p.capacity}, ${p.client}: view project`}>
+    <Link to={`/projects?project=${p.id}`} className="pjc" aria-label={`${p.capacity}, ${p.client}: view project`}>
       <motion.span
         className="pjc-photo"
         aria-hidden="true"
@@ -121,7 +121,7 @@ export function ProjectMiniCard({ p, delay = 0 }) {
       viewport={{ once: true, margin: '0px 0px -5% 0px' }}
       transition={{ duration: 0.55, ease: EASE, delay }}
     >
-      <Link to={`/projects/${p.id}`} className="pjm">
+      <Link to={`/projects?project=${p.id}`} className="pjm">
         {projectPhoto(p).src ? <img className="pjm-thumb" src={projectPhoto(p).src} alt="" loading="lazy" decoding="async" /> : <span className="pjm-thumb prj-plain" />}
         <span className="pjm-text">
           <span className="pjm-cap">{p.capacity}</span>

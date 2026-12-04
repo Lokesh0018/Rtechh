@@ -3,7 +3,10 @@ import ProjectsBoard, { ALLOYS, STATUS } from '../sections/projects/ProjectsBoar
 import ServicesHero from '../sections/services/ServicesHero.jsx'
 import { LOCATIONS, PROJECTS } from '../data/projects.js'
 import usePageTitle from '../hooks/usePageTitle.js'
-import { useSearchParams } from 'react-router-dom'
+import { useCallback } from 'react'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import ProjectModal from '../sections/projects/ProjectModal.jsx'
+import { groupOf } from '../sections/projects/ProjectsGrid.jsx'
 
 // flag file per country (public/images/flags)
 const FLAG = {
@@ -26,6 +29,28 @@ export default function ProjectsPage() {
   const q = params.get('q') || ''
   // clear every filter
   const reset = () => setParams({}, { replace: true, preventScrollReset: true })
+
+  // one project in a window over the page (?project=…; in place of the separate
+  // project page): previous / next move through the projects under the same heading
+  const navigate = useNavigate()
+  const location = useLocation()
+  const open = PROJECTS.find((p) => p.id === params.get('project')) || null
+  const siblings = open ? PROJECTS.filter((p) => groupOf(p) === groupOf(open)) : []
+  const withProject = (id) => {
+    const next = new URLSearchParams(params)
+    if (id) next.set('project', id)
+    else next.delete('project')
+    return next
+  }
+  const closeProject = useCallback(() => {
+    // opened from a card: step back (so the back button and × agree); else just drop it
+    if (location.state?.fromCard) navigate(-1)
+    else setParams(withProject(null), { replace: true, preventScrollReset: true })
+  }, [location.state, navigate, params]) // eslint-disable-line react-hooks/exhaustive-deps
+  const goProject = useCallback(
+    (id) => setParams(withProject(id), { replace: true, preventScrollReset: true, state: location.state }),
+    [params, location.state], // eslint-disable-line react-hooks/exhaustive-deps
+  )
 
   return (
     <div className="pg pg-projects">
@@ -52,6 +77,8 @@ export default function ProjectsPage() {
       />
 
       <ProjectsBoard projects={PROJECTS} status={status} alloy={alloy} q={q} reset={reset} />
+
+      <ProjectModal project={open} list={siblings} onClose={closeProject} onGo={goProject} />
 
       <EnquiryBand secondary={{ label: 'EXPLORE OUR CAPABILITIES', to: '/services' }} />
     </div>
