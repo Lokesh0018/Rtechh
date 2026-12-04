@@ -221,9 +221,21 @@
   list-style: none;
   animation: atm-slide 42s linear infinite; /* a new card reaches the middle (and turns orange) about every 3 s */
 }
-.atm-drow:hover .atm-dtrack,
 .atm-drow:focus-within .atm-dtrack {
   animation-play-state: paused;
+}
+/* pause while pointed at, only with a real pointer (a tap on a phone leaves a
+   sticky :hover that would stop the row) */
+@media (hover: hover) {
+  .atm-drow:hover .atm-dtrack {
+    animation-play-state: paused;
+  }
+}
+/* phones: the same sliding row as on desktop, cards a little narrower */
+@media (max-width: 559px) {
+  .atm-dcard {
+    flex-basis: min(70vw, 240px);
+  }
 }
 @keyframes atm-slide {
   to {
@@ -404,60 +416,6 @@
   .atm-dtrack {
     animation: none;
   }
-}
-
-/* phones (asked for: like the Journey section): the departments part is held on
-   screen, filling it, while the page scrolls; the row slides one card at a time into
-   the first card's place (set from the scroll in AboutTeam.jsx), the ones gone by
-   fade away; after the last card the page carries on */
-.atm-dpin.is-on > .atm-dblock {
-  position: sticky;
-  top: 0;
-  display: flex;
-  flex-direction: column;
-  height: 100svh; /* exactly the screen: heading, cards, then the photo filling the rest */
-  margin-inline: calc(-1 * var(--gutter));
-  padding: 28px var(--gutter) 20px;
-  background: #eaf0f6; /* the section's own colour, covering what scrolls beneath */
-}
-.atm-dphoto {
-  position: relative;
-  flex: 1 1 0;
-  min-height: 0;
-  width: 100%;
-  margin-top: 6px;
-  overflow: hidden;
-  background: #d9e1e8;
-  border-radius: 16px;
-  box-shadow: 0 20px 40px -28px rgba(15, 42, 68, 0.6);
-}
-.atm-dphoto img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.45s ease;
-}
-.atm-dphoto img.is-on {
-  opacity: 1;
-}
-.atm-dpin.is-on .atm-team-h {
-  margin-top: 0;
-}
-.atm-dpin.is-on .atm-dtrack {
-  animation: none;
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.atm-dpin.is-on .atm-dcard {
-  flex-basis: min(74vw, 290px);
-  transition:
-    box-shadow 0.35s ease,
-    opacity 0.35s ease;
-}
-.atm-dpin.is-on .atm-dcard.is-past {
-  opacity: 0;
 }
 
 /* closing card: an invitation to work with the team, solid R TECHH blue */
