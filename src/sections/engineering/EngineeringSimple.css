@@ -1,83 +1,79 @@
 /* ==========================================================================
-   Engineering page, simple: the six disciplines as plain photo cards on a steel
-   silver field (logo colours: silver background, blue labels, the site's orange
-   for the highlighted heading words — one highlight colour across the page).
+   Engineering page — the six disciplines (egp-*), 2026-12-04: restyled like the
+   Projects grid and Key Highlights — light ground, a pill label, the heading's
+   last word in blue, white rounded cards with the photo, its number, the area in
+   blue, title, text and tag chips; navy / blue / orange.
+   (The old header rules for this page were removed: it now uses ServicesHero.)
    ========================================================================== */
-
-/* the page header, from the user's reference (2026-11-23): the plant photo across
-   the whole first screen, a dark see-through navy shade on the left only (the
-   furnace on the right stays bright), a short orange line above the two-line
-   heading */
-.pg-eng .swh.is-light .swh-shade {
-  background:
-    linear-gradient(90deg, rgba(6, 16, 30, 0.86) 0%, rgba(6, 16, 30, 0.74) 30%, rgba(6, 16, 30, 0.42) 50%, rgba(6, 16, 30, 0.1) 64%, rgba(6, 16, 30, 0) 74%),
-    linear-gradient(180deg, rgba(6, 16, 30, 0.35) 0%, rgba(6, 16, 30, 0) 22%);
-}
-.pg-eng .swh-title {
-  max-width: none;
-}
-.pg-eng .swh-title::before {
-  content: '';
-  display: block;
-  width: 60px;
-  height: 3px;
-  margin-bottom: clamp(16px, 2.4vh, 26px);
-  background: #f59a23;
-  border-radius: 2px;
-}
-.pg-eng .swh-intro {
-  max-width: 58ch;
-}
-/* phones: the words cover most of the photo, so the shade covers it all */
-@media (max-width: 899px) {
-  .pg-eng .swh.is-light .swh-shade {
-    background: linear-gradient(180deg, rgba(6, 16, 30, 0.5) 0%, rgba(6, 16, 30, 0.8) 100%);
-  }
-}
 .egp {
-  padding-block: clamp(40px, 4.6vw, 68px);
-  background: #eef1f4;
+  padding-block: clamp(56px, 7vw, 100px);
+  background:
+    radial-gradient(45% 40% at 0% 0%, rgba(16, 130, 204, 0.08) 0%, rgba(16, 130, 204, 0) 70%),
+    linear-gradient(180deg, #f4f7fa 0%, #ffffff 100%);
 }
-.egp-eyebrow {
+
+/* heading block: label and heading on the left, the line on the right */
+.egp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 40px;
+}
+.egp-label {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  margin: 0;
+  padding: 7px 15px 7px 12px;
   font-family: var(--font);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
-  color: #b8650b;
+  letter-spacing: 0.03em;
+  color: #0b4f74;
+  background: #ffffff;
+  border: 1px solid rgba(11, 79, 116, 0.16);
+  border-radius: 999px;
+  box-shadow: 0 6px 16px -10px rgba(11, 51, 104, 0.35);
 }
-.egp-eyebrow::before {
-  content: '';
-  width: 28px;
-  height: 2px;
-  background: #f59a23;
+.egp-label span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f07a1a;
+  box-shadow: 0 0 0 4px rgba(240, 122, 26, 0.18);
 }
 .egp-heading {
-  margin-top: 10px;
+  margin: 14px 0 0;
   font-family: var(--font-head);
-  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
   font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.015em;
-  color: #16181d;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #0f1f33;
 }
 .egp-heading span {
-  color: #f59a23;
+  background: linear-gradient(90deg, #0d6fb0 0%, #1690dc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 .egp-sub {
-  max-width: 64ch;
-  margin-top: 10px;
+  max-width: 46ch;
+  margin: 0;
+  padding-left: 16px;
   font-family: var(--font);
-  font-size: clamp(0.9375rem, 1.1vw, 1.0313rem);
-  line-height: 1.6;
-  color: #4a5563;
+  font-size: clamp(0.95rem, 1.1vw, 1.03rem);
+  line-height: 1.65;
+  color: #4f5966;
+  border-left: 3px solid #f07a1a;
 }
+
+/* ------------------------------------------------------------------ cards */
 .egp-grid {
   display: grid;
-  gap: 16px;
-  margin: clamp(20px, 2.6vw, 30px) 0 0;
+  gap: clamp(16px, 2vw, 24px);
+  margin: clamp(28px, 3.2vw, 44px) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -92,55 +88,150 @@
   }
 }
 .egp-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   background: #ffffff;
-  border: 1px solid rgba(22, 24, 29, 0.08);
-  border-radius: 14px;
+  border: 1px solid #e3e9ef;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px -30px rgba(11, 51, 104, 0.45);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+/* the orange → blue line drawn along the top when pointed at */
+.egp-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 2;
+  height: 3px;
+  background: linear-gradient(90deg, #f07a1a, #1690dc);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s ease;
+}
+.egp-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(16, 130, 204, 0.3);
+  box-shadow: 0 28px 54px -30px rgba(11, 51, 104, 0.55);
+}
+.egp-card:hover::before {
+  transform: scaleX(1);
 }
 .egp-photo {
-  height: clamp(150px, 13vw, 180px);
+  position: relative;
+  aspect-ratio: 16 / 10;
   margin: 0;
   overflow: hidden;
+  background: #e4e9ee;
+}
+.egp-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 26, 43, 0) 55%, rgba(5, 26, 43, 0.35) 100%);
 }
 .egp-photo img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.egp-card:hover .egp-photo img {
+  transform: scale(1.06);
+}
+/* the discipline's number, on the photo */
+.egp-n {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 12px;
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 32px;
+  padding: 0 10px;
+  font-family: var(--font-head);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: rgba(7, 42, 66, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.25s ease;
+}
+.egp-card:hover .egp-n {
+  background: linear-gradient(135deg, #d4610d 0%, #b9500a 100%);
 }
 .egp-body {
-  padding: 16px 18px 20px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px 20px 20px;
 }
 .egp-area {
+  margin: 0;
   font-family: var(--font);
-  font-size: 0.6875rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #0b6fb8;
+  letter-spacing: 0.02em;
+  color: #0d6fb0;
 }
 .egp-title {
-  margin-top: 6px;
+  margin: 6px 0 0;
   font-family: var(--font-head);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-weight: 700;
   line-height: 1.3;
-  color: #16181d;
+  color: #0f1f33;
+  transition: color 0.2s ease;
+}
+.egp-card:hover .egp-title {
+  color: #c4560b;
 }
 .egp-text {
-  margin-top: 6px;
+  margin: 8px 0 0;
   font-family: var(--font);
-  font-size: 0.8438rem;
-  line-height: 1.55;
-  color: #4a5563;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #4f5966;
+}
+/* the tags as small chips, at the foot of the card */
+.egp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: auto 0 0;
+  padding: 16px 0 0;
+  list-style: none;
+}
+.egp-tags li {
+  padding: 4px 10px;
+  font-family: var(--font);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #0b4f74;
+  background: #eef5fa;
+  border: 1px solid #d6e6f2;
+  border-radius: 999px;
 }
 
-/* phones (asked for: professional, no long text on mobile): the disciplines two a
-   row as small photo cards — photo, label and name (the full text stays on wider
-   screens) */
+/* phones (no long text on mobile, as asked before): two a row — photo with its
+   number, the area and the title */
 @media (max-width: 639px) {
   .egp {
-    padding-block: 34px;
+    padding-block: 40px;
+  }
+  .egp-head {
+    flex-direction: column;
+    align-items: flex-start;
   }
   .egp-sub {
     font-size: 0.92rem;
@@ -148,22 +239,28 @@
   .egp-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-    margin-top: 18px;
+    margin-top: 22px;
   }
   .egp-card {
-    border-radius: 12px;
+    border-radius: 14px;
   }
   .egp-photo {
-    height: auto;
     aspect-ratio: 4 / 3;
+  }
+  .egp-n {
+    top: 8px;
+    left: 8px;
+    min-width: 32px;
+    height: 26px;
+    padding: 0 8px;
+    font-size: 0.72rem;
   }
   .egp-body {
     padding: 11px 12px 13px;
   }
   .egp-area {
-    font-size: 0.58rem;
-    letter-spacing: 0.1em;
-    line-height: 1.4;
+    font-size: 0.66rem;
+    line-height: 1.35;
   }
   .egp-title {
     margin-top: 4px;
@@ -173,6 +270,19 @@
   .egp-text,
   .egp-tags {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .egp-card,
+  .egp-card::before,
+  .egp-photo img,
+  .egp-n,
+  .egp-title {
+    transition: none;
+  }
+  .egp-card:hover {
+    transform: none;
   }
 }
 
