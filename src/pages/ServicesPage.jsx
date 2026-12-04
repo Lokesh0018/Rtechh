@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import EnquiryBand from '../components/shared/EnquiryBand.jsx'
 import ServiceCarousel from '../sections/services/ServiceCarousel.jsx'
-import ServiceHeroWide from '../components/shared/ServiceHeroWide.jsx'
+import ServicesHero from '../sections/services/ServicesHero.jsx'
 import { EASE } from '../components/ui/Reveal.jsx'
 import { CAPABILITIES, SERVICES } from '../data/services.js'
 import usePageTitle from '../hooks/usePageTitle.js'
@@ -30,32 +30,21 @@ export default function ServicesPage() {
   const reduce = useReducedMotion()
   return (
     <div className="pg pg-services">
-      {/* the photo as the whole header's background with a soft dark shade, like the
-          About page (asked for) */}
-      <ServiceHeroWide
-        short
-        orange
-        eyebrow="OUR CORE SERVICES"
-        title="SERVICES & CAPABILITIES"
-        // (the line of text under the heading — "Comprehensive engineering, procurement,
-        // fabrication…" — was removed: asked for, 2026-12-01)
-        crumbs={[{ label: 'SERVICES' }]}
-        // the furnace plant with its overhead crane as the whole header's background,
-        // like the About page (asked for: this photo, "background lo pettu"); its own
-        // photo, on no other page and on none of the service cards
+      {/* the page's own hero (2026-12-04): the plant photo as the background, the
+          title, buttons and figure cards on the left, a service index on the right */}
+      <ServicesHero
+        services={SERVICES}
+        capabilities={CAPABILITIES}
         image="/images/industry/furnace-building-crane-hd.jpg"
         imageAlt="Ferro alloy furnace plant with its overhead crane and steel structure"
         focus="30% 45%"
-        // the user's own header picture (2026-11-28): the crane photo on the left and,
-        // behind a slanted white line on the right, the furnace tapping into the ladle
-        // (chosen to match: the same kind of plant, yellow railings and steel)
-        side={{ src: '/images/industry/saf-furnace-tapping-hd.jpg', alt: 'Submerged arc furnace tapping molten metal into a ladle', focus: '50% 42%', vivid: true }}
+        listId="our-services"
       />
 
       {/* the nine services as a centre-focus carousel (the user's "theme carousel"
           reference): the chosen card large in the middle, smaller ones on each side,
           moving on by itself; a tag, the title, a short line and "Explore Service" */}
-      <section className="sv-row-sec" aria-label="Our services">
+      <section id="our-services" className="sv-row-sec" aria-label="Our services">
         <ServiceCarousel
           services={SERVICES}
           photoOf={(s) => CARD_PHOTO[s.slug] || s.cardImage}

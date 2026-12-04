@@ -1,0 +1,266 @@
+/* ==========================================================================
+   Services page header (svh-*), 2026-12-04: navy hero with the plant photo as the
+   background on the right, the words, buttons and figure cards on the left (the photo shown clearly). Same family as the About hero (abh-*).
+   ========================================================================== */
+.svh {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: min(820px, 100svh);
+  display: flex;
+  align-items: center;
+  padding: calc(var(--header-h) + clamp(36px, 5vw, 64px)) 0 clamp(44px, 6vw, 72px);
+  color: #c3d3e0;
+  background:
+    radial-gradient(55% 70% at 0% 0%, rgba(16, 130, 204, 0.22) 0%, rgba(16, 130, 204, 0) 60%),
+    radial-gradient(45% 55% at 100% 100%, rgba(240, 122, 26, 0.14) 0%, rgba(240, 122, 26, 0) 60%),
+    linear-gradient(160deg, #051a2b 0%, #072a42 55%, #0a3756 100%);
+}
+/* the plant photo across the whole header, shown clearly (asked for): a little
+   extra colour and sharpness, and only a soft shade on the left behind the words */
+.svh-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.svh-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.12) contrast(1.06);
+}
+.svh-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(5, 26, 43, 0.86) 0%, rgba(5, 26, 43, 0.6) 32%, rgba(5, 26, 43, 0.12) 62%, rgba(5, 26, 43, 0) 100%),
+    linear-gradient(180deg, rgba(5, 26, 43, 0.45) 0%, rgba(5, 26, 43, 0) 22%, rgba(5, 26, 43, 0) 78%, rgba(5, 26, 43, 0.5) 100%);
+}
+.svh-grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(150, 200, 235, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 200, 235, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 40% 60% at 15% 45%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(ellipse 40% 60% at 15% 45%, #000 0%, transparent 100%);
+}
+.svh-in {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 660px);
+}
+
+/* ------------------------------------------------------------------ words */
+.svh-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 7px 15px 7px 12px;
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #cfe3f1;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(150, 200, 235, 0.22);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.svh-label-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f07a1a;
+  box-shadow: 0 0 0 4px rgba(240, 122, 26, 0.22);
+}
+.svh-title {
+  margin: 20px 0 0;
+  font-family: var(--font-head);
+  font-size: clamp(2.6rem, 5.6vw, 4.8rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-shadow: 0 4px 28px rgba(5, 26, 43, 0.55); /* reads over the bright photo */
+}
+.svh-title span {
+  display: block;
+  text-shadow: none;
+  filter: drop-shadow(0 4px 20px rgba(5, 26, 43, 0.5));
+  background: linear-gradient(90deg, #f07a1a 0%, #f5a04a 55%, #ffd2a1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.svh-accent {
+  display: block;
+  width: 96px;
+  height: 4px;
+  margin-top: 22px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #f07a1a 0%, #1690dc 100%);
+}
+
+/* buttons */
+.svh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+.svh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+.svh-btn.is-primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #d4610d 0%, #b9500a 100%);
+  box-shadow: 0 14px 30px -14px rgba(212, 97, 13, 0.9);
+}
+.svh-btn.is-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -14px rgba(212, 97, 13, 1);
+}
+.svh-btn.is-ghost {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.svh-btn.is-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.svh-btn:focus-visible {
+  outline: 2px solid #f5a04a;
+  outline-offset: 3px;
+}
+
+/* figure cards */
+.svh-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 600px;
+  margin: 36px 0 0;
+}
+.svh-stat {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 14px;
+  background: rgba(5, 26, 43, 0.5);
+  border: 1px solid rgba(150, 200, 235, 0.18);
+  border-radius: 16px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+.svh-stat:hover {
+  transform: translateY(-3px);
+  border-color: rgba(240, 122, 26, 0.45);
+}
+.svh-stat-ico {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 12px;
+  color: #f5a04a;
+  background: rgba(240, 122, 26, 0.14);
+  border: 1px solid rgba(240, 122, 26, 0.3);
+  border-radius: 10px;
+}
+.svh-stat dd {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.svh-stat dt {
+  margin-top: 6px;
+  font-family: var(--font);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: #b9c9d6;
+}
+
+/* ---------------------------------------------------------------- tablets */
+@media (max-width: 999px) {
+  .svh {
+    min-height: 0;
+  }
+  .svh-shade {
+    background: linear-gradient(180deg, rgba(5, 26, 43, 0.55) 0%, rgba(5, 26, 43, 0.45) 45%, rgba(5, 26, 43, 0.85) 100%);
+  }
+}
+
+/* ----------------------------------------------------------------- phones */
+@media (max-width: 600px) {
+  .svh-title {
+    font-size: clamp(2.3rem, 11vw, 3rem);
+  }
+  .svh-actions {
+    margin-top: 24px;
+  }
+  .svh-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 18px;
+  }
+  .svh-stats {
+    gap: 8px;
+    margin-top: 26px;
+  }
+  .svh-stat {
+    padding: 12px 10px;
+    border-radius: 14px;
+  }
+  .svh-stat-ico {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 10px;
+  }
+  .svh-stat dd {
+    font-size: 1.35rem;
+  }
+  .svh-stat dt {
+    font-size: 0.74rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svh-btn,
+  .svh-stat {
+    transition: none;
+  }
+  .svh-btn:hover,
+  .svh-stat:hover {
+    transform: none;
+  }
+}
