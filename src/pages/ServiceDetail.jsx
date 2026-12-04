@@ -6,6 +6,7 @@ import EnquiryBand from '../components/shared/EnquiryBand.jsx'
 import Lightbox from '../components/ui/Lightbox.jsx'
 import ServiceHeroWide from '../components/shared/ServiceHeroWide.jsx'
 import { Label, Reveal, RevealImage } from '../components/ui/Reveal.jsx'
+import ServiceDetailHero from '../sections/services/ServiceDetailHero.jsx'
 import { ServiceDeliver, ServiceFeatures, ServiceProcess, ServiceShowcase } from '../sections/services/ServiceSections.jsx'
 import SplitHeading from '../components/ui/SplitHeading.jsx'
 import { findService } from '../data/related.js'
@@ -47,27 +48,36 @@ const SIDE = {
   'project-management-services': { src: '/images/industry/saf-structural-erection-hd.jpg', focus: '50% 50%' },
 }
 
+// what each second photo shows (its alt text and the small label on it)
+const SIDE_ALT = {
+  'ferro-alloy-design-engineering': 'SAF furnace plant structure',
+  'heavy-steel-fabrication-erection': 'Plant steel erection with crane',
+  'heavy-equipment-fabrication-supply-vizag': 'Furnace shell plate rolling',
+  'ferro-alloy-epc-contracts': 'FeCr smelting plant',
+  'briquetting-plants': 'High-pressure roller press',
+  'sintering-plants': 'Sinter pellet conveyor',
+  'metal-recovery-plant': 'Slag crushing & conveyor circuit',
+  'om-services': 'Furnace tapping into the ladle',
+  'project-management-services': 'Structural erection on site',
+}
+
 /* Full service page (9 services with complete source content). */
 function ServiceView({ s }) {
   const [box, setBox] = useState(null)
   const photos = s.gallery?.items || []
-  const crumbs = [{ label: 'SERVICES', to: '/services' }, { label: s.cardTitle.toUpperCase() }]
   const h = HERO[s.slug] || {}
   return (
     <div className="pg pg-sd">
-      <ServiceHeroWide
-        orange
-        eyebrow={s.tag}
+      {/* the service's own header (2026-12-04): words on the left, its two photos
+          as an overlapping pair on the right (asked for: two images in the header) */}
+      <ServiceDetailHero
+        tag={s.tag}
         title={s.title}
+        crumb={s.cardTitle}
         intro={s.intro}
-        image={s.heroImage}
-        imageAlt={s.title}
-        crumbs={crumbs}
         stats={s.stats}
-        trimBottom={h.trimBottom}
-        compact={h.compact}
-        focus={h.focus}
-        side={SIDE[s.slug]}
+        main={{ src: s.heroImage, alt: s.title, focus: h.focus }}
+        second={SIDE[s.slug] && { ...SIDE[s.slug], alt: SIDE_ALT[s.slug] || s.title, label: SIDE_ALT[s.slug] }}
       />
 
       <ServiceDeliver s={s} />
