@@ -32,38 +32,41 @@ const TABS = [...MAIN.map((c) => [c, c]), ['Other', 'Other Equipment']]
 // AI) from Wikimedia Commons under free licences: they show the same kind of machine, not
 // R TECHH's own, so they carry a "Representative image" tag, and the credit each licence
 // asks for is listed under "Image credits" at the foot of the list (not on the photo).
-// Pug Cutting Machine, Hydra, AJAX Self-Loading Mixer and Steel Shuttering have no
-// suitable free photograph yet.
+// (2026-12-04) all photos are WebP, sharpened; Hydra, AJAX mixer and steel shuttering
+// photos supplied by the user (product shots on white use `whole`).
 const C = 'https://commons.wikimedia.org/wiki/File:'
 const PHOTOS = {
   // the user's own photo of a welding machine (2026-12-02), in place of the Wikimedia one
-  '400 AMP Welding Machine': { src: '/images/equipment/welding-400-amp-hd.jpg', whole: 1.16 },
-  '600 AMP Welding Machine': { src: '/images/equipment/welding-600-amp.jpg', author: 'Judgefloro', license: 'CC0', url: `${C}0277Welders_with_welding_machines_and_equipment_at_work_in_Bustos_Bulacan_04.jpg` },
+  '400 AMP Welding Machine': { src: '/images/equipment/welding-400-amp-hd.webp', whole: 1.16 },
+  '600 AMP Welding Machine': { src: '/images/equipment/welding-600-amp.webp', author: 'Judgefloro', license: 'CC0', url: `${C}0277Welders_with_welding_machines_and_equipment_at_work_in_Bustos_Bulacan_04.jpg` },
   // the user's own photo of a MIG welding machine (2026-12-02), in place of the Wikimedia one
-  'MIG Welding Machine': { src: '/images/equipment/mig-welding-hd.jpg', whole: 1 },
-  'SAW Welding Machine (Submerged Arc)': { src: '/images/equipment/saw-welding.jpg', author: 'NearEMPTiness', license: 'CC BY-SA 3.0', url: `${C}Submerged_Arc_Welding.JPG` },
+  'MIG Welding Machine': { src: '/images/equipment/mig-welding-hd.webp', whole: 1 },
+  'SAW Welding Machine (Submerged Arc)': { src: '/images/equipment/saw-welding.webp', author: 'NearEMPTiness', license: 'CC BY-SA 3.0', url: `${C}Submerged_Arc_Welding.JPG` },
   // asked for (2026-12-02: "ee photo ravataledhu"): the site's own older picture of a
   // track-mounted gas cutter; it had no photo before
-  'Pug Cutting Machine': { src: '/images/workshop/pug-cutting.jpg' },
-  'CNC Cutting Machine': { src: '/images/equipment/cnc-cutting.jpg', author: 'Devaes at English Wikipedia', license: 'CC BY-SA 3.0', url: `${C}Cnc_plasma_cutting.jpg` },
-  'Plasma Cutting Machine': { src: '/images/equipment/plasma-cutting.jpg', author: 'Steve Brown Photography', license: 'CC BY-SA 3.0', url: `${C}Retro_Systems_Plasma_Cutting_Machine.jpg` },
-  'Cutting Torch': { src: '/images/equipment/cutting-torch.jpg', author: 'Staff Sgt. Elora J. McCutcheon, U.S. Air Force', license: 'Public domain', url: `${C}Senior_Airman_Samson_Charles,_341st_Civil_Engineer_Squadron_structural_journeyman,_cuts_a_section_of_a_metal_support_beam_using_an_oxygen_acetylene_torch_at_Malmstrom_Air_Force_Base.jpg` },
-  'Plasma Cutting Torch': { src: '/images/equipment/plasma-cutting-torch.jpg', author: 'U.S. Department of Defense', license: 'Public domain', url: `${C}US_Air_Force_(USAF)_Technical_Sergeant_(TSGT)_Jeffrey_Wright,_Aircraft_Metal_Technician,_52nd_Equipment_Maintenance_Squadron_(EMS),_uses_plasma_arc_cutting_torch_to_destroy_a_30mm_g_-_DPLA_-_08156ad581284cc3e5ed4337a5cb0c55.jpeg` },
-  'Rolling Machine (12 MM Plate)': { src: '/images/equipment/plate-rolling-12mm.jpg', author: 'Quantum Machinery', license: 'CC BY-SA 4.0', url: `${C}Plate_Roll_Machines.jpg` },
-  'A.G-7 Grinding Machine': { src: '/images/equipment/angle-grinder-7.jpg', author: 'Asurnipal', license: 'CC BY-SA 4.0', url: `${C}Faschina-concrete_angle_grinder-Betontrennschleifen-01ASD.jpg` },
+  'Pug Cutting Machine': { src: '/images/workshop/pug-cutting.webp' },
+  'CNC Cutting Machine': { src: '/images/equipment/cnc-cutting.webp', author: 'Devaes at English Wikipedia', license: 'CC BY-SA 3.0', url: `${C}Cnc_plasma_cutting.jpg` },
+  'Plasma Cutting Machine': { src: '/images/equipment/plasma-cutting.webp', author: 'Steve Brown Photography', license: 'CC BY-SA 3.0', url: `${C}Retro_Systems_Plasma_Cutting_Machine.jpg` },
+  'Cutting Torch': { src: '/images/equipment/cutting-torch.webp', author: 'Staff Sgt. Elora J. McCutcheon, U.S. Air Force', license: 'Public domain', url: `${C}Senior_Airman_Samson_Charles,_341st_Civil_Engineer_Squadron_structural_journeyman,_cuts_a_section_of_a_metal_support_beam_using_an_oxygen_acetylene_torch_at_Malmstrom_Air_Force_Base.jpg` },
+  'Plasma Cutting Torch': { src: '/images/equipment/plasma-cutting-torch.webp', author: 'U.S. Department of Defense', license: 'Public domain', url: `${C}US_Air_Force_(USAF)_Technical_Sergeant_(TSGT)_Jeffrey_Wright,_Aircraft_Metal_Technician,_52nd_Equipment_Maintenance_Squadron_(EMS),_uses_plasma_arc_cutting_torch_to_destroy_a_30mm_g_-_DPLA_-_08156ad581284cc3e5ed4337a5cb0c55.jpeg` },
+  'Rolling Machine (12 MM Plate)': { src: '/images/equipment/plate-rolling-12mm.webp', author: 'Quantum Machinery', license: 'CC BY-SA 4.0', url: `${C}Plate_Roll_Machines.jpg` },
+  'A.G-7 Grinding Machine': { src: '/images/equipment/angle-grinder-7.webp', author: 'Asurnipal', license: 'CC BY-SA 4.0', url: `${C}Faschina-concrete_angle_grinder-Betontrennschleifen-01ASD.jpg` },
   // the user's own photo of an angle grinder (2026-12-02), in place of the Wikimedia one
-  'A.G-5 Grinding Machine': { src: '/images/equipment/angle-grinder-5-hd.jpg', whole: 1.3 },
-  'A.G-4 Grinding Machine': { src: '/images/equipment/angle-grinder-4.jpg', author: '', license: 'CC BY-SA 2.0', url: `${C}AngleGrinder.jpg` },
-  'Die Grinding Machine (Pencil)': { src: '/images/equipment/die-grinder.jpg', author: 'Sciencefreak109', license: 'CC BY-SA 3.0', url: `${C}Cordless_Rotary_Tool.jpg` },
+  'A.G-5 Grinding Machine': { src: '/images/equipment/angle-grinder-5-hd.webp', whole: 1.3 },
+  'A.G-4 Grinding Machine': { src: '/images/equipment/angle-grinder-4.webp', author: '', license: 'CC BY-SA 2.0', url: `${C}AngleGrinder.jpg` },
+  'Die Grinding Machine (Pencil)': { src: '/images/equipment/die-grinder.webp', author: 'Sciencefreak109', license: 'CC BY-SA 3.0', url: `${C}Cordless_Rotary_Tool.jpg` },
   // upright photo, filling the frame's full width (no empty sides: asked for,
   // 2026-12-02); `focus` keeps the cab and the arm in view instead of the road
-  'JCB with Rock Breaker': { focus: '50% 24%', src: '/images/equipment/jcb-rock-breaker.jpg', author: 'Globetrotter19', license: 'CC BY-SA 3.0', url: `${C}JCB_backhoe_loader_with_hydraulic_breaker,_2019_Szigetszentmikl%C3%B3s.jpg` },
-  'Drum Mixers': { src: '/images/equipment/drum-mixer.jpg', author: 'Asurnipal', license: 'CC BY-SA 4.0', url: `${C}Dornbirn-Betonmischer-Diem-03.jpg` },
-  'Air Compressor': { src: '/images/equipment/air-compressor.jpg', author: 'Michel Rathwell', license: 'CC BY 2.0', url: `${C}Portable_Air_Compressor_Chaudiere_Falls_Gatineau;_Ottawa_(40862447652).jpg` },
-  'Power Panel Board (100 / 200 AMP)': { src: '/images/equipment/power-panel.jpg', author: 'Loughborough University Library', license: 'CC BY 2.0', url: `${C}Loughborough_University_Library_05_Level_4_August_2012_-_view_of_the_main_electrical_distribution_board_(8345859802).jpg` },
-  'Structural Supports / Props / Spans': { src: '/images/equipment/steel-props.jpg', author: '', license: 'CC BY 3.0', url: `${C}Slab_Formwork_Tables.JPG` },
-  'Heavy Duty Drilling Machines': { src: '/images/equipment/drilling-machine.jpg', author: 'LHOON', license: 'CC BY-SA 2.5', url: `${C}Drillpress.jpg` },
-  'Tulu Dewatering Pumps': { src: '/images/equipment/dewatering-pump.jpg', author: 'U.S. Navy', license: 'Public domain', url: `${C}US_Navy_050913-N-8502J-002_Electrican%27s_Mate_2nd_Class_Robert_Pedersen_and_Electrican%27s_Mate_3rd_Class_Bryan_Davis_assigned_to_the_amphibious_assault_ship_USS_Iwo_Jima_(LHD_7)_replace_fuses_to_an_electrical_submersible_pump.jpg` },
+  'JCB with Rock Breaker': { focus: '50% 24%', src: '/images/equipment/jcb-rock-breaker.webp', author: 'Globetrotter19', license: 'CC BY-SA 3.0', url: `${C}JCB_backhoe_loader_with_hydraulic_breaker,_2019_Szigetszentmikl%C3%B3s.jpg` },
+  'Hydra (14 MT Heavy Crane)': { src: '/images/equipment/hydra-14mt-crane.webp', whole: 1 },
+  'AJAX Self-Loading Mixer': { src: '/images/equipment/ajax-self-loading-mixer.webp', whole: 1 },
+  'Steel Shuttering Materials': { src: '/images/equipment/steel-shuttering.webp' },
+  'Drum Mixers': { src: '/images/equipment/drum-mixer.webp', author: 'Asurnipal', license: 'CC BY-SA 4.0', url: `${C}Dornbirn-Betonmischer-Diem-03.jpg` },
+  'Air Compressor': { src: '/images/equipment/air-compressor.webp', author: 'Michel Rathwell', license: 'CC BY 2.0', url: `${C}Portable_Air_Compressor_Chaudiere_Falls_Gatineau;_Ottawa_(40862447652).jpg` },
+  'Power Panel Board (100 / 200 AMP)': { src: '/images/equipment/power-panel.webp', author: 'Loughborough University Library', license: 'CC BY 2.0', url: `${C}Loughborough_University_Library_05_Level_4_August_2012_-_view_of_the_main_electrical_distribution_board_(8345859802).jpg` },
+  'Structural Supports / Props / Spans': { src: '/images/equipment/steel-props.webp', author: '', license: 'CC BY 3.0', url: `${C}Slab_Formwork_Tables.JPG` },
+  'Heavy Duty Drilling Machines': { src: '/images/equipment/drilling-machine.webp', author: 'LHOON', license: 'CC BY-SA 2.5', url: `${C}Drillpress.jpg` },
+  'Tulu Dewatering Pumps': { src: '/images/equipment/dewatering-pump.webp', author: 'U.S. Navy', license: 'Public domain', url: `${C}US_Navy_050913-N-8502J-002_Electrican%27s_Mate_2nd_Class_Robert_Pedersen_and_Electrican%27s_Mate_3rd_Class_Bryan_Davis_assigned_to_the_amphibious_assault_ship_USS_Iwo_Jima_(LHD_7)_replace_fuses_to_an_electrical_submersible_pump.jpg` },
 }
 
 const rise = (reduce, delay = 0) => ({
@@ -84,12 +87,14 @@ export default function AboutWorkshop({ workshop, image, imageAlt }) {
 
   // the real workshop photograph (also the photo for the 25 mm rolling machine)
   const workshopPhoto = { src: image, alt: imageAlt, caption: imageAlt, representative: false }
+  // every machine has a photo to show: its own, or else the workshop photograph, so
+  // the auto-cycle (and its orange line) runs through every row of every tab
   const photoFor = (name) =>
-    name === 'Rolling Machine (25 MM Plate)'
-      ? workshopPhoto
-      : PHOTOS[name] && { ...PHOTOS[name], alt: name, caption: name, representative: true }
-  // a category opens on its first machine that has a photograph
-  const firstWithPhoto = (id) => items.find((e) => groupOf(e) === id && photoFor(e.name))?.name || null
+    PHOTOS[name] && name !== 'Rolling Machine (25 MM Plate)'
+      ? { ...PHOTOS[name], alt: name, caption: name, representative: true }
+      : workshopPhoto
+  // a category opens on its first machine
+  const firstWithPhoto = (id) => items.find((e) => groupOf(e) === id)?.name || null
 
   const [tab, setTab] = useState(() => tabs[0]?.id)
   const [sel, setSel] = useState(() => firstWithPhoto(tabs[0]?.id)) // the machine whose photo shows
@@ -102,7 +107,7 @@ export default function AboutWorkshop({ workshop, image, imageAlt }) {
   // it moves on by itself: the next machine with a photo every couple of seconds, then
   // the next category, round and round — only while the card is on screen. After a
   // click it stays on that choice for a while (hold), then carries on
-  const inView = useInView(cardRef, { amount: 0.35 })
+  const inView = useInView(cardRef, { margin: '-20% 0px -20% 0px' })
   const [hold, setHold] = useState(false)
   const holdTimer = useRef(0)
   const holdAfterClick = () => {
@@ -115,7 +120,7 @@ export default function AboutWorkshop({ workshop, image, imageAlt }) {
   useEffect(() => {
     if (!auto) return
     const t = setTimeout(() => {
-      const names = items.filter((e) => groupOf(e) === tab && photoFor(e.name)).map((e) => e.name)
+      const names = items.filter((e) => groupOf(e) === tab).map((e) => e.name)
       const i = names.indexOf(sel)
       if (i >= 0 && i < names.length - 1) return setSel(names[i + 1])
       const ti = tabs.findIndex((x) => x.id === tab)
