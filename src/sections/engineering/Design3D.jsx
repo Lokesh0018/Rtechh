@@ -19,14 +19,14 @@ import './Design3D.css'
    removed (transparent WebP), so each model stands on a dark blueprint stage. */
 
 export const RENDERS = {
-  assembly: { src: '/images/design-3d/saf-furnace-assembly.webp', title: 'SAF Furnace Assembly', text: 'The complete furnace with its electrode columns, off-gas ducts and auxiliaries.' },
-  power: { src: '/images/design-3d/furnace-transformers-busbars.webp', title: 'Transformers & Bus Bars', text: 'Furnace transformers and the copper bus bars that carry power to the electrodes.' },
-  elevation: { src: '/images/design-3d/furnace-front-elevation.webp', title: 'Front Elevation', text: 'The furnace front elevation with its ducts and piping.' },
-  electrodes: { src: '/images/design-3d/electrode-columns.webp', title: 'Electrode Columns', text: 'The three electrode columns, modelled in full.' },
-  roof: { src: '/images/design-3d/furnace-roof-ducts.webp', title: 'Furnace Roof & Off-Gas Ducts', text: 'The roof, the charging chutes and the off-gas ducts above the furnace.' },
-  top: { src: '/images/design-3d/furnace-top-view.webp', title: 'Top View', text: 'The furnace seen from above, with its electrodes and off-gas ducts.' },
-  holders: { src: '/images/design-3d/furnace-top-electrode-holders.webp', title: 'Electrode Holders', text: 'The top view with the electrode holders and their arms in place.' },
-  building: { src: '/images/design-3d/furnace-building-model.webp', title: 'Furnace Building Model', text: 'The multi-level furnace building and its steel structure.' },
+  assembly: { src: '/images/design-3d/saf-furnace-assembly-4k.webp', title: 'SAF Furnace Assembly', text: 'The complete furnace with its electrode columns, off-gas ducts and auxiliaries.' },
+  power: { src: '/images/design-3d/furnace-transformers-busbars-4k.webp', title: 'Transformers & Bus Bars', text: 'Furnace transformers and the copper bus bars that carry power to the electrodes.' },
+  elevation: { src: '/images/design-3d/furnace-front-elevation-4k.webp', title: 'Front Elevation', text: 'The furnace front elevation with its ducts and piping.' },
+  electrodes: { src: '/images/design-3d/electrode-columns-4k.webp', title: 'Electrode Columns', text: 'The three electrode columns, modelled in full.' },
+  roof: { src: '/images/design-3d/furnace-roof-ducts-4k.webp', title: 'Furnace Roof & Off-Gas Ducts', text: 'The roof, the charging chutes and the off-gas ducts above the furnace.' },
+  top: { src: '/images/design-3d/furnace-top-view-4k.webp', title: 'Top View', text: 'The furnace seen from above, with its electrodes and off-gas ducts.' },
+  holders: { src: '/images/design-3d/furnace-top-electrode-holders-4k.webp', title: 'Electrode Holders', text: 'The top view with the electrode holders and their arms in place.' },
+  building: { src: '/images/design-3d/furnace-building-model-4k.webp', title: 'Furnace Building Model', text: 'The multi-level furnace building and its steel structure.' },
 }
 
 export default function Design3D({ ids, title = 'Our 3D Design Work', text, cols = 4 }) {
@@ -82,7 +82,7 @@ export default function Design3D({ ids, title = 'Our 3D Design Work', text, cols
           ))}
         </ul>
       </div>
-      <Lightbox items={lightbox} index={box} onChange={setBox} />
+      <Lightbox items={lightbox} index={box} onChange={setBox} variant="model" label="3D model" />
     </section>
   )
 }
