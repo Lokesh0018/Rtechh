@@ -18,7 +18,7 @@ export default function GalleryPage() {
       {/* every photo once, still, in wide and narrow rounded cards (asked for: like
           the example picture, nothing moving, no repeats) */}
       <GalleryBento title={G.gridTitle} text={G.gridText} items={G.items} onOpen={setBox} />
-      <GalleryVideo video={G.video} poster="/images/site/site-photo-01.jpg" />
+      <GalleryVideo video={G.video} poster="/images/site/site-photo-01.webp" />
       <EnquiryBand secondary={{ label: 'VIEW PROJECTS', to: '/projects' }} />
       <Lightbox items={G.items} index={box} onChange={setBox} />
     </div>

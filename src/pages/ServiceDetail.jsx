@@ -35,17 +35,17 @@ const HERO = {
 // line, like the Services page (asked for, 2026-12-02). Each is a photo that service's
 // own page already shows further down, different from its main header photo.
 const SIDE = {
-  'ferro-alloy-design-engineering': { src: '/images/ferro-alloy/saf-furnace-plant-structure-hd.jpg', focus: '50% 55%' },
-  'heavy-steel-fabrication-erection': { src: '/images/industry/sinter-plant-crane-hd.jpg', focus: '50% 50%' },
+  'ferro-alloy-design-engineering': { src: '/images/ferro-alloy/saf-furnace-plant-structure-hd.webp', focus: '50% 55%' },
+  'heavy-steel-fabrication-erection': { src: '/images/industry/sinter-plant-crane-hd.webp', focus: '50% 50%' },
   'heavy-equipment-fabrication-supply-vizag': { src: '/images/ferro-alloy/plate-rolling-furnace-shell-hd.jpg', focus: '62% 50%' },
-  'ferro-alloy-epc-contracts': { src: '/images/industry/fecr-smelting-plant-hd.jpg', focus: '62% 50%' },
+  'ferro-alloy-epc-contracts': { src: '/images/industry/fecr-smelting-plant-hd.webp', focus: '62% 50%' },
   'briquetting-plants': { src: '/images/briquetting/high-pressure-roller-press-hd.jpg', focus: '55% 55%' },
   'sintering-plants': { src: '/images/sintering/sinter-pellet-conveyor-hd.jpg', focus: '50% 50%' },
   'metal-recovery-plant': { src: '/images/metal-recovery/slag-crushing-conveyor-circuit-hd.jpg', focus: '62% 50%' },
-  'om-services': { src: '/images/industry/saf-furnace-tapping-hd.jpg', focus: '50% 42%' },
+  'om-services': { src: '/images/industry/saf-furnace-tapping-hd.webp', focus: '50% 42%' },
   // (a site photo, not the second office photo: cut to the tall panel that one showed
   // only a close-up of a face)
-  'project-management-services': { src: '/images/industry/saf-structural-erection-hd.jpg', focus: '50% 50%' },
+  'project-management-services': { src: '/images/industry/saf-structural-erection-hd.webp', focus: '50% 50%' },
 }
 
 // what each second photo shows (its alt text and the small label on it)

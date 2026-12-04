@@ -78,7 +78,7 @@ export const SERVICES_MENU = [
       { label: 'Technical Troubleshooting', to: '/services/troubleshooting' },
       { label: 'Project Monitoring & Coordination', to: '/services/project-monitoring' },
     ],
-    photos: ['/images/ferro-alloy/saf-electrode-cooling-tubes-hd.jpg', '/images/ferro-alloy/saf-transformer-substation-hd.jpg', '/images/ferro-alloy/saf-furnace-plant-structure-hd.jpg', '/images/industry/site-crane-erection.jpg'],
+    photos: ['/images/ferro-alloy/saf-electrode-cooling-tubes-hd.webp', '/images/ferro-alloy/saf-transformer-substation-hd.webp', '/images/ferro-alloy/saf-furnace-plant-structure-hd.webp', '/images/industry/site-crane-erection.jpg'],
   },
   {
     label: 'Fabrication & Supply',
@@ -91,7 +91,7 @@ export const SERVICES_MENU = [
       { label: 'Electrode Assembly Components', to: '/services/electrode-assembly' },
       { label: 'Quality Assurance & Testing', to: '/services/qa-qc-inspection' },
     ],
-    photos: ['/images/ferro-alloy/plate-rolling-furnace-shell-hd.jpg', '/images/industry/workshop-plate-rolling-cnc.jpg', '/images/ferro-alloy/saf-electrode-contact-clamps-hd.jpg', '/images/industry/saf-structural-erection-hd.jpg'],
+    photos: ['/images/ferro-alloy/plate-rolling-furnace-shell-hd.jpg', '/images/industry/workshop-plate-rolling-cnc.jpg', '/images/ferro-alloy/saf-electrode-contact-clamps-hd.webp', '/images/industry/saf-structural-erection-hd.webp'],
   },
   {
     label: 'EPC & Plants',
@@ -106,13 +106,13 @@ export const SERVICES_MENU = [
       { label: 'Plant Construction & Erection', to: '/services/construction-erection' },
       { label: 'Installation & Commissioning', to: '/services/installation-commissioning' },
     ],
-    photos: ['/images/industry/simn-plant-hd.jpg', '/images/industry/sinter-plant-crane-hd.jpg', '/images/briquetting/briquetting-plant-structure-hd.jpg', '/images/industry/fecr-smelting-plant-hd.jpg'],
+    photos: ['/images/industry/simn-plant-hd.webp', '/images/industry/sinter-plant-crane-hd.webp', '/images/briquetting/briquetting-plant-structure-hd.webp', '/images/industry/fecr-smelting-plant-hd.webp'],
   },
   {
     label: 'Operations',
     services: [{ label: 'O&M Services', to: '/services/om-services' }],
     capabilities: [{ label: 'Furnace Upgradation & Renovation', to: '/services/furnace-upgradation' }],
-    photos: ['/images/industry/saf-furnace-tapping-hd.jpg', '/images/ferro-alloy/saf-electrode-slipping-device.jpg', '/images/industry/dust-collector-hoppers-hd.jpg', '/images/industry/furnace-building-crane-hd.jpg'],
+    photos: ['/images/industry/saf-furnace-tapping-hd.webp', '/images/ferro-alloy/saf-electrode-slipping-device.jpg', '/images/industry/dust-collector-hoppers-hd.jpg', '/images/industry/furnace-building-crane-hd.jpg'],
   },
 ]
 
@@ -141,10 +141,10 @@ export const HERO_SLIDES = [
   // earlier first photo, /media/workshop-hall.jpg (1600 × 1000), looked blurred on
   // phones, where the header shows an enlarged upright cut of it
   { image: '/images/home/epc-plant-hall-hd.jpg', caption: 'Furnace building & overhead crane bay' },
-  { image: '/images/industry/simn-plant-hd.jpg', caption: '4 × 22.50 MVA SiMn Plant · Atchuthapuram' },
-  { image: '/images/industry/fecr-smelting-plant-hd.jpg', caption: '5 × 9.0 MVA FeCr Plant · Smelting complex' },
-  { image: '/images/site/site-photo-02.png', caption: 'Site operations · Real site photo' },
-  { image: '/images/industry/sinter-plant-crane-hd.jpg', caption: '100 TPH Sinter Plant · Berry Alloys project' },
+  { image: '/images/industry/simn-plant-hd.webp', caption: '4 × 22.50 MVA SiMn Plant · Atchuthapuram' },
+  { image: '/images/industry/fecr-smelting-plant-hd.webp', caption: '5 × 9.0 MVA FeCr Plant · Smelting complex' },
+  { image: '/images/site/site-photo-02.webp', caption: 'Site operations · Real site photo' },
+  { image: '/images/industry/sinter-plant-crane-hd.webp', caption: '100 TPH Sinter Plant · Berry Alloys project' },
 ]
 
 /* Hero media slot.
@@ -191,10 +191,10 @@ export const ABOUT = {
   chips: ['Design', 'Detailed Engineering', 'Troubleshooting', 'Installation', 'Commissioning'],
   // order follows the numbering printed on the slides (01–04)
   slides: [
-    { tag: 'SAF FURNACE', index: '01', area: 'CORE ENGINEERING', title: 'Submerged Electric Arc Furnace', src: '/images/industry/saf-furnace-tapping-hd.jpg', alt: 'Submerged Electric Arc Furnace Design' },
+    { tag: 'SAF FURNACE', index: '01', area: 'CORE ENGINEERING', title: 'Submerged Electric Arc Furnace', src: '/images/industry/saf-furnace-tapping-hd.webp', alt: 'Submerged Electric Arc Furnace Design' },
     { tag: 'SITE ERECTION', index: '02', area: 'EPCM EXECUTION', title: `${BRAND} On-Site Project Team`, src: '/images/site/site-crane-erection.jpg', alt: `${BRAND} project team on site` },
     { tag: 'WORKSHOP', index: '03', area: 'FABRICATION CAPACITY', title: 'Hood fabrication', src: '/images/site/plate-rolling.jpg', alt: '25mm Plate Rolling & CNC Cutting' },
-    { tag: 'PLANT EPC', index: '04', area: 'TURNKEY PROJECTS', title: 'Ferro Alloy & Sinter Plant Construction', src: '/images/industry/sinter-plant-crane-hd.jpg', alt: 'Berry Alloys Sintering Plant' },
+    { tag: 'PLANT EPC', index: '04', area: 'TURNKEY PROJECTS', title: 'Ferro Alloy & Sinter Plant Construction', src: '/images/industry/sinter-plant-crane-hd.webp', alt: 'Berry Alloys Sintering Plant' },
   ],
 }
 
@@ -215,7 +215,7 @@ export const PROCESS = {
     {
       step: '02', category: 'FURNACE ENGINEERING', title: 'Furnace Engineering',
       description: 'Specialized engineering for Submerged Electric Arc Furnaces (SAF) ranging from 2.6 MVA to 30+ MVA capacity — including sizing, refractory layout, shell optimization, transformer selection, and thermal performance analysis.',
-      image: '/images/industry/saf-furnace-tapping-hd.jpg',
+      image: '/images/industry/saf-furnace-tapping-hd.webp',
       focus: '50% 38%', // portrait photo: keep the furnace glow and ladle in the wide frame
       tint: '#fbe8d0', // molten amber glow
     },
@@ -230,21 +230,21 @@ export const PROCESS = {
       step: '04', category: 'ELECTRODE', title: 'Electrode Assembly Components',
       description: 'Highest quality fabrication and supply of electrode columns, contact shoes, pressure rings, hydraulic slipping devices, bus tubes, and electrode lifting mechanisms.',
       // electrode columns with contact clamps
-      image: '/images/ferro-alloy/saf-electrode-contact-clamps-hd.jpg',
+      image: '/images/ferro-alloy/saf-electrode-contact-clamps-hd.webp',
       focus: '50% 40%',
       tint: '#f0e6dc', // copper and steel
     },
     {
       step: '05', category: 'ERECTION', title: 'Construction & Erection',
       description: 'Micro-monitored civil construction, heavy structural steel erection, site assembly, and installation of all mechanical and electrical systems by experienced technocrats.',
-      image: '/images/industry/saf-structural-erection-hd.jpg',
+      image: '/images/industry/saf-structural-erection-hd.webp',
       tint: '#e4ecf1', // steel and open sky
     },
     {
       step: '06', category: 'COMMISSIONING', title: 'Installation & Commissioning',
       description: 'End-to-end installation, cold trial testing, hot commissioning, electrode baking supervision, and performance guarantee parameter demonstrations under actual operating conditions.',
       // the installed furnace inside its blue structure
-      image: '/images/ferro-alloy/saf-furnace-plant-structure-hd.jpg',
+      image: '/images/ferro-alloy/saf-furnace-plant-structure-hd.webp',
       focus: '50% 50%',
       whole: true, // upright photo shown whole, not cropped (asked for, 2026-12-01: "zoom out")
       tint: '#dbe9f5', // blue furnace structure
@@ -260,7 +260,7 @@ export const PROCESS = {
       step: '08', category: 'UPGRADATION', title: 'Furnace Upgradation & Troubleshooting',
       description: 'Rebuilding existing furnaces, shell modifications, transformer upgrade engineering, capacity enhancement analysis, and expert technical troubleshooting for operational SAF units.',
       // an operating ferro alloy plant
-      image: '/images/industry/simn-plant-hd.jpg',
+      image: '/images/industry/simn-plant-hd.webp',
       tint: '#dfebf3', // blue plant and sky
     },
   ],
@@ -273,7 +273,7 @@ export const LIFECYCLE = {
   // (simple words, asked for; was "Structured 11-stage project workflow ensuring
   // precision, quality assurance, and timely execution.")
   text: 'Five steps from your first enquiry to a running plant.',
-  image: '/images/industry/saf-structural-erection-hd.jpg',
+  image: '/images/industry/saf-structural-erection-hd.webp',
   imageAlt: 'Concept to Commissioning Industrial Plant Execution Lifecycle',
   // each stage: its name, one line about it, and the checklist of what is done in it
   // (worded from the site's own service descriptions). Only the five main stages are
@@ -344,11 +344,11 @@ export const PRODUCTS = {
   // `points`: counted from the project list (data/projects.js: projects, MVA range, countries);
   // Pig Iron has no listed projects, so its points are the SAF design work (pages.js engineering)
   items: [
-    { name: 'HC FeCr', full: 'Ferro Chrome', text: 'High Carbon Ferro Chrome SAF design & plant execution expertise.', points: ['18 Ferro Chrome furnace projects', 'Furnaces from 5 to 30 MVA', 'India, Zambia and Dubai'], image: '/images/industry/saf-furnace-tapping-hd.jpg', alt: 'Submerged arc furnace tapping molten metal', focus: '50% 30%' },
-    { name: 'HC FeMn', full: 'Ferro Manganese', text: 'High Carbon Ferro Manganese smelting furnace design and consultancy.', points: ['18 Ferro Manganese furnace projects', 'Furnaces from 5.5 to 22.5 MVA', 'India, Egypt, Bhutan and Zambia'], image: '/images/ferro-alloy/saf-furnace-plant-structure-hd.jpg', alt: 'Submerged arc furnace inside its steel plant structure', focus: '50% 55%' },
-    { name: 'HC SiMn', full: 'Silico Manganese', text: 'Silico Manganese furnace design up to 22.5 MVA and 30 MVA capacities.', points: ['27 Silico Manganese furnace projects', 'Projects in 7 countries', 'India, Oman, Egypt, Georgia and more'], image: '/images/industry/simn-plant-hd.jpg', alt: '4 x 22.50 MVA SiMn plant, Atchuthapuram', focus: '50% 50%' },
-    { name: 'FeSi', full: 'Ferro Silicon', text: 'Ferro Silicon smelting plant engineering and high-capacity SAF projects.', points: ['12 Ferro Silicon furnace projects', 'Furnaces from 6 to 51 MVA', 'India, Bhutan, Bangladesh and Zambia'], image: '/images/ferro-alloy/saf-electrode-contact-clamps-hd.jpg', alt: 'SAF electrode contact clamps and pressure rings', focus: '50% 40%' },
-    { name: 'Pig Iron', full: 'SAF Smelting', text: 'Pig Iron submerged electric arc furnace engineering & consultation.', points: ['SAF core design and hearth power density', 'Electrode pitch circle and transformer taps', 'Engineering and consultation support'], image: '/images/ferro-alloy/saf-electrode-cooling-tubes-hd.jpg', alt: 'SAF electrode columns with cooling water tubes', focus: '50% 45%' },
+    { name: 'HC FeCr', full: 'Ferro Chrome', text: 'High Carbon Ferro Chrome SAF design & plant execution expertise.', points: ['18 Ferro Chrome furnace projects', 'Furnaces from 5 to 30 MVA', 'India, Zambia and Dubai'], image: '/images/industry/saf-furnace-tapping-hd.webp', alt: 'Submerged arc furnace tapping molten metal', focus: '50% 30%' },
+    { name: 'HC FeMn', full: 'Ferro Manganese', text: 'High Carbon Ferro Manganese smelting furnace design and consultancy.', points: ['18 Ferro Manganese furnace projects', 'Furnaces from 5.5 to 22.5 MVA', 'India, Egypt, Bhutan and Zambia'], image: '/images/ferro-alloy/saf-furnace-plant-structure-hd.webp', alt: 'Submerged arc furnace inside its steel plant structure', focus: '50% 55%' },
+    { name: 'HC SiMn', full: 'Silico Manganese', text: 'Silico Manganese furnace design up to 22.5 MVA and 30 MVA capacities.', points: ['27 Silico Manganese furnace projects', 'Projects in 7 countries', 'India, Oman, Egypt, Georgia and more'], image: '/images/industry/simn-plant-hd.webp', alt: '4 x 22.50 MVA SiMn plant, Atchuthapuram', focus: '50% 50%' },
+    { name: 'FeSi', full: 'Ferro Silicon', text: 'Ferro Silicon smelting plant engineering and high-capacity SAF projects.', points: ['12 Ferro Silicon furnace projects', 'Furnaces from 6 to 51 MVA', 'India, Bhutan, Bangladesh and Zambia'], image: '/images/ferro-alloy/saf-electrode-contact-clamps-hd.webp', alt: 'SAF electrode contact clamps and pressure rings', focus: '50% 40%' },
+    { name: 'Pig Iron', full: 'SAF Smelting', text: 'Pig Iron submerged electric arc furnace engineering & consultation.', points: ['SAF core design and hearth power density', 'Electrode pitch circle and transformer taps', 'Engineering and consultation support'], image: '/images/ferro-alloy/saf-electrode-cooling-tubes-hd.webp', alt: 'SAF electrode columns with cooling water tubes', focus: '50% 45%' },
   ],
 }
 
@@ -361,11 +361,11 @@ export const PROJECTS = {
   // `image` is a representative R TECHH work photo matched to the scope of work,
   // not a photograph of that client's site — replace with real project photos when available
   items: [
-    { status: 'ONGOING', type: 'DESIGN & EQUIPMENT', location: 'Wadapally, India', client: 'M/s MAHA THERMAL POWER PVT LTD', capacity: '4 × 18.00 MVA', alloy: 'FeSi', scope: 'Design & Consultancy, Electrode Assembly Supply', image: '/images/ferro-alloy/saf-electrode-contact-clamps-hd.jpg', focus: '50% 40%' },
-    { status: 'ONGOING', type: 'DESIGN', location: 'West Bengal, India', client: 'M/s SUPER SMELTERS LIMITED', capacity: '2 × 13.50 MVA', alloy: 'FeCr', scope: 'Design & Consultation', image: '/images/ferro-alloy/saf-furnace-plant-structure-hd.jpg', focus: '50% 45%' },
-    { status: 'ONGOING', type: 'EXECUTION', location: 'Bokaro, India', client: 'M/s SHREE BHOLEY ALLOYS PVT LTD', capacity: '2 × 15.00 MVA', alloy: 'SiMn / FeMn', scope: 'Design, Consultation & Fabrication, Execution', image: '/images/industry/saf-structural-erection-hd.jpg' },
-    { status: 'ONGOING', type: 'DESIGN', location: 'Egypt', client: 'M/s WILLOW FERRO ALLOYS EGYPT LLC', capacity: '1 × 12.00 MVA', alloy: 'SiMn / FeMn', scope: 'Design & Consultation', image: '/images/industry/saf-furnace-tapping-hd.jpg', focus: '50% 35%' },
-    { status: 'ONGOING', type: 'DESIGN', location: 'Bokaro, India', client: 'M/s OM SHIVAY STEEL & POWER PVT LTD', capacity: '1 × 18.00 MVA', alloy: 'SiMn', scope: 'Design & Consultation', image: '/images/ferro-alloy/saf-electrode-cooling-tubes-hd.jpg', focus: '50% 45%' },
+    { status: 'ONGOING', type: 'DESIGN & EQUIPMENT', location: 'Wadapally, India', client: 'M/s MAHA THERMAL POWER PVT LTD', capacity: '4 × 18.00 MVA', alloy: 'FeSi', scope: 'Design & Consultancy, Electrode Assembly Supply', image: '/images/ferro-alloy/saf-electrode-contact-clamps-hd.webp', focus: '50% 40%' },
+    { status: 'ONGOING', type: 'DESIGN', location: 'West Bengal, India', client: 'M/s SUPER SMELTERS LIMITED', capacity: '2 × 13.50 MVA', alloy: 'FeCr', scope: 'Design & Consultation', image: '/images/ferro-alloy/saf-furnace-plant-structure-hd.webp', focus: '50% 45%' },
+    { status: 'ONGOING', type: 'EXECUTION', location: 'Bokaro, India', client: 'M/s SHREE BHOLEY ALLOYS PVT LTD', capacity: '2 × 15.00 MVA', alloy: 'SiMn / FeMn', scope: 'Design, Consultation & Fabrication, Execution', image: '/images/industry/saf-structural-erection-hd.webp' },
+    { status: 'ONGOING', type: 'DESIGN', location: 'Egypt', client: 'M/s WILLOW FERRO ALLOYS EGYPT LLC', capacity: '1 × 12.00 MVA', alloy: 'SiMn / FeMn', scope: 'Design & Consultation', image: '/images/industry/saf-furnace-tapping-hd.webp', focus: '50% 35%' },
+    { status: 'ONGOING', type: 'DESIGN', location: 'Bokaro, India', client: 'M/s OM SHIVAY STEEL & POWER PVT LTD', capacity: '1 × 18.00 MVA', alloy: 'SiMn', scope: 'Design & Consultation', image: '/images/ferro-alloy/saf-electrode-cooling-tubes-hd.webp', focus: '50% 45%' },
     { status: 'ONGOING', type: 'DESIGN & EQUIPMENT', location: 'Jharkhand, India', client: 'M/s GAJANAN FERRO PVT LTD', capacity: '2 × 30.00 MVA', alloy: 'FeCr', scope: 'Design & Consultancy, Electrode Assembly Supply', image: '/images/ferro-alloy/saf-electrode-slipping-device.jpg', focus: '50% 45%' },
   ],
 }
@@ -380,12 +380,12 @@ export const GALLERY = {
   // image/caption pairing is exactly as published on the source page
   items: [
     { tag: 'VISAKHAPATNAM WORKSHOP', title: 'Heavy Fabrication Bay', text: 'Equipped with 30x 400A & 15x 600A welding machines and overhead crane bays.', src: '/images/industry/furnace-building-crane-hd.jpg', alt: `${BRAND} Heavy Fabrication Bay with overhead crane` },
-    { tag: 'SAF FURNACE CORE', title: 'Submerged Arc Furnace', text: 'Heavy electrode column, pressure rings & tapping floor execution.', src: '/images/industry/saf-furnace-tapping-hd.jpg', alt: 'SAF Submerged Arc Furnace Core', focus: '50% 35%' },
-    { tag: 'BERRY ALLOYS PROJECT', title: '100 TPH Sinter Plant', text: 'Turnkey engineering, equipment supply and commissioning in Bobbili, AP.', src: '/images/industry/sinter-plant-crane-hd.jpg', alt: 'Berry Alloys 100 TPH Sinter Plant' },
-    { tag: 'SITE ERECTION PHASE', title: 'Heavy Crane Operations', text: '14MT Hydra cranes and heavy mobile crane erection of furnace building framework.', src: '/images/industry/saf-structural-erection-hd.jpg', alt: 'Mobile crane erecting the furnace building framework' },
+    { tag: 'SAF FURNACE CORE', title: 'Submerged Arc Furnace', text: 'Heavy electrode column, pressure rings & tapping floor execution.', src: '/images/industry/saf-furnace-tapping-hd.webp', alt: 'SAF Submerged Arc Furnace Core', focus: '50% 35%' },
+    { tag: 'BERRY ALLOYS PROJECT', title: '100 TPH Sinter Plant', text: 'Turnkey engineering, equipment supply and commissioning in Bobbili, AP.', src: '/images/industry/sinter-plant-crane-hd.webp', alt: 'Berry Alloys 100 TPH Sinter Plant' },
+    { tag: 'SITE ERECTION PHASE', title: 'Heavy Crane Operations', text: '14MT Hydra cranes and heavy mobile crane erection of furnace building framework.', src: '/images/industry/saf-structural-erection-hd.webp', alt: 'Mobile crane erecting the furnace building framework' },
     { tag: 'WORKSHOP MACHINERY', title: '25mm Heavy Plate Rolling', text: '12mm and 25mm plate rolling machines for heavy furnace shells & ducts.', src: '/images/ferro-alloy/plate-rolling-furnace-shell-hd.jpg', alt: 'Plate rolling machine forming a furnace shell', focus: '50% 45%' },
-    { tag: 'SMELTING COMPLEX', title: '5 x 9.0 MVA FeCr Plant', text: 'Complete plant design, detailed engineering, consultation and execution.', src: '/images/industry/fecr-smelting-plant-hd.jpg', alt: '5x9 MVA FeCr Smelting Plant' },
-    { tag: 'ATCHUTHAPURAM SITE', title: '4 x 22.50 MVA SiMn Plant', text: 'Design, engineering, equipment supply and complete site execution.', src: '/images/industry/simn-plant-hd.jpg', alt: 'Rajadhi Raj Ferro Plant' },
+    { tag: 'SMELTING COMPLEX', title: '5 x 9.0 MVA FeCr Plant', text: 'Complete plant design, detailed engineering, consultation and execution.', src: '/images/industry/fecr-smelting-plant-hd.webp', alt: '5x9 MVA FeCr Smelting Plant' },
+    { tag: 'ATCHUTHAPURAM SITE', title: '4 x 22.50 MVA SiMn Plant', text: 'Design, engineering, equipment supply and complete site execution.', src: '/images/industry/simn-plant-hd.webp', alt: 'Rajadhi Raj Ferro Plant' },
     { tag: 'ENVIRONMENTAL SYSTEMS', title: 'Dust Collector & Ducting', text: 'Heavy gas cleaning, baghouses, cyclone separators & chimney stacks.', src: '/images/industry/dust-collector-hoppers-hd.jpg', alt: 'Sinter Plant Dust Collection System' },
   ],
 }
@@ -396,7 +396,7 @@ export const CTA = {
   heading: 'READY TO EXECUTE YOUR INDUSTRIAL PROJECT?',
   text: `Partner with ${BRAND} for end-to-end Turnkey Plant Erection, Civil Engineering, and Structural Steel Execution.`,
   // real R TECHH site photo: steel erection with the crane on the right, open on the left for the text
-  image: '/images/site/site-photo-04.jpg',
+  image: '/images/site/site-photo-04.webp',
   actions: [
     { label: 'EXPLORE OUR CAPABILITIES', to: '/services', primary: true },
     { label: 'VIEW PROJECTS', to: '/projects' },

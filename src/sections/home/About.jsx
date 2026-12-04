@@ -14,12 +14,12 @@ import './About.css'
 
 const STEP = 2 // seconds per photograph
 const MORE = [
-  { src: '/images/industry/saf-structural-erection-hd.jpg', alt: 'Structural steel erection' },
+  { src: '/images/industry/saf-structural-erection-hd.webp', alt: 'Structural steel erection' },
   { src: '/images/industry/furnace-building-crane-hd.jpg', alt: 'Furnace building and overhead crane bay' },
-  { src: '/images/ferro-alloy/saf-transformer-substation-hd.jpg', alt: 'Furnace transformer substation' },
+  { src: '/images/ferro-alloy/saf-transformer-substation-hd.webp', alt: 'Furnace transformer substation' },
   // (the dusty raw material conveyor photo, /images/sintering/sinter-conveyor-gallery.jpg,
   // was taken out of this section: asked for, 2026-12-01)
-  { src: '/images/industry/fecr-smelting-plant-hd.jpg', alt: 'Ferro chrome smelting plant under construction' },
+  { src: '/images/industry/fecr-smelting-plant-hd.webp', alt: 'Ferro chrome smelting plant under construction' },
   // (the submerged arc welding photo, /images/workshop/saw-welding.jpg, was taken
   // out of this section: asked for, 2026-11-28)
 ]

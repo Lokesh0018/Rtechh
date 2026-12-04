@@ -48,10 +48,10 @@ export function relatedServices(slug, limit = 3) {
 
 // real photographs that show a specific project (matched by the source captions)
 export const PROJECT_PHOTOS = {
-  'rajadhi-raj': [{ src: '/images/industry/simn-plant-hd.jpg', title: '4 x 22.50 MVA SiMn Plant', tag: 'ATCHUTHAPURAM SITE' }],
-  'berry-alloys-2': [{ src: '/images/industry/fecr-smelting-plant-hd.jpg', title: '5 x 9.0 MVA FeCr Plant', tag: 'SMELTING COMPLEX' }],
+  'rajadhi-raj': [{ src: '/images/industry/simn-plant-hd.webp', title: '4 x 22.50 MVA SiMn Plant', tag: 'ATCHUTHAPURAM SITE' }],
+  'berry-alloys-2': [{ src: '/images/industry/fecr-smelting-plant-hd.webp', title: '5 x 9.0 MVA FeCr Plant', tag: 'SMELTING COMPLEX' }],
   'berry-alloys-sinter': [
-    { src: '/images/industry/sinter-plant-crane-hd.jpg', title: '100 TPH Sinter Plant', tag: 'BERRY ALLOYS PROJECT' },
+    { src: '/images/industry/sinter-plant-crane-hd.webp', title: '100 TPH Sinter Plant', tag: 'BERRY ALLOYS PROJECT' },
     { src: '/images/industry/dust-collector-hoppers-hd.jpg', title: 'Dust Collector & Ducting', tag: 'ENVIRONMENTAL SYSTEMS' },
   ],
 }
@@ -68,24 +68,24 @@ const PHOTO_POOLS = {
   // submerged arc furnace plants (the MVA projects): furnaces, electrodes, tapping,
   // the furnace transformer yard, plant structures and aerial views of plant sites
   saf: [
-    '/images/ferro-alloy/saf-furnace-plant-structure-hd.jpg',
-    '/images/industry/saf-furnace-tapping-hd.jpg',
-    '/images/site/site-photo-03.jpg',
-    '/images/ferro-alloy/saf-electrode-cooling-tubes-hd.jpg',
-    '/images/ferro-alloy/saf-transformer-substation-hd.jpg',
-    '/images/industry/saf-structural-erection-hd.jpg',
-    '/images/ferro-alloy/saf-electrode-contact-clamps-hd.jpg',
-    '/images/site/site-photo-02.png',
+    '/images/ferro-alloy/saf-furnace-plant-structure-hd.webp',
+    '/images/industry/saf-furnace-tapping-hd.webp',
+    '/images/site/site-photo-03.webp',
+    '/images/ferro-alloy/saf-electrode-cooling-tubes-hd.webp',
+    '/images/ferro-alloy/saf-transformer-substation-hd.webp',
+    '/images/industry/saf-structural-erection-hd.webp',
+    '/images/ferro-alloy/saf-electrode-contact-clamps-hd.webp',
+    '/images/site/site-photo-02.webp',
     // (not saf_electrode_slipping_device.jpg or cooling_tower_water_system.jpg: they
     // carry a phone camera's "Shot on…" mark)
-    '/images/site/site-photo-04.jpg',
-    '/images/site/site-photo-01.jpg',
+    '/images/site/site-photo-04.webp',
+    '/images/site/site-photo-01.webp',
   ],
-  sinter: ['/images/sintering/sinter-strand-plant-bay.jpg', '/images/sintering/sinter-box-battery-fans.jpg', '/images/sintering/sinter-conveyor-gallery.jpg'],
-  briquetting: ['/images/briquetting/briquetting-plant-structure-hd.jpg', '/images/briquetting/high-pressure-roller-press-hd.jpg'],
+  sinter: ['/images/sintering/sinter-strand-plant-bay.webp', '/images/sintering/sinter-box-battery-fans.jpg', '/images/sintering/sinter-conveyor-gallery.jpg'],
+  briquetting: ['/images/briquetting/briquetting-plant-structure-hd.webp', '/images/briquetting/high-pressure-roller-press-hd.jpg'],
   // (not slag_crushing_conveyor_circuit.jpg or slag_vibratory_crusher_unit.jpg: they
   // carry a phone camera's "Shot on…" mark)
-  mrp: ['/images/metal-recovery/metal-recovery-jig-fabrication.jpg', '/images/metal-recovery/jigging-separator-tank-hd.jpg', '/images/metal-recovery/rotary-scrubber-trommel-shell.jpg'],
+  mrp: ['/images/metal-recovery/metal-recovery-jig-fabrication.webp', '/images/metal-recovery/jigging-separator-tank-hd.webp', '/images/metal-recovery/rotary-scrubber-trommel-shell.webp'],
   // grinding and rolling mills, rubber, carbon paste: no matching photograph
   works: [],
 }
@@ -95,35 +95,35 @@ const PHOTO_POOLS = {
    on the Projects page and on the project's own page. */
 export const WEB_PHOTOS = {
   'sgx-minerals': {
-    src: '/images/projects/grinding-mill.jpg',
+    src: '/images/projects/grinding-mill.webp',
     subject: 'Industrial ball mill',
     author: 'Vyacheslav Bukharov',
     license: 'CC BY-SA 4.0',
     url: 'https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%80%D0%BF%D1%83%D1%81_%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8B.jpg',
   },
   'vizag-steel-rolling': {
-    src: '/images/projects/rolling-mill.jpg',
+    src: '/images/projects/rolling-mill.webp',
     subject: 'Bar rolling mill',
     author: 'European Coal and Steel Community',
     license: 'CC BY-SA 4.0',
     url: 'https://commons.wikimedia.org/wiki/File:ECSC_Financial_report_1989_Allevard_Laminoir_%C3%A0_rond.jpg',
   },
   'prince-ton': {
-    src: '/images/projects/rubber-factory.jpg',
+    src: '/images/projects/rubber-factory.webp',
     subject: 'Rubber products factory',
     author: 'Matti Poutvaara',
     license: 'CC BY 4.0',
     url: 'https://commons.wikimedia.org/wiki/File:Ty%C3%B6t%C3%A4_tehtaassa_Nokialla_1965_(HK19880108-11231).tif',
   },
   'neo-carbons-1': {
-    src: '/images/projects/petroleum-coke.jpg',
+    src: '/images/projects/petroleum-coke.webp',
     subject: 'Petroleum coke for carbon paste',
     author: 'romanm',
     license: 'CC BY-SA 2.5 SI',
     url: 'https://commons.wikimedia.org/wiki/File:Petrolkoks_IMG_6160.jpg',
   },
   'neo-carbons-2': {
-    src: '/images/projects/petroleum-coke-stockpile.jpg',
+    src: '/images/projects/petroleum-coke-stockpile.webp',
     subject: 'Petroleum coke stockpile',
     author: 'romanm',
     license: 'CC BY-SA 2.5 SI',

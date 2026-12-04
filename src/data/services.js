@@ -19,17 +19,17 @@ export const SERVICES = [
         "label": "PLATE ROLLING"
       },
       {
-        "src": "/images/ferro-alloy/saf-electrode-cooling-tubes-hd.jpg",
+        "src": "/images/ferro-alloy/saf-electrode-cooling-tubes-hd.webp",
         "alt": "SAF Electrode Bus Tubes & Water Cooling System",
         "label": "ELECTRODE PIPING"
       },
       {
-        "src": "/images/ferro-alloy/saf-furnace-plant-structure-hd.jpg",
+        "src": "/images/ferro-alloy/saf-furnace-plant-structure-hd.webp",
         "alt": "SAF Structural Tower & Ribbed Furnace Shell",
         "label": "SAF STRUCTURE"
       },
       {
-        "src": "/images/ferro-alloy/saf-transformer-substation-hd.jpg",
+        "src": "/images/ferro-alloy/saf-transformer-substation-hd.webp",
         "alt": "Furnace Transformer Substation & HV Yard",
         "label": "SUBSTATION YARD"
       },
@@ -39,7 +39,7 @@ export const SERVICES = [
         "label": "ELECTRODE SLIPPING"
       },
       {
-        "src": "/images/ferro-alloy/saf-electrode-contact-clamps-hd.jpg",
+        "src": "/images/ferro-alloy/saf-electrode-contact-clamps-hd.webp",
         "alt": "SAF Roof Electrode Column & Copper Contact Clamps",
         "label": "CONTACT CLAMPS"
       }
@@ -202,21 +202,21 @@ export const SERVICES = [
           "desc": "Heavy-duty hydraulic 3-roller plate bending machine actively rolling thick boiler-quality steel plates into perforated circular shell sections for Submerged Arc Furnaces."
         },
         {
-          "src": "/images/ferro-alloy/saf-electrode-cooling-tubes-hd.jpg",
+          "src": "/images/ferro-alloy/saf-electrode-cooling-tubes-hd.webp",
           "alt": "SAF Electrode Bus Tubes & Water Cooling System",
           "tag": "ELECTRODE PIPING",
           "title": "SAF Electrode Bus Tubes & Water Cooling Manifolds",
           "desc": "Heavy-duty copper bus tubes, flexible power conductors, and closed-circuit cooling headers configured for high-current Submerged Arc Furnace electrode columns."
         },
         {
-          "src": "/images/ferro-alloy/saf-furnace-plant-structure-hd.jpg",
+          "src": "/images/ferro-alloy/saf-furnace-plant-structure-hd.webp",
           "alt": "SAF Structural Tower & Ribbed Furnace Shell",
           "tag": "SAF STRUCTURE",
           "title": "SAF Structural Tower & Ribbed Furnace Shell Installation",
           "desc": "Multi-tier structural steel furnace building housing the heavy Submerged Arc Furnace (SAF) shell, raw material charging chutes, and upper electrode gantry."
         },
         {
-          "src": "/images/ferro-alloy/saf-transformer-substation-hd.jpg",
+          "src": "/images/ferro-alloy/saf-transformer-substation-hd.webp",
           "alt": "Furnace Transformer Substation & HV Yard",
           "tag": "SUBSTATION YARD",
           "title": "Furnace Transformer Substation & High-Voltage Yard",
@@ -230,7 +230,7 @@ export const SERVICES = [
           "desc": "Precision hydraulic electrode slipping mechanisms, pressure rings, and spring clamping assemblies mounted on upper structural deck for automated electrode feeding."
         },
         {
-          "src": "/images/ferro-alloy/saf-electrode-contact-clamps-hd.jpg",
+          "src": "/images/ferro-alloy/saf-electrode-contact-clamps-hd.webp",
           "alt": "SAF Roof Electrode Column & Copper Contact Clamps",
           "tag": "CONTACT CLAMPS",
           "title": "SAF Roof Electrode Column & Copper Contact Clamps Assembly",
@@ -253,7 +253,7 @@ export const SERVICES = [
     "cardTitle": "Heavy Steel Fabrication & Erection",
     "category": "FABRICATION & ERECTION",
     "summary": "Precision fabrication of heavy structural steel and supervised site erection for Ferro Alloy and industrial facilities.",
-    "cardImage": "/images/site/site-photo-04.jpg",
+    "cardImage": "/images/site/site-photo-04.webp",
     "tag": "FABRICATION & ERECTION",
     "title": "Heavy Steel Fabrication & Erection",
     "intro": "Precision workshop fabrication and heavy structural steel erection for high-capacity industrial plants, furnace buildings, and heavy equipment frameworks.",
@@ -279,7 +279,7 @@ export const SERVICES = [
     ],
     "whatTitle": "Heavy Structural Fabrication & On-Site Erection",
     "deliverPhoto": {
-      "src": "/images/industry/saf-structural-erection-hd.jpg",
+      "src": "/images/industry/saf-structural-erection-hd.webp",
       "alt": "Heavy steel structure being erected with mobile cranes at a ferro alloy plant site"
     },
     "body": [
@@ -400,7 +400,7 @@ export const SERVICES = [
       "sub": "Direct site captures demonstrating R TECHH operational engineering excellence.",
       "items": [
         {
-          "src": "/images/industry/sinter-plant-crane-hd.jpg",
+          "src": "/images/industry/sinter-plant-crane-hd.webp",
           "alt": "Heavy Crane Site Erection",
           "tag": "SITE ERECTION",
           "title": "Heavy Crane Site Erection",
@@ -414,7 +414,7 @@ export const SERVICES = [
           "desc": ""
         },
         {
-          "src": "/images/industry/saf-structural-erection-hd.jpg",
+          "src": "/images/industry/saf-structural-erection-hd.webp",
           "alt": "Multi-Tier Frame Erection",
           "tag": "STRUCTURAL",
           "title": "Multi-Tier Frame Erection",
@@ -634,7 +634,7 @@ export const SERVICES = [
     "cardTitle": "Ferro Alloy EPC Contracts",
     "category": "EPC CONTRACTS",
     "summary": "Turnkey Engineering, Procurement & Construction project execution for Ferro Alloy plants — concept to commissioning under one roof.",
-    "cardImage": "/images/industry/fecr-smelting-plant-hd.jpg",
+    "cardImage": "/images/industry/fecr-smelting-plant-hd.webp",
     "tag": "TURNKEY EPC SOLUTIONS",
     "title": "Ferro Alloy EPC Contracts",
     "intro": "Turnkey Engineering, Procurement, and Construction (EPC) execution for high-capacity Ferro Alloy plant complexes and SAF smelting facilities.",
@@ -660,7 +660,7 @@ export const SERVICES = [
     ],
     "whatTitle": "Complete Single-Point EPC Contract Execution",
     "deliverPhoto": {
-      "src": "/images/industry/simn-plant-hd.jpg",
+      "src": "/images/industry/simn-plant-hd.webp",
       "alt": "A completed ferro alloy plant with its furnace building, dust collectors and stack"
     },
     "body": [
@@ -780,28 +780,28 @@ export const SERVICES = [
       "sub": "Direct site captures demonstrating R TECHH operational engineering excellence.",
       "items": [
         {
-          "src": "/images/industry/fecr-smelting-plant-hd.jpg",
+          "src": "/images/industry/fecr-smelting-plant-hd.webp",
           "alt": "5 x 9.0 MVA FeCr Plant",
           "tag": "5X9 MVA FECR",
           "title": "5 x 9.0 MVA FeCr Plant",
           "desc": ""
         },
         {
-          "src": "/images/industry/simn-plant-hd.jpg",
+          "src": "/images/industry/simn-plant-hd.webp",
           "alt": "4 x 22.50 MVA SiMn Plant",
           "tag": "4X22.5 MVA SIMN",
           "title": "4 x 22.50 MVA SiMn Plant",
           "desc": ""
         },
         {
-          "src": "/images/industry/sinter-plant-crane-hd.jpg",
+          "src": "/images/industry/sinter-plant-crane-hd.webp",
           "alt": "Turnkey Sinter Complex",
           "tag": "SINTER COMPLEX",
           "title": "Turnkey Sinter Complex",
           "desc": ""
         },
         {
-          "src": "/images/industry/saf-structural-erection-hd.jpg",
+          "src": "/images/industry/saf-structural-erection-hd.webp",
           "alt": "Site Erection Operations",
           "tag": "SITE ERECTION",
           "title": "Site Erection Operations",
@@ -828,10 +828,10 @@ export const SERVICES = [
     "tag": "AGGLOMERATION & RECYCLING",
     "title": "Briquetting Plants",
     "intro": "Engineering, equipment manufacturing, and turnkey commissioning of Chrome fines & Manganese fines briquetting plants for submerged arc furnace feed.",
-    "heroImage": "/images/briquetting/briquetting-plant-structure-hd.jpg",
+    "heroImage": "/images/briquetting/briquetting-plant-structure-hd.webp",
     "heroStrips": [
       {
-        "src": "/images/briquetting/briquetting-plant-structure-hd.jpg",
+        "src": "/images/briquetting/briquetting-plant-structure-hd.webp",
         "alt": "Plant Structural Tower & Stack",
         "label": "STRUCTURE"
       },
@@ -964,7 +964,7 @@ export const SERVICES = [
       "sub": "Direct site captures demonstrating R TECHH operational engineering excellence.",
       "items": [
         {
-          "src": "/images/briquetting/briquetting-plant-structure-hd.jpg",
+          "src": "/images/briquetting/briquetting-plant-structure-hd.webp",
           "alt": "Plant Structural Tower & Stack",
           "tag": "STRUCTURE & STACK",
           "title": "Briquetting Plant Tower & Dedusting Stack",
@@ -1020,7 +1020,7 @@ export const SERVICES = [
     "cardTitle": "Sintering Plants",
     "category": "SINTERING TECHNOLOGY",
     "summary": "Engineering and execution of sintering plants to agglomerate Ferro Alloy ore fines into strong sinters for efficient SAF furnace charging.",
-    "cardImage": "/images/industry/sinter-plant-crane-hd.jpg",
+    "cardImage": "/images/industry/sinter-plant-crane-hd.webp",
     "tag": "SINTERING & PROCESSING",
     "title": "Sintering Plants",
     "intro": "Design, equipment supply, and EPC execution of Manganese & Iron Ore Sintering Plants for improved Submerged Arc Furnace smelting metrics.",
@@ -1037,7 +1037,7 @@ export const SERVICES = [
         "label": "AGGLOMERATE DISCHARGE"
       },
       {
-        "src": "/images/sintering/sinter-strand-plant-bay.jpg",
+        "src": "/images/sintering/sinter-strand-plant-bay.webp",
         "alt": "Sinter Strand Machine Bay & Discharge Pallet Structure",
         "label": "STRAND MACHINE BAY"
       },
@@ -1057,7 +1057,7 @@ export const SERVICES = [
         "label": "CONVEYOR CIRCUIT"
       },
       {
-        "src": "/images/industry/sinter-plant-crane-hd.jpg",
+        "src": "/images/industry/sinter-plant-crane-hd.webp",
         "alt": "Turnkey Sinter Plant Structural EPC Construction",
         "label": "TURNKEY ERECTION"
       }
@@ -1211,7 +1211,7 @@ export const SERVICES = [
           "desc": "Continuous discharge of high-basicity sintered ore pellets and agglomerated nodules off the heavy-duty lagged head pulley into raw material feed chutes for ferro alloy smelting furnace charging."
         },
         {
-          "src": "/images/sintering/sinter-strand-plant-bay.jpg",
+          "src": "/images/sintering/sinter-strand-plant-bay.webp",
           "alt": "Sinter Strand Machine Bay & Discharge Structure",
           "tag": "STRAND MACHINE BAY",
           "title": "Sinter Strand Machine Bay & Discharge Pallet Structure",
@@ -1239,7 +1239,7 @@ export const SERVICES = [
           "desc": "Overhead elevated belt conveyor galleries, transfer chutes, and return fines recirculation circuits designed for continuous 24/7 bulk raw material transport."
         },
         {
-          "src": "/images/industry/sinter-plant-crane-hd.jpg",
+          "src": "/images/industry/sinter-plant-crane-hd.webp",
           "alt": "Turnkey Sinter Plant Structural EPC Construction",
           "tag": "TURNKEY ERECTION",
           "title": "Turnkey Sintering Complex EPC Structural Erection",
@@ -1266,7 +1266,7 @@ export const SERVICES = [
     "tag": "SLAG RECOVERY & RECYCLING",
     "title": "Metal Recovery Plants",
     "intro": "Specialized slag crushing, jigging, and magnetic separation plants to recover high-value Ferro Alloy metals from furnace slag dumps.",
-    "heroImage": "/images/metal-recovery/jigging-separator-tank-hd.jpg",
+    "heroImage": "/images/metal-recovery/jigging-separator-tank-hd.webp",
     "heroStrips": [
       {
         "src": "/images/metal-recovery/slag-jaw-crusher-hd.jpg",
@@ -1279,17 +1279,17 @@ export const SERVICES = [
         "label": "SORTING CONVEYOR"
       },
       {
-        "src": "/images/metal-recovery/jigging-separator-tank-hd.jpg",
+        "src": "/images/metal-recovery/jigging-separator-tank-hd.webp",
         "alt": "RS CS Dual-Chamber Density Jigging Separator Tank",
         "label": "JIGGING SEPARATOR"
       },
       {
-        "src": "/images/metal-recovery/metal-recovery-jig-fabrication.jpg",
+        "src": "/images/metal-recovery/metal-recovery-jig-fabrication.webp",
         "alt": "Dual-Cell Jigging Machine Structural Assembly",
         "label": "JIG FABRICATION"
       },
       {
-        "src": "/images/metal-recovery/rotary-scrubber-trommel-shell.jpg",
+        "src": "/images/metal-recovery/rotary-scrubber-trommel-shell.webp",
         "alt": "Rotary Slag Washing Scrubber & Trommel Shell",
         "label": "TROMMEL SCRUBBER"
       }
@@ -1443,21 +1443,21 @@ export const SERVICES = [
           "desc": "Heavy elevated operational catwalk, feed hopper chute, and high-tensile rubber belt conveyor circuit transporting crushed slag into the wet density separation plant."
         },
         {
-          "src": "/images/metal-recovery/jigging-separator-tank-hd.jpg",
+          "src": "/images/metal-recovery/jigging-separator-tank-hd.webp",
           "alt": "RS CS Dual-Chamber Density Jigging Separator Tank",
           "tag": "JIGGING SEPARATOR",
           "title": "RS CS Dual-Chamber Density Jigging Separator Tank",
           "desc": "Precision gravity-density wet jigging separation tank equipped with water control manifolds, butterfly valves, and spigot discharge valves for metallic particle concentration."
         },
         {
-          "src": "/images/metal-recovery/metal-recovery-jig-fabrication.jpg",
+          "src": "/images/metal-recovery/metal-recovery-jig-fabrication.webp",
           "alt": "Dual-Cell Jigging Machine Structural Assembly",
           "tag": "JIG FABRICATION",
           "title": "Dual-Cell Jigging Machine Structural Assembly",
           "desc": "Heavy fabrication workshop assembly of large dual-cell metal recovery jigging separator module with heavy drive pulley and discharge chutes."
         },
         {
-          "src": "/images/metal-recovery/rotary-scrubber-trommel-shell.jpg",
+          "src": "/images/metal-recovery/rotary-scrubber-trommel-shell.webp",
           "alt": "Rotary Slag Washing Scrubber & Trommel Shell",
           "tag": "TROMMEL SCRUBBER",
           "title": "Rotary Slag Washing Scrubber & Trommel Shell",
@@ -1480,7 +1480,7 @@ export const SERVICES = [
     "cardTitle": "O & M Services",
     "category": "O&M SERVICES",
     "summary": "Professional Operation & Maintenance services to maximize plant uptime, performance, and lifespan for Ferro Alloy and SAF facilities.",
-    "cardImage": "/images/industry/saf-furnace-tapping-hd.jpg",
+    "cardImage": "/images/industry/saf-furnace-tapping-hd.webp",
     "tag": "PLANT OPERATIONS & MAINTENANCE",
     "title": "O&M Services (Operation & Maintenance)",
     "intro": "Comprehensive 24/7 Operation and Maintenance (O&M) management for Submerged Arc Furnaces, Ferro Alloy plants, and auxiliary utility systems.",
@@ -1506,7 +1506,7 @@ export const SERVICES = [
     ],
     "whatTitle": "Complete Plant Operation & Preventive Maintenance",
     "deliverPhoto": {
-      "src": "/images/industry/saf-furnace-tapping-hd.jpg",
+      "src": "/images/industry/saf-furnace-tapping-hd.webp",
       "alt": "A running submerged arc furnace being tapped into a ladle on the tapping floor",
       "focus": "50% 40%"
     },
@@ -1626,14 +1626,14 @@ export const SERVICES = [
       "sub": "Direct site captures demonstrating R TECHH operational engineering excellence.",
       "items": [
         {
-          "src": "/images/industry/saf-furnace-tapping-hd.jpg",
+          "src": "/images/industry/saf-furnace-tapping-hd.webp",
           "alt": "SAF Tapping Floor Operations",
           "tag": "TAPPING FLOOR",
           "title": "SAF Tapping Floor Operations",
           "desc": ""
         },
         {
-          "src": "/images/industry/fecr-smelting-plant-hd.jpg",
+          "src": "/images/industry/fecr-smelting-plant-hd.webp",
           "alt": "Smelting Plant Complex",
           "tag": "SMELTING COMPLEX",
           "title": "Smelting Plant Complex",
@@ -1663,7 +1663,7 @@ export const SERVICES = [
     "cardTitle": "Project Management Services",
     "category": "PROJECT MANAGEMENT",
     "summary": "Expert project management to plan, control, and deliver Ferro Alloy and industrial projects on time, within budget, and to specification.",
-    "cardImage": "/images/industry/saf-structural-erection-hd.jpg",
+    "cardImage": "/images/industry/saf-structural-erection-hd.webp",
     "tag": "CONSULTANCY & PMC",
     "title": "Project Management Services (PMC)",
     "intro": "Expert Project Management Consultancy (PMC), Owner's Engineer representation, technical auditing, and site erection supervision for capital projects.",
@@ -1829,21 +1829,21 @@ export const SERVICES = [
           "desc": ""
         },
         {
-          "src": "/images/industry/sinter-plant-crane-hd.jpg",
+          "src": "/images/industry/sinter-plant-crane-hd.webp",
           "alt": "Crane Operations Supervision",
           "tag": "CRANE ERECTION",
           "title": "Crane Operations Supervision",
           "desc": ""
         },
         {
-          "src": "/images/industry/fecr-smelting-plant-hd.jpg",
+          "src": "/images/industry/fecr-smelting-plant-hd.webp",
           "alt": "Smelting Plant Execution",
           "tag": "EXECUTION",
           "title": "Smelting Plant Execution",
           "desc": ""
         },
         {
-          "src": "/images/industry/saf-structural-erection-hd.jpg",
+          "src": "/images/industry/saf-structural-erection-hd.webp",
           "alt": "Structural Frame Inspection",
           "tag": "INSPECTION",
           "title": "Structural Frame Inspection",
@@ -1885,8 +1885,8 @@ export const CAPABILITIES = [
     "summary": "Specialized engineering for Submerged Electric Arc Furnaces (SAF) ranging from 2.6 MVA to 30+ MVA capacity.",
     "description": "Specialized engineering for Submerged Electric Arc Furnaces (SAF) ranging from 2.6 MVA to 30+ MVA capacity — including sizing, refractory layout, shell optimization, transformer selection, and thermal performance analysis.",
     "images": [
-      "/images/industry/saf-furnace-tapping-hd.jpg",
-      "/images/ferro-alloy/saf-electrode-cooling-tubes-hd.jpg"
+      "/images/industry/saf-furnace-tapping-hd.webp",
+      "/images/ferro-alloy/saf-electrode-cooling-tubes-hd.webp"
     ],
     "renders": ["assembly", "electrodes", "roof", "power", "top", "holders"],
     "rendersText": "Submerged arc furnaces designed in 3D: the shell, electrode columns, roof, off-gas ducts and power supply."
@@ -1911,7 +1911,7 @@ export const CAPABILITIES = [
     "summary": "Highest quality fabrication and supply of electrode columns, contact shoes, pressure rings, and hydraulic systems.",
     "description": "Highest quality fabrication and supply of electrode columns, contact shoes, pressure rings, hydraulic slipping devices, bus tubes, and electrode lifting mechanisms.",
     "images": [
-      "/images/ferro-alloy/saf-electrode-contact-clamps-hd.jpg",
+      "/images/ferro-alloy/saf-electrode-contact-clamps-hd.webp",
       "/images/office/office-cad-electrode.jpg"
     ]
   },
@@ -1923,8 +1923,8 @@ export const CAPABILITIES = [
     "summary": "Micro-monitored civil construction, heavy structural steel erection, and site assembly by experienced technocrats.",
     "description": "Micro-monitored civil construction, heavy structural steel erection, site assembly, and installation of all mechanical and electrical systems by experienced technocrats.",
     "images": [
-      "/images/site/site-photo-04.jpg",
-      "/images/industry/saf-structural-erection-hd.jpg"
+      "/images/site/site-photo-04.webp",
+      "/images/industry/saf-structural-erection-hd.webp"
     ]
   },
   {
@@ -1935,8 +1935,8 @@ export const CAPABILITIES = [
     "summary": "End-to-end installation, trial testing, hot commissioning, and performance guarantee parameter demonstrations.",
     "description": "End-to-end installation, cold trial testing, hot commissioning, electrode baking supervision, and performance guarantee parameter demonstrations under actual operating conditions.",
     "images": [
-      "/images/industry/sinter-plant-crane-hd.jpg",
-      "/images/ferro-alloy/saf-transformer-substation-hd.jpg"
+      "/images/industry/sinter-plant-crane-hd.webp",
+      "/images/ferro-alloy/saf-transformer-substation-hd.webp"
     ]
   },
   {
@@ -1959,7 +1959,7 @@ export const CAPABILITIES = [
     "summary": "Rebuilding, shell modifications, transformer upgrades, and technical troubleshooting to boost plant output.",
     "description": "Rebuilding existing furnaces, shell modifications, transformer upgrade engineering, capacity enhancement analysis, and expert technical troubleshooting for operational SAF units.",
     "images": [
-      "/images/industry/saf-structural-erection-hd.jpg",
+      "/images/industry/saf-structural-erection-hd.webp",
       "/images/ferro-alloy/plate-rolling-furnace-shell-hd.jpg"
     ]
   },
@@ -1971,7 +1971,7 @@ export const CAPABILITIES = [
     "summary": "Expert diagnostic services, maintenance advice, and electrical/mechanical fault resolution for operational SAF units.",
     "description": "",
     "images": [
-      "/images/ferro-alloy/saf-electrode-cooling-tubes-hd.jpg",
+      "/images/ferro-alloy/saf-electrode-cooling-tubes-hd.webp",
       "/images/industry/dust-collector-hoppers-hd.jpg"
     ]
   },
@@ -1995,8 +1995,8 @@ export const CAPABILITIES = [
     "summary": "Turnkey Concept-to-Commissioning execution covering engineering, procurement, construction, and commissioning.",
     "description": "",
     "images": [
-      "/images/industry/fecr-smelting-plant-hd.jpg",
-      "/images/industry/simn-plant-hd.jpg"
+      "/images/industry/fecr-smelting-plant-hd.webp",
+      "/images/industry/simn-plant-hd.webp"
     ]
   }
 ]

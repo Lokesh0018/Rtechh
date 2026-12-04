@@ -1,4 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { ArrowRight, Gauge, MapPin } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { projectPhoto } from '../../data/related.js'
@@ -11,7 +12,14 @@ import './ProjectsGrid.css'
    one grey line (product · capacity · place) and a small "More details" link;
    pointing at a card turns its name and link orange. A heading shows all its
    projects in the grid (asked for: no page numbers, the photos below). (Earlier
-   layouts: the sliding rows in ProjectRows.jsx.) */
+   layouts: the sliding rows in ProjectRows.jsx.)
+   2026-12-04 (asked for: improve the styling): in the site's navy / blue / orange
+   on a light ground — a small heading block (label, title, the record and country
+   counts), the headings as a pill switcher with each group's count, and each
+   project a white rounded card: the photo with the product as an orange tag, the
+   name, the capacity and the place with small icons, and "View project" with an
+   arrow; pointing at a card lifts it, eases the photo in and draws an orange line
+   along its top. The cards come in one after another. */
 
 // the headings: furnace (MVA) projects by their main alloy, then the other plants
 export const GROUPS = [
@@ -48,10 +56,27 @@ export default function ProjectsGrid({ projects }) {
   const shown = active.list
   const choose = (id) => setPick(id)
 
+  const countries = new Set(projects.map((p) => p.country)).size
+
   return (
     <div className="pjg">
       <div className="pjg-in">
-        {/* the headings: small bold words in a row, the chosen one orange-red */}
+        <div className="pjg-head">
+          <div>
+            <p className="pjg-label">
+              <span aria-hidden="true" />
+              Project register
+            </p>
+            <h2 className="pjg-title">
+              Our <span>Projects</span>
+            </h2>
+          </div>
+          <p className="pjg-count">
+            <strong>{projects.length}</strong> project records across <strong>{countries}</strong> {countries === 1 ? 'country' : 'countries'}
+          </p>
+        </div>
+
+        {/* the headings as a pill switcher, each with its count */}
         <nav className="pjg-tabs" aria-label="Project headings">
           {tabs.map((t) => (
             <button
@@ -62,6 +87,7 @@ export default function ProjectsGrid({ projects }) {
               onClick={() => choose(t.id)}
             >
               {t.title}
+              <span className="pjg-tab-n">{t.list.length}</span>
             </button>
           ))}
         </nav>
@@ -76,21 +102,39 @@ export default function ProjectsGrid({ projects }) {
             exit={reduce ? undefined : { opacity: 0 }}
             transition={{ duration: 0.35, ease: 'easeOut' }}
           >
-            {shown.map((p) => {
+            {shown.map((p, i) => {
               const src = projectPhoto(p).src
               return (
-                <li key={p.id}>
+                <motion.li
+                  key={p.id}
+                  initial={reduce ? false : { opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45, ease: 'easeOut', delay: Math.min(i, 9) * 0.04 }}
+                >
                   <Link to={`/projects/${p.id}`} className="pjg-card">
                     <span className="pjg-photo">
                       {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <span className="prj-plain" aria-hidden="true" />}
+                      {p.product && <span className="pjg-tag">{p.product}</span>}
                     </span>
-                    <span className="pjg-name">{projectName(p.client)}</span>
-                    <span className="pjg-meta">
-                      {p.product} · {p.capacity} · {p.location}
+                    <span className="pjg-body">
+                      <span className="pjg-name">{projectName(p.client)}</span>
+                      <span className="pjg-facts">
+                        <span>
+                          <Gauge size={14} aria-hidden="true" />
+                          {p.capacity}
+                        </span>
+                        <span>
+                          <MapPin size={14} aria-hidden="true" />
+                          {p.location}
+                        </span>
+                      </span>
+                      <span className="pjg-more-link">
+                        View project
+                        <ArrowRight size={15} aria-hidden="true" />
+                      </span>
                     </span>
-                    <span className="pjg-more-link">More details</span>
                   </Link>
-                </li>
+                </motion.li>
               )
             })}
           </motion.ul>

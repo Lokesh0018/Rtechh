@@ -38,7 +38,7 @@ export default function ProjectsPage() {
         accent="Experience"
         intro="Ferro Alloy and Submerged Electric Arc Furnace projects across India and international markets — design, consultancy, equipment supply, execution and complete EPC."
         // a plant's steel structure going up (its own photo: none of the project cards')
-        image="/images/industry/sinter-plant-crane-hd.jpg"
+        image="/images/industry/sinter-plant-crane-hd.webp"
         imageAlt="Plant steel structure under erection with a mobile crane"
         focus="55% 45%"
         // only the countries (project records, commissioned and ongoing were removed: asked for)

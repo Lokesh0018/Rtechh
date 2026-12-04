@@ -20,7 +20,7 @@ export const ABOUT_PAGE = {
       `${BRAND} has an expert team in Design, Detailed Engineering, Troubleshooting, Installation and Commissioning of Submerged Electric Arc Furnaces (SAF) for the production of Ferro Alloys, managed by a group of well-experienced experts in the field of Design and Execution of projects since the last two decades.`,
       `Founded by Mr. Ramesh as a proprietary firm in December 2011 in Visakhapatnam, Andhra Pradesh, ${BRAND} caters to Ferro Alloy plants, rolling mills, briquetting plants, and sintering plant units. Mr. Ramesh is an Esteemed Member of Institution of Engineers (MIE), Chartered Engineer [C Engg(I)], Fellow in Institution of Valuers (FIV), and Competent Person under the Factories Act in Andhra Pradesh.`,
     ],
-    image: '/images/industry/saf-furnace-tapping-hd.jpg',
+    image: '/images/industry/saf-furnace-tapping-hd.webp',
     imageAlt: 'Submerged Electric Arc Furnace tapping floor',
     // what the section shows: the three paragraphs above retold as one short, plain
     // paragraph (same facts, simpler words); **…** marks the key facts shown in bold
@@ -39,9 +39,9 @@ export const ABOUT_PAGE = {
       // R TECHH's own office (photo from the client, 2026-11; every office photo is
       // used in one place only on the whole site)
       { image: '/images/office/office-team-row.jpg', imageAlt: 'Our design & engineering team at work' },
-      { image: '/images/industry/saf-furnace-tapping-hd.jpg', imageAlt: 'Submerged Electric Arc Furnace tapping floor' },
-      { image: '/images/industry/saf-structural-erection-hd.jpg', imageAlt: 'Multi-Tier Frame Erection' },
-      { image: '/images/industry/fecr-smelting-plant-hd.jpg', imageAlt: '5 x 9.0 MVA FeCr Plant' },
+      { image: '/images/industry/saf-furnace-tapping-hd.webp', imageAlt: 'Submerged Electric Arc Furnace tapping floor' },
+      { image: '/images/industry/saf-structural-erection-hd.webp', imageAlt: 'Multi-Tier Frame Erection' },
+      { image: '/images/industry/fecr-smelting-plant-hd.webp', imageAlt: '5 x 9.0 MVA FeCr Plant' },
       { image: '/images/industry/furnace-building-crane-hd.jpg', imageAlt: 'Workshop Heavy Bay' },
     ],
   },
@@ -134,7 +134,7 @@ export const ENGINEERING_PAGE = {
       { n: '03', area: 'MATERIAL HANDLING', title: 'Automated Conveying & Batching Systems', text: 'Automated belt conveyor networks, tripper cars, load-cell weigh hoppers, day bins, skip hoists, controlled charge feeding pipes & furnace charging chutes.', tags: 'Auto-Batching • Load-Cell Precision', image: '/images/sintering/sinter-conveyor-gallery.jpg', alt: 'Raw material conveyor gallery' },
       { n: '04', area: 'ENVIRONMENTAL & GAS CLEANING', title: 'Fume Extraction & Baghouse De-Dusting', text: 'High-efficiency off-gas hoods, pulse-jet baghouse filters, spark arrestors, cyclone dust separators, forced draft gas cooling ducting & industrial chimney stack engineering.', tags: 'Clean Air Emission < 30 mg/Nm³', image: '/images/industry/dust-collector-hoppers-hd.jpg', alt: 'Environmental De-Dusting' },
       { n: '05', area: 'CIVIL & STRUCTURAL', title: 'Heavy Structural Steelwork & Foundations', text: 'Multi-tier furnace building framework, heavy crane gantry girders, transformer yard structures, dynamic vibration damping & RCC foundation engineering for heavy vibrating loads.', tags: 'IS 800 • IS 456 • STAAD.Pro FEA', image: '/images/office/office-drawing-check.jpg', alt: 'R TECHH engineer checking a structural layout drawing' },
-      { n: '06', area: 'UTILITIES & AUTOMATION', title: 'Demineralized Cooling & SCADA / PLC', text: 'Closed-loop DM water cooling for electrode contact shoes & transformer bus tubes, emergency gravity cooling tanks, HT/LT power distribution & SCADA auto-electrode regulation.', tags: 'PLC Auto-Regulating • SCADA Control', image: '/images/ferro-alloy/saf-electrode-cooling-tubes-hd.jpg', alt: 'Electrode cooling water tubes' },
+      { n: '06', area: 'UTILITIES & AUTOMATION', title: 'Demineralized Cooling & SCADA / PLC', text: 'Closed-loop DM water cooling for electrode contact shoes & transformer bus tubes, emergency gravity cooling tanks, HT/LT power distribution & SCADA auto-electrode regulation.', tags: 'PLC Auto-Regulating • SCADA Control', image: '/images/ferro-alloy/saf-electrode-cooling-tubes-hd.webp', alt: 'Electrode cooling water tubes' },
     ],
   },
   workflow: {
@@ -150,10 +150,10 @@ export const ENGINEERING_PAGE = {
   drawing: { src: '/images/site/saf-engineering-drawing.png', alt: 'SAF plant structural engineering drawing' },
   // real site photographs for the page header (captions as published in the gallery)
   heroShots: [
-    { src: '/images/ferro-alloy/saf-electrode-contact-clamps-hd.jpg', tag: 'CONTACT CLAMPS', title: 'SAF Roof Electrode Column & Copper Contact Clamps Assembly' },
-    { src: '/images/ferro-alloy/saf-furnace-plant-structure-hd.jpg', tag: 'SAF STRUCTURE', title: 'SAF Structural Tower & Ribbed Furnace Shell Installation' },
-    { src: '/images/ferro-alloy/saf-electrode-cooling-tubes-hd.jpg', tag: 'ELECTRODE PIPING', title: 'SAF Electrode Bus Tubes & Water Cooling Manifolds' },
-    { src: '/images/ferro-alloy/saf-transformer-substation-hd.jpg', tag: 'SUBSTATION YARD', title: 'Furnace Transformer Substation & High-Voltage Yard' },
+    { src: '/images/ferro-alloy/saf-electrode-contact-clamps-hd.webp', tag: 'CONTACT CLAMPS', title: 'SAF Roof Electrode Column & Copper Contact Clamps Assembly' },
+    { src: '/images/ferro-alloy/saf-furnace-plant-structure-hd.webp', tag: 'SAF STRUCTURE', title: 'SAF Structural Tower & Ribbed Furnace Shell Installation' },
+    { src: '/images/ferro-alloy/saf-electrode-cooling-tubes-hd.webp', tag: 'ELECTRODE PIPING', title: 'SAF Electrode Bus Tubes & Water Cooling Manifolds' },
+    { src: '/images/ferro-alloy/saf-transformer-substation-hd.webp', tag: 'SUBSTATION YARD', title: 'Furnace Transformer Substation & High-Voltage Yard' },
     { src: '/images/ferro-alloy/saf-electrode-slipping-device.jpg', tag: 'ELECTRODE SLIPPING', title: 'SAF Electrode Slipping Device & Hydraulic Clamping Rings' },
   ],
 }
@@ -176,9 +176,9 @@ export const GALLERY_PAGE = {
   featuredText: 'Explore our most prominent engineering achievements and site operations.',
   // header photo wall: real site and project photographs only
   heroWall: [
-    ['/images/site/site-photo-01.jpg', '/images/industry/saf-furnace-tapping-hd.jpg', '/images/ferro-alloy/saf-transformer-substation-hd.jpg', '/images/site/site-photo-05.jpg', '/images/sintering/sinter-box-battery-fans.jpg'],
-    ['/images/industry/fecr-smelting-plant-hd.jpg', '/images/site/site-photo-03.jpg', '/images/ferro-alloy/saf-electrode-contact-clamps-hd.jpg', '/images/industry/workshop-plate-rolling-cnc.jpg', '/images/briquetting/high-pressure-roller-press-hd.jpg'],
-    ['/images/industry/simn-plant-hd.jpg', '/images/site/site-photo-07.jpg', '/images/ferro-alloy/saf-furnace-plant-structure-hd.jpg', '/images/industry/sinter-plant-crane-hd.jpg', '/images/ferro-alloy/plate-rolling-furnace-shell-hd.jpg'],
+    ['/images/site/site-photo-01.webp', '/images/industry/saf-furnace-tapping-hd.webp', '/images/ferro-alloy/saf-transformer-substation-hd.webp', '/images/site/site-photo-05.jpg', '/images/sintering/sinter-box-battery-fans.jpg'],
+    ['/images/industry/fecr-smelting-plant-hd.webp', '/images/site/site-photo-03.webp', '/images/ferro-alloy/saf-electrode-contact-clamps-hd.webp', '/images/industry/workshop-plate-rolling-cnc.jpg', '/images/briquetting/high-pressure-roller-press-hd.jpg'],
+    ['/images/industry/simn-plant-hd.webp', '/images/site/site-photo-07.jpg', '/images/ferro-alloy/saf-furnace-plant-structure-hd.webp', '/images/industry/sinter-plant-crane-hd.webp', '/images/ferro-alloy/plate-rolling-furnace-shell-hd.jpg'],
   ],
   gridTitle: 'Our Work in Pictures',
   gridText: 'Pictures from our project sites, workshop, plants and design office.',
@@ -196,12 +196,12 @@ export const GALLERY_PAGE = {
   // (= 5 x 9.0 MVA FeCr Plant) and "100 TPH Sinter Plant" (= Large-Scale EPC Works).
   items: [
     // signature highlights (featured)
-    { src: '/images/site/site-photo-01.jpg', tag: 'REAL SITE PHOTO', title: 'Site Erection — Phase 1', text: 'On-site heavy structural erection.', cats: ['featured', 'site'] },
-    { src: '/images/industry/sinter-plant-crane-hd.jpg', tag: 'EPC', title: 'Large-Scale EPC Works', text: 'Turnkey infrastructure development in action.', cats: ['featured', 'epc', 'plant'] },
+    { src: '/images/site/site-photo-01.webp', tag: 'REAL SITE PHOTO', title: 'Site Erection — Phase 1', text: 'On-site heavy structural erection.', cats: ['featured', 'site'] },
+    { src: '/images/industry/sinter-plant-crane-hd.webp', tag: 'EPC', title: 'Large-Scale EPC Works', text: 'Turnkey infrastructure development in action.', cats: ['featured', 'epc', 'plant'] },
     // (photos checked against their names: where a photo showed something else it was
     // swapped for one that matches; the few from the web carry their credit in `text`)
-    { src: '/images/site/site-photo-04.jpg', tag: 'REAL SITE PHOTO', title: 'Heavy Material Handling', text: 'Precision movement of heavy structural components.', cats: ['featured', 'site'] },
-    { src: '/images/site/site-photo-02.png', tag: 'REAL SITE PHOTO', title: 'Site Operations Phase 2', cats: ['site'] },
+    { src: '/images/site/site-photo-04.webp', tag: 'REAL SITE PHOTO', title: 'Heavy Material Handling', text: 'Precision movement of heavy structural components.', cats: ['featured', 'site'] },
+    { src: '/images/site/site-photo-02.webp', tag: 'REAL SITE PHOTO', title: 'Site Operations Phase 2', cats: ['site'] },
     // R TECHH's own office (photos from the client, 2026-11) — only ones not used
     // anywhere else on the site, so no office photo repeats
     { src: '/images/office/office-entrance.jpg', tag: 'HEAD OFFICE', title: 'R TECHH Prowess Head Office', text: 'The reception and entrance of our head office.', cats: ['office'] },
@@ -226,24 +226,24 @@ export const GALLERY_PAGE = {
     { src: '/images/home/epc-plant-hall-hd.jpg', tag: 'EXTENDED ARCHIVE', title: 'Construction Overview', cats: ['epc'] },
     { src: '/images/workshop/workshop-interior.jpg', tag: 'EXTENDED ARCHIVE', title: 'Fabrication Yard', cats: ['fabrication'] },
     // project photographs published on the home page and service pages
-    { src: '/images/industry/saf-furnace-tapping-hd.jpg', tag: 'SAF FURNACE CORE', title: 'Submerged Arc Furnace', text: 'Heavy electrode column, pressure rings & tapping floor execution.', cats: ['furnace'] },
-    { src: '/images/industry/fecr-smelting-plant-hd.jpg', tag: 'SMELTING COMPLEX', title: '5 x 9.0 MVA FeCr Plant', text: 'Complete plant design, detailed engineering, consultation and execution.', cats: ['plant', 'epc'] },
-    { src: '/images/industry/simn-plant-hd.jpg', tag: 'ATCHUTHAPURAM SITE', title: '4 x 22.50 MVA SiMn Plant', text: 'Design, engineering, equipment supply and complete site execution.', cats: ['plant', 'epc'] },
-    { src: '/images/industry/saf-structural-erection-hd.jpg', tag: 'SITE ERECTION PHASE', title: 'Heavy Crane Operations', text: '14MT Hydra cranes and heavy mobile crane erection of furnace building framework.', cats: ['site', 'fabrication'] },
+    { src: '/images/industry/saf-furnace-tapping-hd.webp', tag: 'SAF FURNACE CORE', title: 'Submerged Arc Furnace', text: 'Heavy electrode column, pressure rings & tapping floor execution.', cats: ['furnace'] },
+    { src: '/images/industry/fecr-smelting-plant-hd.webp', tag: 'SMELTING COMPLEX', title: '5 x 9.0 MVA FeCr Plant', text: 'Complete plant design, detailed engineering, consultation and execution.', cats: ['plant', 'epc'] },
+    { src: '/images/industry/simn-plant-hd.webp', tag: 'ATCHUTHAPURAM SITE', title: '4 x 22.50 MVA SiMn Plant', text: 'Design, engineering, equipment supply and complete site execution.', cats: ['plant', 'epc'] },
+    { src: '/images/industry/saf-structural-erection-hd.webp', tag: 'SITE ERECTION PHASE', title: 'Heavy Crane Operations', text: '14MT Hydra cranes and heavy mobile crane erection of furnace building framework.', cats: ['site', 'fabrication'] },
     { src: '/images/industry/furnace-building-crane-hd.jpg', tag: 'VISAKHAPATNAM WORKSHOP', title: 'Heavy Fabrication Bay', text: 'Equipped with 30x 400A & 15x 600A welding machines and overhead crane bays.', cats: ['fabrication', 'site'] },
     { src: '/images/equipment/plate-rolling-12mm.webp', tag: 'WORKSHOP MACHINERY', title: 'Heavy Plate Rolling', text: '12mm and 25mm plate rolling machines for heavy furnace shells & ducts. (Photo: Quantum Machinery, CC BY-SA 4.0, Wikimedia Commons.)', cats: ['fabrication'] },
     { src: '/images/industry/dust-collector-hoppers-hd.jpg', tag: 'ENVIRONMENTAL SYSTEMS', title: 'Dust Collector & Ducting', text: 'Heavy gas cleaning, baghouses, cyclone separators & chimney stacks.', cats: ['plant', 'site'] },
     { src: '/images/ferro-alloy/plate-rolling-furnace-shell-hd.jpg', tag: 'PLATE ROLLING', title: '3-Roll Hydraulic Plate Bending & Shell Forming', cats: ['fabrication', 'furnace'] },
-    { src: '/images/ferro-alloy/saf-electrode-cooling-tubes-hd.jpg', tag: 'ELECTRODE PIPING', title: 'SAF Electrode Bus Tubes & Water Cooling Manifolds', cats: ['furnace'] },
-    { src: '/images/ferro-alloy/saf-furnace-plant-structure-hd.jpg', tag: 'SAF STRUCTURE', title: 'SAF Structural Tower & Ribbed Furnace Shell Installation', cats: ['furnace', 'plant'] },
-    { src: '/images/ferro-alloy/saf-transformer-substation-hd.jpg', tag: 'SUBSTATION YARD', title: 'Furnace Transformer Substation & High-Voltage Yard', cats: ['plant', 'site'] },
+    { src: '/images/ferro-alloy/saf-electrode-cooling-tubes-hd.webp', tag: 'ELECTRODE PIPING', title: 'SAF Electrode Bus Tubes & Water Cooling Manifolds', cats: ['furnace'] },
+    { src: '/images/ferro-alloy/saf-furnace-plant-structure-hd.webp', tag: 'SAF STRUCTURE', title: 'SAF Structural Tower & Ribbed Furnace Shell Installation', cats: ['furnace', 'plant'] },
+    { src: '/images/ferro-alloy/saf-transformer-substation-hd.webp', tag: 'SUBSTATION YARD', title: 'Furnace Transformer Substation & High-Voltage Yard', cats: ['plant', 'site'] },
     { src: '/images/ferro-alloy/saf-electrode-slipping-device.jpg', tag: 'ELECTRODE SLIPPING', title: 'SAF Electrode Slipping Device & Hydraulic Clamping Rings', cats: ['furnace'] },
-    { src: '/images/ferro-alloy/saf-electrode-contact-clamps-hd.jpg', tag: 'CONTACT CLAMPS', title: 'SAF Roof Electrode Column & Copper Contact Clamps Assembly', cats: ['furnace'] },
-    { src: '/images/briquetting/briquetting-plant-structure-hd.jpg', tag: 'BRIQUETTING', title: 'Briquetting Plant Tower & Dedusting Stack', cats: ['plant'] },
+    { src: '/images/ferro-alloy/saf-electrode-contact-clamps-hd.webp', tag: 'CONTACT CLAMPS', title: 'SAF Roof Electrode Column & Copper Contact Clamps Assembly', cats: ['furnace'] },
+    { src: '/images/briquetting/briquetting-plant-structure-hd.webp', tag: 'BRIQUETTING', title: 'Briquetting Plant Tower & Dedusting Stack', cats: ['plant'] },
     { src: '/images/briquetting/high-pressure-roller-press-hd.jpg', tag: 'BRIQUETTING', title: 'Hydraulic Double Roller Briquetting Press', cats: ['plant', 'fabrication'] },
     { src: '/images/sintering/sinter-box-battery-fans.jpg', tag: 'SINTERING', title: 'Modular Pan Sintering Battery & Centrifugal Exhaust Fans', cats: ['plant'] },
-    { src: '/images/sintering/sinter-strand-plant-bay.jpg', tag: 'SINTERING', title: 'Sinter Strand Machine Bay & Discharge Pallet Structure', cats: ['plant'] },
-    { src: '/images/metal-recovery/metal-recovery-jig-fabrication.jpg', tag: 'METAL RECOVERY', title: 'Metal Recovery Jig Fabrication', cats: ['fabrication', 'plant'] },
+    { src: '/images/sintering/sinter-strand-plant-bay.webp', tag: 'SINTERING', title: 'Sinter Strand Machine Bay & Discharge Pallet Structure', cats: ['plant'] },
+    { src: '/images/metal-recovery/metal-recovery-jig-fabrication.webp', tag: 'METAL RECOVERY', title: 'Metal Recovery Jig Fabrication', cats: ['fabrication', 'plant'] },
     // the client's HD photo of a finished jig (2026-11-26), asked to be in the gallery
     { src: '/images/metal-recovery/jig-machine-hd.jpg', tag: 'METAL RECOVERY', title: 'Metal Recovery Jig', text: 'A finished jig separator, ready for dispatch from our workshop.', cats: ['fabrication', 'plant'] },
     { src: '/images/gallery/storage-silos-hd.jpg', tag: 'PLANT', title: 'Material Storage Silos', text: 'Photo: Jack Gilligan, CC BY-SA 2.0, Wikimedia Commons.', cats: ['plant'] },

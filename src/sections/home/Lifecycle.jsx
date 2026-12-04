@@ -18,8 +18,8 @@ const PHOTOS = [
   { src: '/images/office/office-drawing-markup-hd.jpg', alt: 'Engineer marking up a client’s drawings', focus: '62% 48%' },
   { src: '/images/office/office-cad-screen.jpg', alt: 'Detailed drawing being prepared in CAD', focus: '45% 50%' },
   { src: '/images/workshop/fabrication-welding-hd.jpg', alt: 'A welder at work on steel sections in the workshop', focus: '60% 22%' },
-  { src: '/images/industry/saf-structural-erection-hd.jpg', alt: 'Structural steel erection', focus: '50% 35%' },
-  { src: '/images/industry/saf-furnace-tapping-hd.jpg', alt: 'Furnace in operation at commissioning', focus: '50% 40%' },
+  { src: '/images/industry/saf-structural-erection-hd.webp', alt: 'Structural steel erection', focus: '50% 35%' },
+  { src: '/images/industry/saf-furnace-tapping-hd.webp', alt: 'Furnace in operation at commissioning', focus: '50% 40%' },
 ]
 
 const pad = (n) => String(n).padStart(2, '0')
