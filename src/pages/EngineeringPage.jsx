@@ -1,10 +1,8 @@
-import { ArrowRight } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Factory, Gauge, PencilRuler, ShieldCheck } from 'lucide-react'
 import Design3D from '../sections/engineering/Design3D.jsx'
 import { EngineeringPillars } from '../sections/engineering/EngineeringSimple.jsx'
 import EnquiryBand from '../components/shared/EnquiryBand.jsx'
-import ServiceHeroWide from '../components/shared/ServiceHeroWide.jsx'
+import ServicesHero from '../sections/services/ServicesHero.jsx'
 import { ServiceProcess } from '../sections/services/ServiceSections.jsx'
 import { ENGINEERING_PAGE as E } from '../data/pages.js'
 import usePageTitle from '../hooks/usePageTitle.js'
@@ -16,69 +14,45 @@ const titleCase = (s) =>
     .toLowerCase()
     .replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase())
 
-/* Engineering page, kept simple like the other pages: a photo hero with just the
-   heading and description, the six disciplines as photo cards, the four-stage
+/* Engineering page, kept simple like the other pages: the shared photo hero (like
+   Services and Projects), the six disciplines as photo cards, the four-stage
    workflow as numbered steps, and the closing band. (The rotating hero photos, the
    figures row, the tabbed pillars and the drawing viewer were removed.) */
+// an icon per figure: plants engineered, capacity range, compliance, drawings
+const STAT_ICONS = [Factory, Gauge, ShieldCheck, PencilRuler]
+// "SAF PLANTS ENGINEERED" → "SAF plants engineered"; "IS / ASTM / DIN COMPLIANT" → "IS / ASTM / DIN compliant"
+const sentence = (t) => {
+  const s = t.toLowerCase().replace(/\b(saf|mva|cad|is|astm|din)\b/g, (m) => m.toUpperCase())
+  return s.charAt(0).toUpperCase() + s.slice(1)
+}
+
 export default function EngineeringPage() {
   usePageTitle('Engineering')
   const hero = E.heroShots.find((s) => /STRUCTURE/.test(s.tag)) || E.heroShots[0]
-  // an upright screen (phones, upright tablets) gets the upright photo
-  const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 899px)').matches)
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 899px)')
-    const sync = () => setPhone(mq.matches)
-    sync()
-    mq.addEventListener('change', sync)
-    return () => mq.removeEventListener('change', sync)
-  }, [])
   return (
     <div className="pg pg-eng">
-      {/* only what's needed: breadcrumb, heading and its one description (the small
-          label and the row of figures were removed) */}
-      {/* asked for (2026-11-23, from the user's reference picture): the plant photo
-          across the whole header, a dark see-through shade on the left only, the
-          words on it — breadcrumb, a short orange line, "R TECHH ENGINEERING /
-          CAPABILITY", the line and two buttons — the furnace on the right.
-          The background is the client's HD furnace photo beside its mirror image
-          (the photo is upright; the mirrored half lies under the shade), a stand-in
-          until the user's own wide photo is saved — then only `image` changes.
-          (Before: backups/engineering-hero-2026-11-23.) */}
-      <ServiceHeroWide
-        orange
-        light
-        title={E.title}
-        // "R" in blue and "TECHH" in orange, like the logo; the rest white (asked for)
-        heading={
-          <>
-            <span className="swh-blue">R</span> <span>TECHH</span> ENGINEERING
-            <br />
-            CAPABILITY
-          </>
-        }
+      {/* the same header as the Services and Projects pages (2026-12-04, asked for:
+          improve the design): the client's HD photo of the two furnaces shown clearly
+          across the whole header (the upright furnace photo on phones), the label,
+          heading, line and two buttons on the left, the four figures as frosted cards
+          that count up; a slow zoom on the photo and corner marks like Projects.
+          (Before: the shared ServiceHeroWide header.) */}
+      <ServicesHero
+        variant="engineering"
+        label={titleCase(E.eyebrow)}
+        title="R TECHH Engineering"
+        accent="Capability"
         intro={E.intro}
-        crumbs={[{ label: 'ENGINEERING' }]}
-        // phones (asked for, 2026-11-25: the background was not right there — the wide
-        // picture was cut to its middle, where the photo meets its mirror image, and
-        // no furnace showed): the upright furnace photo itself, which fits an upright
-        // screen whole
-        // laptops (2026-12-02): the user's own HD photo of the two furnaces in the blue
-        // structure, in place of furnace-structure-wide.webp (the stand-in made here)
-        image={phone ? '/images/engineering/furnace-structure-bright.jpg' : '/images/engineering/furnace-structure-twin-hd.jpg'}
+        image="/images/engineering/furnace-structure-twin-hd.jpg"
+        imagePhone="/images/engineering/furnace-structure-bright.jpg"
         imageAlt={hero.title}
-        focus={phone ? '50% 62%' : '50% 58%'}
-      >
-        {/* two plain actions under the description, so the words fill the height of
-            the photo beside them (asked for: no empty space under the text) */}
-        <div className="swh-actions">
-          <Link to="/contact" className="swh-btn is-solid">
-            Discuss Your Project <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-          <Link to="/projects" className="swh-btn is-line">
-            View Our Projects
-          </Link>
-        </div>
-      </ServiceHeroWide>
+        focus="50% 58%"
+        focusPhone="50% 62%"
+        stats={E.stats.map((st, k) => ({ Icon: STAT_ICONS[k] || Factory, value: st.value.replace(/\s*-\s*/, '-'), label: sentence(st.label) }))}
+        primary="Explore Capabilities"
+        listId="eng-capabilities"
+        secondary={{ label: 'Discuss Your Project', to: '/contact' }}
+      />
       <EngineeringPillars pillars={{ ...E.pillars, title: titleCase(E.pillars.title) }} />
       {/* R TECHH's own 3D CAD models (renders from the client) */}
       <Design3D

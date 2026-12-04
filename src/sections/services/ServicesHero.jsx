@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, CalendarDays, Globe2, Layers, PencilRuler } from 'lucide-react'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { StatValue } from '../../components/shared/ServiceHero.jsx'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import { getLenis } from '../../hooks/useLenis.js'
 import usePauseOffscreen from '../../hooks/usePauseOffscreen.js'
@@ -35,6 +36,9 @@ export default function ServicesHero({
   scrollOffset = -70, // a list with its own scroll-margin-top passes 0
   places, // [{ name, flag }]: a card with the count and the flags
   variant,
+  imagePhone, // an upright photo for phones and upright tablets
+  focusPhone,
+  secondary = { label: 'Get in Touch', to: '/contact' },
 }) {
   const reduce = useReducedMotion()
   const heroRef = useRef(null)
@@ -67,7 +71,10 @@ export default function ServicesHero({
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.4, ease: EASE }}
       >
-        <img src={image} alt={imageAlt} style={{ objectPosition: focus }} fetchPriority="high" />
+        <picture>
+          {imagePhone && <source media="(max-width: 899px)" srcSet={imagePhone} />}
+          <img src={image} alt={imageAlt} style={{ objectPosition: focus, '--focus-phone': focusPhone || focus }} fetchPriority="high" />
+        </picture>
       </motion.div>
       <span className="svh-shade" aria-hidden="true" />
       <div className="svh-grid-bg" aria-hidden="true" />
@@ -100,19 +107,19 @@ export default function ServicesHero({
               {primary}
               <ArrowDown size={18} aria-hidden="true" />
             </a>
-            <Link to="/contact" className="svh-btn is-ghost">
-              Get in Touch
+            <Link to={secondary.to} className="svh-btn is-ghost">
+              {secondary.label}
               <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </motion.div>
 
-          <motion.dl className="svh-stats" {...rise(0.42)}>
+          <motion.dl className={`svh-stats${stats.length >= 4 ? ' is-four' : ''}`} style={{ '--n': Math.min(stats.length || 1, 4) }} {...rise(0.42)}>
             {stats.map(({ Icon, value, label }) => (
               <div key={label} className="svh-stat">
                 <span className="svh-stat-ico" aria-hidden="true">
                   <Icon size={17} />
                 </span>
-                <dd>{value}</dd>
+                <StatValue value={String(value)} />
                 <dt>{label}</dt>
               </div>
             ))}

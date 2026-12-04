@@ -18,7 +18,7 @@ export function EngineeringPillars({ pillars }) {
   const head = words.slice(0, -2).join(' ')
   const tail = words.slice(-2).join(' ')
   return (
-    <section className="egp">
+    <section id="eng-capabilities" className="egp">
       <div className="frame">
         <motion.p className="egp-eyebrow" {...rise(reduce)}>
           {pillars.label}

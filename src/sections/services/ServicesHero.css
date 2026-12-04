@@ -171,7 +171,7 @@
 /* figure cards */
 .svh-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
   gap: 12px;
   max-width: 600px;
   margin: 36px 0 0;
@@ -221,9 +221,93 @@
   color: #b9c9d6;
 }
 
+/* four figures (Engineering): a little wider row, smaller numbers */
+.svh-stats.is-four {
+  max-width: 720px;
+}
+.svh-stats.is-four dd {
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .svh-stats.is-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* the upright photo on phones keeps its own focus */
+@media (max-width: 899px) {
+  .svh-bg img {
+    object-position: var(--focus-phone) !important;
+  }
+}
+
+/* Engineering (asked for: smaller, minimalistic, on the left): the four figures as
+   a plain row under the buttons — no cards, no icons — a bold number, a small label
+   under it, thin lines between them */
+.svh.is-engineering .svh-stats {
+  grid-template-columns: repeat(4, auto);
+  justify-content: start;
+  gap: 0;
+  max-width: none;
+  margin-top: 30px;
+}
+.svh.is-engineering .svh-stat {
+  padding: 2px 20px;
+  background: none;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.svh.is-engineering .svh-stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.svh.is-engineering .svh-stat:hover {
+  transform: none;
+}
+.svh.is-engineering .svh-stat-ico {
+  display: none;
+}
+.svh.is-engineering .svh-stat dd {
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  text-shadow: 0 2px 14px rgba(5, 26, 43, 0.6);
+}
+.svh.is-engineering .svh-stat:first-child dd {
+  color: #f5a04a;
+}
+.svh.is-engineering .svh-stat dt {
+  margin-top: 5px;
+  max-width: 9em; /* two short lines */
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: #c9d7e2;
+  text-shadow: 0 2px 12px rgba(5, 26, 43, 0.7);
+}
+@media (min-width: 1000px) {
+  .svh.is-engineering {
+    min-height: 100svh;
+    max-height: 1000px;
+  }
+  .svh.is-engineering .svh-title {
+    font-size: clamp(2.5rem, 4.4vw, 4.1rem);
+  }
+}
+
+/* Engineering: its furnace photo is bright and busy, so the shade behind the words
+   is a little deeper (the photo still clear on the right) */
+@media (min-width: 1000px) {
+  .svh.is-engineering .svh-shade {
+    background:
+      linear-gradient(90deg, rgba(5, 26, 43, 0.9) 0%, rgba(5, 26, 43, 0.72) 34%, rgba(5, 26, 43, 0.2) 62%, rgba(5, 26, 43, 0) 100%),
+      linear-gradient(180deg, rgba(5, 26, 43, 0.45) 0%, rgba(5, 26, 43, 0) 22%, rgba(5, 26, 43, 0) 72%, rgba(5, 26, 43, 0.6) 100%);
+  }
+}
+
 /* ------------------------------------------------- projects variant extras */
 /* a slow zoom on the photo (paused off screen by data-offscreen) */
-.svh.is-projects .svh-bg img {
+.svh:is(.is-projects, .is-engineering) .svh-bg img {
   animation: svh-zoom 22s ease-in-out infinite alternate;
   transform-origin: 60% 45%;
 }
@@ -417,12 +501,77 @@
 /* Projects page, phones and tablets (asked for): the "Proven Portfolio" label moves
    down too, sitting right above the title */
 @media (max-width: 999px) {
-  .svh.is-projects .svh-label {
+  .svh:is(.is-projects, .is-engineering) .svh-label {
     margin-top: auto;
   }
-  .svh.is-projects .svh-title {
+  .svh:is(.is-projects, .is-engineering) .svh-title {
     margin-top: 16px;
     padding-top: 0;
+  }
+}
+
+/* Engineering on phones: a longer intro and four figures, made compact so the
+   header still fits one screen (asked for: heroes one screen tall) */
+@media (max-width: 600px) {
+  .svh.is-engineering .svh-title {
+    font-size: clamp(1.6rem, 7.6vw, 2.05rem); /* two lines: "R TECHH Engineering" / "Capability" */
+  }
+  .svh.is-engineering .svh-accent {
+    margin-top: 12px;
+  }
+  .svh.is-engineering .svh-intro {
+    margin-top: 12px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .svh.is-engineering .svh-actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .svh.is-engineering .svh-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    gap: 6px;
+    padding: 0 10px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .svh.is-engineering .svh-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 14px;
+    padding-top: 20px;
+    margin-top: 0;
+  }
+  .svh.is-engineering .svh-stat {
+    padding: 0 0 0 14px;
+  }
+  .svh.is-engineering .svh-stat:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .svh.is-engineering .svh-stat:nth-child(even) {
+    border-left: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .svh.is-engineering .svh-stat dd {
+    font-size: 1.15rem;
+  }
+  .svh.is-engineering .svh-stat dt {
+    margin-top: 3px;
+    font-size: 0.72rem;
+    white-space: normal;
+  }
+}
+
+/* Engineering on short phones: the intro held to four lines */
+@media (max-width: 600px) and (max-height: 760px) {
+  .svh.is-engineering .svh-intro {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
   }
 }
 
@@ -436,7 +585,7 @@
     padding-top: 12px;
     font-size: clamp(1.95rem, 9.4vw, 2.4rem);
   }
-  .svh.is-projects .svh-title {
+  .svh:is(.is-projects, .is-engineering) .svh-title {
     margin-top: 12px;
     padding-top: 0;
   }
@@ -466,7 +615,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .svh.is-projects .svh-bg img {
+  .svh:is(.is-projects, .is-engineering) .svh-bg img {
     animation: none;
   }
   .svh-flags img {
