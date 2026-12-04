@@ -1,213 +1,263 @@
 /* ==========================================================================
-   About — philosophy as a split screen: two halves side by side at a fixed 50/50,
-   each in plain colour, no photographs — THINK FERRO in the logo's orange,
-   THINK FUTURE in R TECHH blue — with small touches of a lighter
-   shade of the same colour (label, line under the title, sub-heading, point boxes).
-   Both halves start at the same line and use the same boxes for their points, so
-   they match. All the text is centred and visible at once.
+   About — philosophy (aph-*), 2026-12-04: two cards on navy, THINK FERRO in
+   orange and THINK FUTURE in blue. --acc / --acc2 are each card's colours.
    ========================================================================== */
 .aph {
   position: relative;
-  background: #0f2f52;
-}
-.aph-split {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.aph-half {
-  position: relative;
-  display: flex;
-  align-items: flex-start; /* both halves start at the same line */
-  justify-content: center;
-  min-width: 0;
-  overflow: hidden;
   isolation: isolate;
-  padding: clamp(28px, 3vw, 44px) clamp(20px, 3vw, 48px);
+  overflow: hidden;
+  padding-block: clamp(64px, 8vw, 112px);
+  background:
+    radial-gradient(45% 55% at 0% 30%, rgba(240, 122, 26, 0.16) 0%, rgba(240, 122, 26, 0) 70%),
+    radial-gradient(45% 55% at 100% 70%, rgba(22, 144, 220, 0.2) 0%, rgba(22, 144, 220, 0) 70%),
+    linear-gradient(180deg, #061f31 0%, #072a42 55%, #051a2b 100%);
 }
-/* plain colour, no photographs (asked for): the logo's orange for THINK FERRO and
-   R TECHH blue for THINK FUTURE, each only a little deeper towards the bottom so the
-   white text reads clearly. --acc is the lighter shade used for the touches */
-.aph-tint {
+.aph-grid-bg {
   position: absolute;
   inset: 0;
   z-index: -1;
+  background-image:
+    linear-gradient(rgba(150, 200, 235, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 200, 235, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(70% 70% at 50% 50%, #000 0%, transparent 100%);
 }
-.is-ferro {
-  --acc: #ffc37a;
-}
-.is-future {
-  --acc: #9fd8ff;
-}
-.is-ferro .aph-tint {
-  background: linear-gradient(180deg, #c0680c 0%, #a9590a 55%, #974e08 100%);
-}
-.is-future .aph-tint {
-  background: linear-gradient(180deg, #1384d0 0%, #0f70b5 55%, #0c62a0 100%);
-}
-.aph-half.is-ferro {
-  border-right: 1px solid rgba(255, 255, 255, 0.55);
+.aph-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 32px);
 }
 
-/* all the text, centred */
-.aph-content {
-  width: 100%;
-  max-width: 600px;
-  text-align: center;
+/* card */
+.aph-card {
+  --acc: #f07a1a;
+  --acc2: #f5a04a;
+  --acc-rgb: 240, 122, 26;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(26px, 3vw, 44px);
+  overflow: hidden;
+  color: #c3d3e0;
+  background: linear-gradient(160deg, rgba(var(--acc-rgb), 0.1) 0%, rgba(255, 255, 255, 0.03) 45%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(150, 200, 235, 0.16);
+  border-radius: 24px;
+  box-shadow: 0 40px 80px -50px rgba(0, 0, 0, 0.8);
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.aph-card.is-future {
+  --acc: #1690dc;
+  --acc2: #5cc0f5;
+  --acc-rgb: 22, 144, 220;
+}
+/* the coloured line along the top, glowing on hover */
+.aph-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--acc), var(--acc2) 60%, transparent);
+  opacity: 0.8;
+  transition:
+    opacity 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.aph-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(var(--acc-rgb), 0.45);
+  box-shadow:
+    0 40px 80px -50px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(var(--acc-rgb), 0.12),
+    0 30px 70px -40px rgba(var(--acc-rgb), 0.55);
+}
+.aph-card:hover::before {
+  opacity: 1;
+  box-shadow: 0 0 18px rgba(var(--acc-rgb), 0.8);
+}
+/* the big faint outlined word in the top corner, behind the title */
+.aph-word {
+  position: absolute;
+  top: -0.12em;
+  right: -0.04em;
+  z-index: -1;
+  font-family: var(--font-head);
+  font-size: clamp(5rem, 11vw, 9.5rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(var(--acc-rgb), 0.13);
+  pointer-events: none;
+  user-select: none;
+}
+
+.aph-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.aph-ico {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
   color: #ffffff;
+  background: linear-gradient(160deg, var(--acc2) 0%, var(--acc) 100%);
+  border-radius: 15px;
+  box-shadow: 0 12px 24px -12px rgba(var(--acc-rgb), 0.95);
 }
 .aph-label {
+  margin: 0;
   font-family: var(--font);
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
-  color: var(--acc);
+  letter-spacing: 0.04em;
+  color: var(--acc2);
 }
 .aph-title {
-  margin-top: 8px;
+  margin: 20px 0 0;
   font-family: var(--font-head);
-  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
   color: #ffffff;
 }
-/* a short line in the half's colour under the title */
-.aph-title::after {
-  content: '';
-  display: block;
-  width: 48px;
-  height: 3px;
-  margin: 12px auto 0;
-  background: var(--acc);
-  border-radius: 3px;
+.aph-title span {
+  background: linear-gradient(90deg, var(--acc) 0%, var(--acc2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 .aph-lead {
-  margin-top: 12px;
-  min-height: 3.1em; /* both leads take two lines, so everything under them lines up */
+  margin: 18px 0 0;
+  padding-left: 16px;
   font-family: var(--font);
-  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
-  font-weight: 600;
-  line-height: 1.55;
-  color: #ffffff;
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #e4edf4;
+  border-left: 3px solid var(--acc);
 }
 .aph-head {
-  margin-top: 14px;
-  font-family: var(--font);
-  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 0 0;
+  font-family: var(--font-head);
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--acc);
+  color: #ffffff;
+}
+.aph-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(var(--acc-rgb), 0.5), rgba(150, 200, 235, 0));
 }
 .aph-p {
-  margin-top: 6px;
+  margin: 12px 0 0;
   font-family: var(--font);
-  font-size: 0.875rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.92);
-}
-/* the points: the same boxes in both halves (a name, and its description where it
-   has one), edged in the half's colour */
-.aph-pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.aph-pills li {
-  display: grid;
-  align-content: center;
-  gap: 3px;
-  flex: 1 1 160px;
-  max-width: 290px;
-  padding: 10px 14px;
-  font-family: var(--font);
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--acc);
-  border-radius: 14px;
-}
-.aph-pills strong {
-  font-weight: 700;
-}
-.aph-pills li.has-desc {
-  flex-basis: 240px;
-}
-.aph-pills li.has-desc span {
-  font-size: 0.75rem;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.97rem;
+  line-height: 1.7;
+  color: #b9c9d6;
 }
 
-/* phones and small tablets: the halves stack */
-@media (max-width: 799px) {
-  .aph-split {
+/* points */
+.aph-points {
+  display: grid;
+  gap: 10px;
+  margin: auto 0 0;
+  padding: 26px 0 0;
+  list-style: none;
+}
+.aph-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 13px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(150, 200, 235, 0.14);
+  border-radius: 14px;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+.aph-points li:hover {
+  background: rgba(var(--acc-rgb), 0.1);
+  border-color: rgba(var(--acc-rgb), 0.4);
+}
+.aph-pico {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  color: var(--acc2);
+  background: rgba(var(--acc-rgb), 0.14);
+  border: 1px solid rgba(var(--acc-rgb), 0.3);
+  border-radius: 10px;
+}
+.aph-ptext {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  align-self: center;
+}
+.aph-ptext strong {
+  font-family: var(--font-head);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #ffffff;
+}
+.aph-ptext span {
+  font-family: var(--font);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #b9c9d6;
+}
+
+/* tablets and phones: the cards stack */
+@media (max-width: 899px) {
+  .aph-cards {
     grid-template-columns: minmax(0, 1fr);
   }
-  .aph-half.is-ferro {
-    border-right: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.55);
-  }
 }
-/* phones (asked for: professional, no long text on mobile): left-aligned, the two
-   long paragraphs left out (the laptop keeps them), and the points as a neat list
-   with a short bar in the half's colour instead of boxes */
-@media (max-width: 599px) {
-  .aph-half {
-    padding: 34px var(--gutter) 30px;
+@media (max-width: 520px) {
+  .aph-card {
+    padding: 24px 18px;
+    border-radius: 20px;
   }
-  .aph-content {
-    text-align: left;
-  }
-  .aph-title {
-    font-size: 1.8rem;
-  }
-  .aph-title::after {
-    margin: 12px 0 0;
+  .aph-ico {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
   }
   .aph-lead {
-    min-height: 0;
-    margin-top: 14px;
-    font-size: 0.98rem;
+    font-size: 1rem;
   }
-  .aph-head,
-  .aph-p {
-    display: none;
+  .aph-points li {
+    padding: 12px;
+    gap: 12px;
   }
-  .aph-pills {
-    display: block;
-    margin-top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aph-card,
+  .aph-card::before,
+  .aph-points li {
+    transition: none;
   }
-  .aph-pills li,
-  .aph-pills li.has-desc {
-    position: relative;
-    display: block;
-    max-width: none;
-    padding: 11px 0 11px 18px;
-    font-size: 0.88rem;
-    background: none;
-    border: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 0;
-  }
-  .aph-pills li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 19px;
-    width: 9px;
-    height: 2px;
-    background: var(--acc);
-    border-radius: 1px;
-  }
-  .aph-pills li.has-desc span {
-    display: block;
-    margin-top: 3px;
-    font-size: 0.8rem;
+  .aph-card:hover {
+    transform: none;
   }
 }
