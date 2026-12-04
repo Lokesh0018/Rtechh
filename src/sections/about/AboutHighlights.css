@@ -1,0 +1,246 @@
+/* ==========================================================================
+   About — Key highlights (ahl-*), 2026-12-03: four icon cards on a light
+   ground + a products strip, in the site's navy / blue / orange.
+   ========================================================================== */
+.ahl {
+  padding-block: clamp(56px, 7vw, 96px);
+  background:
+    radial-gradient(50% 60% at 100% 0%, rgba(16, 130, 204, 0.08) 0%, rgba(16, 130, 204, 0) 70%),
+    linear-gradient(180deg, #f4f7fa 0%, #ffffff 100%);
+}
+.ahl-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: clamp(28px, 3.5vw, 44px);
+}
+.ahl-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 7px 15px 7px 12px;
+  font-family: var(--font);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #0b4f74;
+  background: #ffffff;
+  border: 1px solid rgba(11, 79, 116, 0.16);
+  border-radius: 999px;
+  box-shadow: 0 6px 16px -10px rgba(11, 51, 104, 0.35);
+}
+.ahl-label-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f07a1a;
+  box-shadow: 0 0 0 4px rgba(240, 122, 26, 0.18);
+}
+.ahl-title {
+  margin: 16px 0 0;
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #0f1f33;
+}
+.ahl-title span {
+  background: linear-gradient(90deg, #0d6fb0 0%, #1690dc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* cards */
+.ahl-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 20px);
+  margin: 0;
+}
+.ahl-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 22px 22px 24px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e3e9ef;
+  border-radius: 20px;
+  box-shadow: 0 18px 40px -30px rgba(11, 51, 104, 0.45);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+/* a thin orange → blue line that sweeps along the top on hover */
+.ahl-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f07a1a, #1690dc);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.35s ease;
+}
+.ahl-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(16, 130, 204, 0.3);
+  box-shadow: 0 28px 50px -30px rgba(11, 51, 104, 0.55);
+}
+.ahl-card:hover::before {
+  transform: scaleX(1);
+}
+.ahl-ico {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 18px;
+  color: #ffffff;
+  background: linear-gradient(160deg, #1690dc 0%, #0d6fb0 100%);
+  border-radius: 14px;
+  box-shadow: 0 10px 20px -10px rgba(16, 130, 204, 0.9);
+}
+.ahl-card.is-range .ahl-ico {
+  background: linear-gradient(160deg, #f07a1a 0%, #c4560b 100%);
+  box-shadow: 0 10px 20px -10px rgba(212, 97, 13, 0.9);
+}
+.ahl-figure {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(1.45rem, 2.1vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: #0f1f33;
+  font-variant-numeric: tabular-nums;
+}
+.ahl-dash {
+  margin: 0 3px;
+}
+.ahl-unit {
+  margin-left: 6px;
+  font-size: 0.55em;
+  font-weight: 700;
+  color: #c4560b;
+}
+.ahl-caption {
+  margin-top: 8px;
+  font-family: var(--font);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #4f5966;
+}
+.ahl-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+.ahl-flags img {
+  width: 26px;
+  height: 18px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(15, 31, 51, 0.12);
+  transition: transform 0.2s ease;
+}
+.ahl-flags img:hover {
+  transform: translateY(-2px);
+}
+
+/* products strip */
+.ahl-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: clamp(16px, 2vw, 24px);
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #061f31 0%, #08304a 60%, #0b4566 100%);
+  border-radius: 18px;
+  box-shadow: 0 22px 44px -30px rgba(6, 31, 49, 0.7);
+}
+.ahl-strip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f5a04a;
+}
+.ahl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ahl-chips li {
+  padding: 7px 13px;
+  font-family: var(--font);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(150, 200, 235, 0.22);
+  border-radius: 999px;
+}
+.ahl-chips li.is-alt {
+  color: #ffd6a8;
+  border-color: rgba(240, 122, 26, 0.45);
+  background: rgba(240, 122, 26, 0.1);
+}
+
+@media (max-width: 1099px) {
+  .ahl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .ahl-grid {
+    gap: 10px;
+  }
+  .ahl-card {
+    padding: 16px 14px 18px;
+    border-radius: 16px;
+  }
+  .ahl-ico {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 12px;
+    border-radius: 11px;
+  }
+  .ahl-figure {
+    font-size: 1.15rem;
+    white-space: normal;
+  }
+  .ahl-caption {
+    font-size: 0.8rem;
+  }
+  .ahl-flags img {
+    width: 20px;
+    height: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ahl-card,
+  .ahl-card::before,
+  .ahl-flags img {
+    transition: none;
+  }
+  .ahl-card:hover {
+    transform: none;
+  }
+}

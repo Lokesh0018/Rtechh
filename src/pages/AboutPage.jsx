@@ -1,5 +1,6 @@
 import EnquiryBand from '../components/shared/EnquiryBand.jsx'
 import AboutHero from '../sections/about/AboutHero.jsx'
+import AboutHighlights from '../sections/about/AboutHighlights.jsx'
 import AboutPhilosophy from '../sections/about/AboutPhilosophy.jsx'
 import AboutPositioning from '../sections/about/AboutPositioning.jsx'
 import AboutTeam from '../sections/about/AboutTeam.jsx'
@@ -32,7 +33,10 @@ export default function AboutPage() {
       {/* positioning — lead statement, credentials, photo and key-highlight spec tiles */}
       <AboutPositioning positioning={A.positioning} highlights={A.highlights} />
 
-      {/* legacy — molten pour timeline */}
+      {/* key highlights — icon cards, flags and products (2026-12-03) */}
+      <AboutHighlights highlights={A.highlights} />
+
+      {/* our journey — vertical timeline with a scroll-filled spine (2026-12-03) */}
       <AboutTimeline legacy={A.legacy} />
 
       {/* leadership + departments — living org chart */}

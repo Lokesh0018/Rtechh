@@ -2,19 +2,16 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-mot
 import { ArrowUpRight } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import Counter from '../../components/ui/Counter.jsx'
 import { EASE, Label } from '../../components/ui/Reveal.jsx'
 import './AboutPositioning.css'
 
 /* About page — "Engineering excellence & industry positioning".
    A heading, then a photo card beside one short, plain paragraph about the company
    (key facts in bold). The card steps through real site photos by itself, pausing
-   while pointed at. Below, the key highlights as white cards on a dark strip.
+   while pointed at. (The key highlights below it are now AboutHighlights.jsx.)
    All wording comes from the page data. */
 
 const STEP_MS = 1200 // how long each photo shows (was 4500, then 2000; asked to move fast)
-// highlight figures count up quickly, again on every visit
-const FAST = { duration: 1, ease: [0.33, 1, 0.68, 1], repeat: true, margin: '0px 0px -4% 0px' }
 
 const rise = (reduce, delay = 0) => ({
   initial: reduce ? false : { opacity: 0, y: 26 },
@@ -46,54 +43,6 @@ export default function AboutPositioning({ positioning, highlights }) {
     return () => clearTimeout(t)
   }, [running, active, total])
 
-  // key highlights: each line becomes a big figure over a short caption, all taken
-  // from the highlight strings (a line that does not match is shown as it is)
-  const items = highlights.items
-  const range = /([\d.]+)\s*MVA\s*to\s*([\d.]+)\s*MVA/i.exec(items[0] || '')
-  const places = (items[5] || '')
-    .replace(/^Project experience across\s*/i, '')
-    .replace(/,?\s*and\s+/i, ', ')
-    .split(/,\s*/)
-    .filter(Boolean)
-  const decimals = (s) => (s.split('.')[1] || '').length
-  // the line without its leading words, starting with a capital
-  const after = (s = '', lead) => {
-    const t = s.startsWith(lead) ? s.slice(lead.length).trim() : s
-    return t.charAt(0).toUpperCase() + t.slice(1)
-  }
-  const words = (s) => <span className="khl-words">{s}</span>
-
-  const cards = [
-    {
-      key: 'range',
-      caption: 'SAF Design Experience Range',
-      figure: range ? (
-        <>
-          <Counter to={Number(range[1])} decimals={decimals(range[1])} {...FAST} />
-          <span className="khl-dash">–</span>
-          <Counter to={Number(range[2])} decimals={decimals(range[2])} {...FAST} />
-          <span className="khl-unit">MVA</span>
-        </>
-      ) : (
-        words(items[0])
-      ),
-    },
-    // (the "5 Products" and "Precision" cards were removed: asked for)
-    { key: 'execution', caption: after(items[2], 'Concept to Commissioning'), figure: words('Concept → Comm.') },
-    { key: 'quality', caption: after(items[3], 'Micro-level'), figure: words('Micro-level') },
-    {
-      key: 'places',
-      caption: places.join(', '),
-      // phones: a short line instead of all eight names (asked for: simple on mobile)
-      short: places.length > 3 ? `${places.slice(0, 3).join(', ')} & more` : '',
-      figure: (
-        <>
-          <Counter to={places.length} {...FAST} />
-          <span className="khl-unit">Countries</span>
-        </>
-      ),
-    },
-  ]
   const now = steps[active]
 
   return (
@@ -166,31 +115,6 @@ export default function AboutPositioning({ positioning, highlights }) {
       </div>
     </section>
 
-    {/* key highlights: white cards on a dark strip, the big figure with its caption under it */}
-    <section className="khl" aria-labelledby={`${uid}-k`}>
-      <div className="frame">
-        <h2 id={`${uid}-k`} className="khl-title">
-          {highlights.title}
-          <span className="khl-sub">
-            <span className="khl-dot" aria-hidden="true">· </span>
-            {highlights.label}
-          </span>
-        </h2>
-        <dl className="khl-row">
-          {cards.map((c, i) => (
-            <motion.div key={c.key} className="khl-card" {...rise(reduce, 0.05 + (i % 3) * 0.07 + Math.floor(i / 3) * 0.08)}>
-              <div className="khl-text">
-                <dt className="khl-caption">
-                  <span className={c.short ? 'khl-long' : undefined}>{c.caption}</span>
-                  {c.short && <span className="khl-short">{c.short}</span>}
-                </dt>
-                <dd className="khl-figure">{c.figure}</dd>
-              </div>
-            </motion.div>
-          ))}
-        </dl>
-      </div>
-    </section>
     </>
   )
 }
