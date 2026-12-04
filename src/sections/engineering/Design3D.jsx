@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { Box, Maximize2 } from 'lucide-react'
 import { useState } from 'react'
 import Lightbox from '../../components/ui/Lightbox.jsx'
 import { EASE } from '../../components/ui/Reveal.jsx'
@@ -9,17 +10,23 @@ import './Design3D.css'
    cards): each model on its light grey CAD ground, its name and one line under it.
    A card opens the model large. Each page shows a number of models that fills its
    rows. Used on the Engineering page and on the Basic & Detailed Design and Furnace
-   Engineering pages. */
+   Engineering pages.
+   2026-12-04 (asked for: improve the design): a navy "blueprint" section with a
+   faint grid — a pill label, the heading's last word in orange; each model on its
+   own light CAD panel inside a frosted navy card, with its number, name and line;
+   pointing at a card lifts it, eases the model in, draws an orange → blue line
+   along the top and shows an "open" mark. The renders have their grey CAD ground
+   removed (transparent WebP), so each model stands on a dark blueprint stage. */
 
 export const RENDERS = {
-  assembly: { src: '/images/design-3d/saf-furnace-assembly.png', title: 'SAF Furnace Assembly', text: 'The complete furnace with its electrode columns, off-gas ducts and auxiliaries.' },
-  power: { src: '/images/design-3d/furnace-transformers-busbars.png', title: 'Transformers & Bus Bars', text: 'Furnace transformers and the copper bus bars that carry power to the electrodes.' },
-  elevation: { src: '/images/design-3d/furnace-front-elevation.png', title: 'Front Elevation', text: 'The furnace front elevation with its ducts and piping.' },
-  electrodes: { src: '/images/design-3d/electrode-columns.png', title: 'Electrode Columns', text: 'The three electrode columns, modelled in full.' },
-  roof: { src: '/images/design-3d/furnace-roof-ducts.png', title: 'Furnace Roof & Off-Gas Ducts', text: 'The roof, the charging chutes and the off-gas ducts above the furnace.' },
-  top: { src: '/images/design-3d/furnace-top-view.png', title: 'Top View', text: 'The furnace seen from above, with its electrodes and off-gas ducts.' },
-  holders: { src: '/images/design-3d/furnace-top-electrode-holders.png', title: 'Electrode Holders', text: 'The top view with the electrode holders and their arms in place.' },
-  building: { src: '/images/design-3d/furnace-building-model.png', title: 'Furnace Building Model', text: 'The multi-level furnace building and its steel structure.' },
+  assembly: { src: '/images/design-3d/saf-furnace-assembly.webp', title: 'SAF Furnace Assembly', text: 'The complete furnace with its electrode columns, off-gas ducts and auxiliaries.' },
+  power: { src: '/images/design-3d/furnace-transformers-busbars.webp', title: 'Transformers & Bus Bars', text: 'Furnace transformers and the copper bus bars that carry power to the electrodes.' },
+  elevation: { src: '/images/design-3d/furnace-front-elevation.webp', title: 'Front Elevation', text: 'The furnace front elevation with its ducts and piping.' },
+  electrodes: { src: '/images/design-3d/electrode-columns.webp', title: 'Electrode Columns', text: 'The three electrode columns, modelled in full.' },
+  roof: { src: '/images/design-3d/furnace-roof-ducts.webp', title: 'Furnace Roof & Off-Gas Ducts', text: 'The roof, the charging chutes and the off-gas ducts above the furnace.' },
+  top: { src: '/images/design-3d/furnace-top-view.webp', title: 'Top View', text: 'The furnace seen from above, with its electrodes and off-gas ducts.' },
+  holders: { src: '/images/design-3d/furnace-top-electrode-holders.webp', title: 'Electrode Holders', text: 'The top view with the electrode holders and their arms in place.' },
+  building: { src: '/images/design-3d/furnace-building-model.webp', title: 'Furnace Building Model', text: 'The multi-level furnace building and its steel structure.' },
 }
 
 export default function Design3D({ ids, title = 'Our 3D Design Work', text, cols = 4 }) {
@@ -27,15 +34,24 @@ export default function Design3D({ ids, title = 'Our 3D Design Work', text, cols
   const [box, setBox] = useState(null)
   const items = ids.map((id) => RENDERS[id]).filter(Boolean)
   const lightbox = items.map((r) => ({ src: r.src, alt: r.title, title: r.title, tag: '3D DESIGN', text: r.text }))
+  // "Our 3D Design Work" → "Our 3D Design" + "Work" (in orange)
+  const words = title.split(' ')
+  const last = words.pop()
 
   return (
     <section className="d3d" aria-labelledby="d3d-h">
+      <div className="d3d-grid-bg" aria-hidden="true" />
       <div className="frame">
         <div className="d3d-head">
-          <p className="d3d-label">3D DESIGN</p>
-          <h2 id="d3d-h" className="d3d-title">
-            {title}
-          </h2>
+          <div>
+            <p className="d3d-label">
+              <Box size={15} aria-hidden="true" />
+              3D design
+            </p>
+            <h2 id="d3d-h" className="d3d-title">
+              {words.join(' ')} <span>{last}</span>
+            </h2>
+          </div>
           {text && <p className="d3d-text">{text}</p>}
         </div>
         <ul className="d3d-grid" style={{ '--cols': cols }}>
@@ -50,9 +66,17 @@ export default function Design3D({ ids, title = 'Our 3D Design Work', text, cols
               <button type="button" className="d3d-card" onClick={() => setBox(i)} aria-label={`${r.title}: open the model large`}>
                 <span className="d3d-pic">
                   <img src={r.src} alt="" loading="lazy" decoding="async" />
+                  <span className="d3d-n" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="d3d-open" aria-hidden="true">
+                    <Maximize2 size={16} />
+                  </span>
                 </span>
-                <span className="d3d-name">{r.title}</span>
-                <span className="d3d-line">{r.text}</span>
+                <span className="d3d-body">
+                  <span className="d3d-name">{r.title}</span>
+                  <span className="d3d-line">{r.text}</span>
+                </span>
               </button>
             </motion.li>
           ))}

@@ -43,8 +43,8 @@ export default function EngineeringPage() {
         title="R TECHH Engineering"
         accent="Capability"
         intro={E.intro}
-        image="/images/engineering/furnace-structure-twin-hd.jpg"
-        imagePhone="/images/engineering/furnace-structure-bright.jpg"
+        image="/images/engineering/furnace-structure-twin-hd.webp"
+        imagePhone="/images/engineering/furnace-structure-bright.webp"
         imageAlt={hero.title}
         focus="50% 58%"
         focusPhone="50% 62%"

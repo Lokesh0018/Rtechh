@@ -14,7 +14,7 @@ export const SERVICES = [
     "heroImage": "/images/office/office-design-floor.jpg",
     "heroStrips": [
       {
-        "src": "/images/ferro-alloy/plate-rolling-furnace-shell-hd.jpg",
+        "src": "/images/ferro-alloy/plate-rolling-furnace-shell-hd.webp",
         "alt": "Plate Rolling & Furnace Shell Forming",
         "label": "PLATE ROLLING"
       },
@@ -195,7 +195,7 @@ export const SERVICES = [
           "desc": "Every engineering drawing is checked by a senior engineer before it is issued for fabrication or construction."
         },
         {
-          "src": "/images/ferro-alloy/plate-rolling-furnace-shell-hd.jpg",
+          "src": "/images/ferro-alloy/plate-rolling-furnace-shell-hd.webp",
           "alt": "Plate Rolling & Furnace Shell Forming",
           "tag": "PLATE ROLLING",
           "title": "3-Roll Hydraulic Plate Bending & Shell Forming",
@@ -421,7 +421,7 @@ export const SERVICES = [
           "desc": ""
         },
         {
-          "src": "/images/ferro-alloy/plate-rolling-furnace-shell-hd.jpg",
+          "src": "/images/ferro-alloy/plate-rolling-furnace-shell-hd.webp",
           "alt": "Structural Shell Assembly",
           "tag": "FABRICATION",
           "title": "Structural Shell Assembly",
@@ -590,7 +590,7 @@ export const SERVICES = [
       "sub": "Direct site captures demonstrating R TECHH operational engineering excellence.",
       "items": [
         {
-          "src": "/images/ferro-alloy/plate-rolling-furnace-shell-hd.jpg",
+          "src": "/images/ferro-alloy/plate-rolling-furnace-shell-hd.webp",
           "alt": "25mm Plate Bending Machine",
           "tag": "PLATE ROLLING",
           "title": "25mm Plate Bending Machine",
@@ -611,7 +611,7 @@ export const SERVICES = [
           "desc": ""
         },
         {
-          "src": "/images/industry/dust-collector-hoppers-hd.jpg",
+          "src": "/images/industry/dust-collector-hoppers-hd.webp",
           "alt": "Heavy Ductwork & Collector",
           "tag": "DUCTWORK",
           "title": "Heavy Ductwork & Collector",
@@ -1052,7 +1052,7 @@ export const SERVICES = [
         "label": "SINTER PRODUCT"
       },
       {
-        "src": "/images/sintering/sinter-conveyor-gallery.jpg",
+        "src": "/images/sintering/sinter-conveyor-gallery.webp",
         "alt": "Overhead Sinter Material Conveyor Gallery",
         "label": "CONVEYOR CIRCUIT"
       },
@@ -1232,7 +1232,7 @@ export const SERVICES = [
           "desc": "Dense, highly porous fused sinter product displaying superior mechanical cold strength and high reducibility ideal for Submerged Arc Furnace smelting."
         },
         {
-          "src": "/images/sintering/sinter-conveyor-gallery.jpg",
+          "src": "/images/sintering/sinter-conveyor-gallery.webp",
           "alt": "Overhead Sinter Material Conveyor Gallery",
           "tag": "CONVEYOR CIRCUIT",
           "title": "Heavy Sinter Material Conveyor Transfer Circuit",
@@ -1948,7 +1948,7 @@ export const CAPABILITIES = [
     "description": "Rigorous inspection of bought-out components, shop fabrication quality, electrode column assembly verification, ultrasonic weld testing, and comprehensive site quality control protocols.",
     "images": [
       "/images/industry/workshop-plate-rolling-cnc.jpg",
-      "/images/ferro-alloy/plate-rolling-furnace-shell-hd.jpg"
+      "/images/ferro-alloy/plate-rolling-furnace-shell-hd.webp"
     ]
   },
   {
@@ -1960,7 +1960,7 @@ export const CAPABILITIES = [
     "description": "Rebuilding existing furnaces, shell modifications, transformer upgrade engineering, capacity enhancement analysis, and expert technical troubleshooting for operational SAF units.",
     "images": [
       "/images/industry/saf-structural-erection-hd.webp",
-      "/images/ferro-alloy/plate-rolling-furnace-shell-hd.jpg"
+      "/images/ferro-alloy/plate-rolling-furnace-shell-hd.webp"
     ]
   },
   {
@@ -1972,7 +1972,7 @@ export const CAPABILITIES = [
     "description": "",
     "images": [
       "/images/ferro-alloy/saf-electrode-cooling-tubes-hd.webp",
-      "/images/industry/dust-collector-hoppers-hd.jpg"
+      "/images/industry/dust-collector-hoppers-hd.webp"
     ]
   },
   {

@@ -37,7 +37,7 @@ const HERO = {
 const SIDE = {
   'ferro-alloy-design-engineering': { src: '/images/ferro-alloy/saf-furnace-plant-structure-hd.webp', focus: '50% 55%' },
   'heavy-steel-fabrication-erection': { src: '/images/industry/sinter-plant-crane-hd.webp', focus: '50% 50%' },
-  'heavy-equipment-fabrication-supply-vizag': { src: '/images/ferro-alloy/plate-rolling-furnace-shell-hd.jpg', focus: '62% 50%' },
+  'heavy-equipment-fabrication-supply-vizag': { src: '/images/ferro-alloy/plate-rolling-furnace-shell-hd.webp', focus: '62% 50%' },
   'ferro-alloy-epc-contracts': { src: '/images/industry/fecr-smelting-plant-hd.webp', focus: '62% 50%' },
   'briquetting-plants': { src: '/images/briquetting/high-pressure-roller-press-hd.jpg', focus: '55% 55%' },
   'sintering-plants': { src: '/images/sintering/sinter-pellet-conveyor-hd.jpg', focus: '50% 50%' },

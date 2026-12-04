@@ -52,7 +52,7 @@ export const PROJECT_PHOTOS = {
   'berry-alloys-2': [{ src: '/images/industry/fecr-smelting-plant-hd.webp', title: '5 x 9.0 MVA FeCr Plant', tag: 'SMELTING COMPLEX' }],
   'berry-alloys-sinter': [
     { src: '/images/industry/sinter-plant-crane-hd.webp', title: '100 TPH Sinter Plant', tag: 'BERRY ALLOYS PROJECT' },
-    { src: '/images/industry/dust-collector-hoppers-hd.jpg', title: 'Dust Collector & Ducting', tag: 'ENVIRONMENTAL SYSTEMS' },
+    { src: '/images/industry/dust-collector-hoppers-hd.webp', title: 'Dust Collector & Ducting', tag: 'ENVIRONMENTAL SYSTEMS' },
   ],
 }
 
@@ -81,7 +81,7 @@ const PHOTO_POOLS = {
     '/images/site/site-photo-04.webp',
     '/images/site/site-photo-01.webp',
   ],
-  sinter: ['/images/sintering/sinter-strand-plant-bay.webp', '/images/sintering/sinter-box-battery-fans.jpg', '/images/sintering/sinter-conveyor-gallery.jpg'],
+  sinter: ['/images/sintering/sinter-strand-plant-bay.webp', '/images/sintering/sinter-box-battery-fans.jpg', '/images/sintering/sinter-conveyor-gallery.webp'],
   briquetting: ['/images/briquetting/briquetting-plant-structure-hd.webp', '/images/briquetting/high-pressure-roller-press-hd.jpg'],
   // (not slag_crushing_conveyor_circuit.jpg or slag_vibratory_crusher_unit.jpg: they
   // carry a phone camera's "Shot on…" mark)

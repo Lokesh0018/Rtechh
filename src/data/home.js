@@ -91,7 +91,7 @@ export const SERVICES_MENU = [
       { label: 'Electrode Assembly Components', to: '/services/electrode-assembly' },
       { label: 'Quality Assurance & Testing', to: '/services/qa-qc-inspection' },
     ],
-    photos: ['/images/ferro-alloy/plate-rolling-furnace-shell-hd.jpg', '/images/industry/workshop-plate-rolling-cnc.jpg', '/images/ferro-alloy/saf-electrode-contact-clamps-hd.webp', '/images/industry/saf-structural-erection-hd.webp'],
+    photos: ['/images/ferro-alloy/plate-rolling-furnace-shell-hd.webp', '/images/industry/workshop-plate-rolling-cnc.jpg', '/images/ferro-alloy/saf-electrode-contact-clamps-hd.webp', '/images/industry/saf-structural-erection-hd.webp'],
   },
   {
     label: 'EPC & Plants',
@@ -112,7 +112,7 @@ export const SERVICES_MENU = [
     label: 'Operations',
     services: [{ label: 'O&M Services', to: '/services/om-services' }],
     capabilities: [{ label: 'Furnace Upgradation & Renovation', to: '/services/furnace-upgradation' }],
-    photos: ['/images/industry/saf-furnace-tapping-hd.webp', '/images/ferro-alloy/saf-electrode-slipping-device.jpg', '/images/industry/dust-collector-hoppers-hd.jpg', '/images/industry/furnace-building-crane-hd.jpg'],
+    photos: ['/images/industry/saf-furnace-tapping-hd.webp', '/images/ferro-alloy/saf-electrode-slipping-device.jpg', '/images/industry/dust-collector-hoppers-hd.webp', '/images/industry/furnace-building-crane-hd.jpg'],
   },
 ]
 
@@ -383,10 +383,10 @@ export const GALLERY = {
     { tag: 'SAF FURNACE CORE', title: 'Submerged Arc Furnace', text: 'Heavy electrode column, pressure rings & tapping floor execution.', src: '/images/industry/saf-furnace-tapping-hd.webp', alt: 'SAF Submerged Arc Furnace Core', focus: '50% 35%' },
     { tag: 'BERRY ALLOYS PROJECT', title: '100 TPH Sinter Plant', text: 'Turnkey engineering, equipment supply and commissioning in Bobbili, AP.', src: '/images/industry/sinter-plant-crane-hd.webp', alt: 'Berry Alloys 100 TPH Sinter Plant' },
     { tag: 'SITE ERECTION PHASE', title: 'Heavy Crane Operations', text: '14MT Hydra cranes and heavy mobile crane erection of furnace building framework.', src: '/images/industry/saf-structural-erection-hd.webp', alt: 'Mobile crane erecting the furnace building framework' },
-    { tag: 'WORKSHOP MACHINERY', title: '25mm Heavy Plate Rolling', text: '12mm and 25mm plate rolling machines for heavy furnace shells & ducts.', src: '/images/ferro-alloy/plate-rolling-furnace-shell-hd.jpg', alt: 'Plate rolling machine forming a furnace shell', focus: '50% 45%' },
+    { tag: 'WORKSHOP MACHINERY', title: '25mm Heavy Plate Rolling', text: '12mm and 25mm plate rolling machines for heavy furnace shells & ducts.', src: '/images/ferro-alloy/plate-rolling-furnace-shell-hd.webp', alt: 'Plate rolling machine forming a furnace shell', focus: '50% 45%' },
     { tag: 'SMELTING COMPLEX', title: '5 x 9.0 MVA FeCr Plant', text: 'Complete plant design, detailed engineering, consultation and execution.', src: '/images/industry/fecr-smelting-plant-hd.webp', alt: '5x9 MVA FeCr Smelting Plant' },
     { tag: 'ATCHUTHAPURAM SITE', title: '4 x 22.50 MVA SiMn Plant', text: 'Design, engineering, equipment supply and complete site execution.', src: '/images/industry/simn-plant-hd.webp', alt: 'Rajadhi Raj Ferro Plant' },
-    { tag: 'ENVIRONMENTAL SYSTEMS', title: 'Dust Collector & Ducting', text: 'Heavy gas cleaning, baghouses, cyclone separators & chimney stacks.', src: '/images/industry/dust-collector-hoppers-hd.jpg', alt: 'Sinter Plant Dust Collection System' },
+    { tag: 'ENVIRONMENTAL SYSTEMS', title: 'Dust Collector & Ducting', text: 'Heavy gas cleaning, baghouses, cyclone separators & chimney stacks.', src: '/images/industry/dust-collector-hoppers-hd.webp', alt: 'Sinter Plant Dust Collection System' },
   ],
 }
 
