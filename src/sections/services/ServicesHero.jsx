@@ -39,6 +39,7 @@ export default function ServicesHero({
   imagePhone, // an upright photo for phones and upright tablets
   focusPhone,
   secondary = { label: 'Get in Touch', to: '/contact' },
+  extra, // anything more under the buttons (Contact: the quick-contact card)
 }) {
   const reduce = useReducedMotion()
   const heroRef = useRef(null)
@@ -113,6 +114,7 @@ export default function ServicesHero({
             </Link>
           </motion.div>
 
+          {(stats.length > 0 || places?.length > 0) && (
           <motion.dl className={`svh-stats${stats.length >= 4 ? ' is-four' : ''}`} style={{ '--n': Math.min(stats.length || 1, 4) }} {...rise(0.42)}>
             {stats.map(({ Icon, value, label }) => (
               <div key={label} className="svh-stat">
@@ -150,6 +152,8 @@ export default function ServicesHero({
               </div>
             )}
           </motion.dl>
+          )}
+          {extra && <motion.div {...rise(0.42)}>{extra}</motion.div>}
         </div>
 
       </div>
