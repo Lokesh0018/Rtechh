@@ -19,12 +19,6 @@
   :root .sd-rp-status,
   :root .pd2-nav-link em,
   :root .gfx-tag,
-  :root .glx-stats dt,
-  :root .glx-regions-head,
-  :root .glx-region-codes abbr,
-  :root .gpx-pin-label,
-  :root .glx-region,
-  :root .glx-label,
   :root .ct-card-label {
     font-size: 0.6875rem;
   }

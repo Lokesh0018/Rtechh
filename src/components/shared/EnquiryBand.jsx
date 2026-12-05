@@ -109,7 +109,7 @@ export default function EnquiryBand({
         if (e.isIntersecting && !scene) {
           const phone = window.innerWidth < 760
           scene = createPourScene(glRef.current, sparkRef.current, {
-            plate: '/images/cta/cta-plate.jpg',
+            plate: PLATE, // the same picture as the background (already loaded)
             flow: '/images/cta/cta-flow.png',
             fx: '/images/cta/cta-fx.png',
             maxDpr: phone ? 1.25 : 1.5,
