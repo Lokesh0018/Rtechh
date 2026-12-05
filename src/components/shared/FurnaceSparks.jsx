@@ -241,5 +241,5 @@ export default function FurnaceSparks({ watch }) {
     }
   }, [watch])
 
-  return <canvas ref={ref} className="gsh-sparks-canvas" aria-hidden="true" />
+  return <canvas ref={ref} className="sbk-canvas" aria-hidden="true" />
 }

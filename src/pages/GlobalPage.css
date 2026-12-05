@@ -584,3 +584,24 @@ body.glx-wa-off .whatsapp {
   gap: 12px;
   color: #8cc4ec;
 }
+
+/* the header (the shared Services / Projects header, 2026-12-05): one screen tall on
+   laptops too, like the Engineering page (the shared one stops at 820 px) */
+@media (min-width: 1000px) {
+  .pg-global .svh {
+    min-height: 100svh;
+  }
+}
+@media (min-width: 1000px) and (max-height: 760px) {
+  .pg-global .svh-title {
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+  }
+  .pg-global .svh-stats {
+    margin-top: 22px;
+  }
+}
+/* no orange corner marks on this header (asked for, 2026-12-05; the Projects
+   header keeps them) */
+.pg-global .svh-marks {
+  display: none;
+}

@@ -92,7 +92,7 @@ export function initGlobeScene(host, { locations, homeLabel = 'INDIA (HQ)', onPi
     const el = document.createElement('button')
     el.type = 'button'
     el.className = `g3d-pin${isHome ? ' is-home' : ''}`
-    el.setAttribute('aria-label', `${l.country}: ${l.projectsCount}`)
+    el.setAttribute('aria-label', l.country)
     el.innerHTML = `<img src="/images/flags/${FLAG[l.country] || 'in'}.svg" alt="" draggable="false" /><span>${isHome ? homeLabel : CODE[l.country] || ''}</span>`
     el.addEventListener('click', () => onPick(i))
     const label = new CSS2DObject(el)

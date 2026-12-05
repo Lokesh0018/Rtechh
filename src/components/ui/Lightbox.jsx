@@ -74,7 +74,9 @@ export default function Lightbox({ items, index, onChange, label = 'Photo', vari
   }
   const onWheel = (e) => zoomTo(zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15))
   const onDown = (e) => {
-    if (zoom === 1) return
+    // presses on the zoom buttons are clicks, not drags (capturing the pointer here
+    // used to swallow the first click on "reset")
+    if (zoom === 1 || e.target.closest('button')) return
     drag.current = { x: e.clientX - pan.x, y: e.clientY - pan.y }
     e.currentTarget.setPointerCapture(e.pointerId)
   }
@@ -139,7 +141,7 @@ export default function Lightbox({ items, index, onChange, label = 'Photo', vari
                   </AnimatePresence>
                 </span>
                 {/* zoom controls */}
-                <div className="lbm-zoom" onDoubleClick={(e) => e.stopPropagation()}>
+                <div className="lbm-zoom" onDoubleClick={(e) => e.stopPropagation()} onPointerDown={(e) => e.stopPropagation()}>
                   <button type="button" onClick={() => zoomTo(zoom / 1.25)} disabled={zoom <= 1} aria-label="Zoom out">
                     <Minus size={16} />
                   </button>

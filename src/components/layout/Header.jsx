@@ -10,7 +10,7 @@ import NavDrop from './NavDrop.jsx'
 const EASE = [0.16, 1, 0.3, 1]
 // routes whose page starts on a light background: before the first scroll the clear
 // bar shows navy words there instead of white
-const LIGHT_TOP = ['/global'] // (the Gallery header is navy now, 2026-12-04)
+const LIGHT_TOP = [] // (the Gallery and Global headers are dark now, 2026-12-05)
 // menu items that open the white dropdown (a symbol per row) instead of the plain
 // small list (desktop only)
 const DROPS = { SERVICES: SERVICES_DROP, PROJECTS: PROJECTS_DROP }
