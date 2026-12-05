@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
 import { ArrowRight, ChevronDown, Mail, Menu, Phone, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { BRAND, FOOTER, NAV, PROJECTS_DROP, SERVICES_DROP, TAGLINE } from '../../data/home.js'
 import { getLenis } from '../../hooks/useLenis.js'
@@ -10,7 +10,7 @@ import NavDrop from './NavDrop.jsx'
 const EASE = [0.16, 1, 0.3, 1]
 // routes whose page starts on a light background: before the first scroll the clear
 // bar shows navy words there instead of white
-const LIGHT_TOP = ['/gallery', '/global']
+const LIGHT_TOP = ['/global'] // (the Gallery header is navy now, 2026-12-04)
 // menu items that open the white dropdown (a symbol per row) instead of the plain
 // small list (desktop only)
 const DROPS = { SERVICES: SERVICES_DROP, PROJECTS: PROJECTS_DROP }
@@ -26,11 +26,32 @@ export default function Header() {
   const [drop, setDrop] = useState(null) // open desktop dropdown label
   const [sub, setSub] = useState(null) // open mobile sub-list label
 
+  // hide on scrolling down, show on scrolling up — but only after a real move in
+  // one direction (a finger on a phone makes tiny back-and-forth moves that used
+  // to flip it many times a second, jerking the bar and anything pinned under it)
+  const anchor = useRef(0)
   useMotionValueEvent(scrollY, 'change', (y) => {
-    const prev = scrollY.getPrevious() ?? 0
     setSolid(y > 0) // blue from the first scroll; see-through only at the very top
-    setHidden(y > 700 && y > prev && !open)
+    if (open || y <= 700) {
+      setHidden(false)
+      anchor.current = y
+      return
+    }
+    const moved = y - anchor.current
+    if (moved > 12) {
+      setHidden(true)
+      anchor.current = y
+    } else if (moved < -12) {
+      setHidden(false)
+      anchor.current = y
+    } else if ((hidden && moved > 0) || (!hidden && moved < 0)) {
+      anchor.current = y // keep measuring from the furthest point in this direction
+    }
   })
+  // tell the page whether the bar is up (a bar pinned under it follows it)
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-nav-hidden', hidden)
+  }, [hidden])
 
   // close everything when the route changes
   useEffect(() => {

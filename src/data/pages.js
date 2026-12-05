@@ -182,11 +182,6 @@ export const GALLERY_PAGE = {
   ],
   gridTitle: 'Our Work in Pictures',
   gridText: 'Pictures from our project sites, workshop, plants and design office.',
-  video: {
-    label: 'VIDEO SHOWCASE',
-    title: 'Operations in Motion',
-    src: '/videos/site-video-01.mp4',
-  },
   // cats: every filter an item appears under. Captions are the source's own.
   // Each picture appears once: entries whose file was the very same picture as
   // another's (found by comparing the images) were removed, their categories kept on

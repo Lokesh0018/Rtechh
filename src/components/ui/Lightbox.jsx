@@ -16,7 +16,9 @@ import './Lightbox.css'
    (+ / − / reset, the mouse wheel, a double-click) and dragged about when zoomed;
    beside it a panel with the tag, "03 / 08", the name and line, a list of all the
    models to jump between, previous / next and "Discuss your project".
-   Phones: the stage on top, the panel under it, the models as a sideways strip. */
+   Phones: the stage on top, the panel under it, the models as a sideways strip.
+   variant="gallery": the same viewer for the Gallery page's photos (the photo fills
+   the stage; the list is "All photos"). */
 export default function Lightbox({ items, index, onChange, label = 'Photo', variant }) {
   const open = index !== null && index !== undefined && items[index]
   const closeBtn = useRef(null)
@@ -51,7 +53,10 @@ export default function Lightbox({ items, index, onChange, label = 'Photo', vari
   }, [open, close, step])
 
   const item = open ? items[index] : null
-  const model = variant === 'model'
+  // the model viewer layout, for the 3D models and (with photos filling the stage)
+  // for the Gallery page's photos
+  const model = variant === 'model' || variant === 'gallery'
+  const photos = variant === 'gallery'
   const pad = (v) => String(v).padStart(2, '0')
 
   // the model view: zoom and drag (back to 100% for every new model)
@@ -86,7 +91,7 @@ export default function Lightbox({ items, index, onChange, label = 'Photo', vari
       <AnimatePresence>
         {item && (
           <motion.div
-            className="lbx is-model"
+            className={`lbx is-model${photos ? ' is-gallery' : ''}`}
             role="dialog"
             aria-modal="true"
             aria-label={item.title || label}
@@ -173,8 +178,8 @@ export default function Lightbox({ items, index, onChange, label = 'Photo', vari
 
                 {n > 1 && (
                   <>
-                    <p className="lbm-list-h">All models</p>
-                    <ul className="lbm-list" aria-label="All models">
+                    <p className="lbm-list-h">{photos ? `All photos (${n})` : 'All models'}</p>
+                    <ul className="lbm-list" aria-label={photos ? 'All photos' : 'All models'}>
                       {items.map((it, k) => (
                         <li key={it.src}>
                           <button type="button" className={k === index ? 'is-on' : ''} onClick={() => onChange(k)} aria-current={k === index || undefined}>
@@ -195,10 +200,10 @@ export default function Lightbox({ items, index, onChange, label = 'Photo', vari
                 <div className="lbm-foot">
                   {n > 1 && (
                     <div className="lbm-nav">
-                      <button type="button" onClick={() => step(-1)} aria-label="Previous model">
+                      <button type="button" onClick={() => step(-1)} aria-label={photos ? 'Previous photo' : 'Previous model'}>
                         <ArrowLeft size={18} />
                       </button>
-                      <button type="button" onClick={() => step(1)} aria-label="Next model">
+                      <button type="button" onClick={() => step(1)} aria-label={photos ? 'Next photo' : 'Next model'}>
                         <ArrowRight size={18} />
                       </button>
                     </div>
