@@ -34,42 +34,14 @@ h2,
 h3,
 .hero-title,
 .brand-name,
-.footer-name,
-.m2-title,
-.m2-figure,
-.ab-heading,
-.pr-title,
-.pr-d-title,
-.lc-title,
-.lc-name,
-.pd-symbol,
-.pj-capacity,
-.sec-title,
-.cta-heading,
 .pg-title,
-.ph-title,
-.tl-year,
-.pj2-cap,
-.sd-rp-cap,
-.pd2-plate-cap,
-.blank-title,
 .nf-title {
   font-family: var(--font-head);
   font-stretch: normal;
 }
-/* calmer weights and sizes: no oversized or over-bold headings */
-.sec-title,
-.pg-title,
-.m2-title,
-.pr-title,
-.lc-title,
-.ab-heading {
+.pg-title {
   font-weight: 800;
   letter-spacing: -0.02em;
-}
-.ph-title {
-  font-weight: 800;
-  font-size: clamp(1.9rem, 6.4vw, 3.2rem);
 }
 .hero-title {
   font-weight: 800;
@@ -82,9 +54,7 @@ h3,
   font-weight: 500;
 }
 .label,
-.ph-eyebrow,
-.hero-eyebrow,
-.hero-tagline {
+.ph-eyebrow {
   font-family: var(--font);
 }
 
@@ -104,42 +74,8 @@ h3,
   --fill: rgba(38, 56, 76, 0.85);
   filter: none;
 }
-.chamfer-outline {
-  filter: none;
-}
-.chamfer-outline:hover {
-  filter: drop-shadow(0 6px 14px rgba(16, 130, 204, 0.3));
-}
-.tt-cobalt,
-.m2-title-blue,
-.pr-title-blue,
-.lc-title-blue,
-.ab-heading .line-mask:last-child .line {
-  filter: none;
-}
-.label-tick,
-.hero-eyebrow .label-tick {
+.label-tick {
   box-shadow: none;
-}
-.m2-card,
-.pd-tile,
-.pj-card {
-  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.28));
-}
-.m2-card:hover,
-.pj-card:hover,
-.pj-card:focus-within,
-.pd-tile:hover,
-.pd-tile:focus-visible {
-  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.38));
-}
-.m2-card-glow,
-.pj-card-glow {
-  opacity: 0.35;
-  box-shadow: none;
-}
-.lc-card.is-on {
-  filter: drop-shadow(0 10px 22px rgba(16, 130, 204, 0.25));
 }
 .nav-item:last-child .nav-link {
   background: var(--cyan);
@@ -185,145 +121,31 @@ h3,
 .scroll-progress {
   background: var(--cyan);
 }
-
-/* ------------------------------------------------------------------ HERO */
-.hero-letter {
-  background-image: linear-gradient(180deg, #ffffff 8%, #eef2f7 40%, #a9b6c5 60%, #e2e7eb 82%, #ffffff 100%);
-}
 .hero-title {
   filter: drop-shadow(0 2px 18px rgba(0, 0, 0, 0.45));
 }
-.hero-title-glow {
-  background: linear-gradient(90deg, rgba(16, 130, 204, 0), var(--cyan) 18%, #a9d2f0 50%, var(--cyan) 82%, rgba(16, 130, 204, 0));
-  box-shadow: 0 0 14px 2px rgba(16, 130, 204, 0.4);
-}
-.hero-tagline-rule {
-  background: var(--cyan);
-  box-shadow: none;
-}
-.hero-tagline-dot {
-  color: var(--cyan);
-}
-.hero-text {
-  color: var(--silver-b);
-}
-.hero-text-bar {
-  box-shadow: none;
-}
-/* keep the natural furnace light: lighter, neutral grade */
-.hero-grade {
+/* keep the natural furnace light: lighter {
   opacity: 0.32;
 }
 
 /* ===================== HOME: section colour treatments ===================== */
 
-/* Technical Metrics — graphite, dark steel, metallic silver */
-.m2.theme-graphite {
+/* Technical Metrics — graphite,
+dark steel {
   background:
     linear-gradient(rgba(213, 222, 232, 0.035) 1px, transparent 1px) 0 0 / 56px 56px,
     linear-gradient(90deg, rgba(213, 222, 232, 0.035) 1px, transparent 1px) 0 0 / 56px 56px,
     linear-gradient(180deg, #121920 0%, var(--graphite-b) 100%);
 }
-.m2.theme-graphite .m2-bg,
-.m2.theme-graphite .m2-shade,
-.m2.theme-graphite::after {
-  display: none;
-}
-.m2.theme-graphite .m2-year {
-  -webkit-text-stroke: 1.5px rgba(213, 222, 232, 0.07);
-}
-.m2.theme-graphite .m2-card::before {
-  background: linear-gradient(170deg, #1b2532 0%, #141b24 100%);
-}
-.m2.theme-graphite .m2-card::after {
-  background: linear-gradient(180deg, rgba(213, 222, 232, 0.35), rgba(132, 147, 165, 0.18) 60%, rgba(16, 130, 204, 0.6));
-}
-.m2.theme-graphite .m2-figure {
-  color: var(--white-b);
-}
-.m2.theme-graphite .m2-unit {
-  color: var(--orange);
-  text-shadow: none;
-}
-.m2.theme-graphite .hex-icon {
-  color: var(--cyan);
-}
-.m2.theme-graphite .hex-icon svg {
-  fill: rgba(16, 130, 204, 0.08);
-  stroke: var(--cyan);
-  filter: none;
-}
-.m2.theme-graphite .hero-fx .fx-edge {
-  opacity: 0.25;
-}
 
-/* Engineering Experience (home About) — industrial charcoal, furnace orange, silver */
-.ab.theme-charcoal {
+/* Engineering Experience (home About) — industrial charcoal,
+furnace orange {
   background: #13171c !important;
 }
-.ab.theme-charcoal::after {
-  display: none;
-}
-.ab.theme-charcoal .ab-bg {
-  filter: grayscale(0.85) brightness(0.32) contrast(1.15);
-}
-.ab.theme-charcoal .ab-shade {
-  background:
-    radial-gradient(ellipse 45% 55% at 78% 45%, rgba(245, 154, 35, 0.12), rgba(245, 154, 35, 0) 70%),
-    linear-gradient(to right, rgba(19, 23, 28, 0.96) 0%, rgba(19, 23, 28, 0.8) 45%, rgba(19, 23, 28, 0.6) 100%),
-    linear-gradient(to bottom, #13171c 0%, rgba(19, 23, 28, 0) 18%, rgba(19, 23, 28, 0) 82%, #13171c 100%);
-}
-.ab.theme-charcoal .label {
-  color: var(--orange);
-}
-.ab.theme-charcoal .ab-heading .line {
-  background-image: linear-gradient(180deg, #ffffff 10%, var(--silver-b) 55%, #9aa8b8 75%, #ffffff 100%);
-}
-.ab.theme-charcoal .ab-heading .line-mask:first-child .line {
-  background-image: linear-gradient(180deg, #ffffff 10%, var(--silver-b) 55%, #9aa8b8 75%, #ffffff 100%);
-}
-.ab.theme-charcoal .ab-heading .line-mask:last-child .line {
-  background-image: linear-gradient(180deg, #ffc675 0%, var(--orange) 55%, #c9741a 100%);
-}
-.ab.theme-charcoal .ab-letter {
-  -webkit-text-stroke-color: rgba(213, 222, 232, 0.08);
-}
-.ab.theme-charcoal .fx-edge {
-  background: linear-gradient(90deg, rgba(245, 154, 35, 0), var(--orange) 50%, rgba(245, 154, 35, 0));
-  box-shadow: none;
-  opacity: 0.5;
-}
-.ab.theme-charcoal .fx-horizon {
-  border-top-color: rgba(245, 154, 35, 0.55);
-  box-shadow: 0 -8px 30px rgba(245, 154, 35, 0.18);
-}
-.ab.theme-charcoal .ab-shot {
-  filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.45));
-}
-.ab.theme-charcoal .ab-shot-edge {
-  background: linear-gradient(150deg, var(--silver-b), rgba(132, 147, 165, 0.5) 45%, var(--orange));
-}
-.ab.theme-charcoal .ab-cap {
-  filter: none;
-}
-.ab.theme-charcoal .ab-cap-edge {
-  background: linear-gradient(90deg, var(--orange), rgba(132, 147, 165, 0.35) 40%, rgba(132, 147, 165, 0.35) 70%, var(--silver-b));
-}
-.ab.theme-charcoal .ab-cap-fill {
-  background: linear-gradient(180deg, #1a2028, #13171c);
-}
-.ab.theme-charcoal .ab-arrow-next {
-  border-color: var(--cyan);
-  background: rgba(16, 130, 204, 0.15);
-  box-shadow: none;
-}
-.ab.theme-charcoal .chamfer-outline {
-  --edge: var(--silver-b);
-  --fill: linear-gradient(180deg, #1a2028, #13171c);
-}
 
-/* Our Process — warm ivory, graphite, copper-orange, blueprint lines */
-.pr.theme-ivory {
+/* Our Process — warm ivory,
+graphite,
+copper-orange {
   background:
     linear-gradient(rgba(17, 24, 32, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
     linear-gradient(90deg, rgba(17, 24, 32, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
@@ -332,203 +154,17 @@ h3,
     #e9ecef;
   color: #1c232c;
 }
-.pr.theme-ivory .pr-bg,
-.pr.theme-ivory .pr-shade,
-.pr.theme-ivory::after {
-  display: none;
-}
-.pr.theme-ivory .pr-dots {
-  background-image: radial-gradient(rgba(184, 101, 11, 0.35) 1px, transparent 1.4px);
-}
-.pr.theme-ivory .label {
-  color: var(--copper);
-}
-.pr.theme-ivory .pr-title-silver {
-  background-image: linear-gradient(180deg, #1b1c21 0%, #3b4654 100%);
-}
-.pr.theme-ivory .pr-title-blue {
-  background-image: linear-gradient(180deg, #d37c14 0%, var(--copper) 100%);
-}
-.pr.theme-ivory .pr-counter p {
-  color: #5b6573;
-}
-.pr.theme-ivory .pr-counter strong {
-  color: var(--copper);
-  text-shadow: none;
-}
-.pr.theme-ivory .pr-sq {
-  color: #1c232c;
-  background: #fffdf8;
-  border-color: rgba(17, 24, 32, 0.18);
-}
-.pr.theme-ivory .pr-sq:hover {
-  color: #fff;
-  background: var(--graphite-b);
-  border-color: var(--graphite-b);
-  box-shadow: none;
-}
-.pr.theme-ivory .pr-step {
-  border-bottom-color: rgba(17, 24, 32, 0.1);
-}
-.pr.theme-ivory .pr-step.is-on {
-  filter: drop-shadow(0 10px 20px rgba(17, 24, 32, 0.12));
-}
-.pr.theme-ivory .pr-step::after {
-  background: linear-gradient(90deg, var(--copper), rgba(184, 101, 11, 0.45) 60%, var(--copper));
-}
-.pr.theme-ivory .pr-step::before {
-  background: #fffdf8;
-}
-.pr.theme-ivory .pr-icon {
-  color: #3b4654;
-  background: #fffdf8;
-  border-color: rgba(17, 24, 32, 0.15);
-}
-.pr.theme-ivory .pr-step.is-on .pr-icon {
-  color: #fff;
-  background: var(--copper);
-  border-color: var(--copper);
-  box-shadow: none;
-}
-.pr.theme-ivory .pr-num {
-  color: #6b7480;
-  border-right-color: rgba(17, 24, 32, 0.15);
-}
-.pr.theme-ivory .pr-step.is-on .pr-num,
-.pr.theme-ivory .pr-step.is-on .pr-cat {
-  color: var(--copper);
-}
-.pr.theme-ivory .pr-name {
-  color: #1c232c;
-}
-.pr.theme-ivory .pr-step.is-on .pr-name {
-  color: #1b1c21;
-}
-.pr.theme-ivory .pr-cat {
-  color: #6b7480;
-}
-.pr.theme-ivory .pr-chev {
-  color: var(--copper);
-}
-.pr.theme-ivory .pr-list::before {
-  background: linear-gradient(to bottom, var(--copper), rgba(184, 101, 11, 0.2));
-}
-.pr.theme-ivory .pr-node {
-  background: #e9ecef;
-  border-color: var(--copper);
-  box-shadow: none;
-}
-.pr.theme-ivory .pr-node.is-on {
-  background: var(--orange);
-  box-shadow: 0 0 0 5px rgba(245, 154, 35, 0.2);
-}
-.pr.theme-ivory .pr-panel {
-  filter: drop-shadow(0 18px 34px rgba(17, 24, 32, 0.14));
-}
-.pr.theme-ivory .pr-panel-edge {
-  background: linear-gradient(160deg, var(--copper), rgba(17, 24, 32, 0.18) 35%, rgba(17, 24, 32, 0.18) 70%, var(--copper));
-}
-.pr.theme-ivory .pr-panel-fill {
-  background: #fffdf8;
-}
-.pr.theme-ivory .pr-photo {
-  border-color: rgba(17, 24, 32, 0.15);
-  box-shadow: none;
-  background: #ece5d6;
-}
-.pr.theme-ivory .pr-photo-back {
-  filter: blur(18px) brightness(0.9) saturate(0.6);
-}
-.pr.theme-ivory .pr-brand-tag,
-.pr.theme-ivory .pr-step-tag {
-  background: rgba(17, 24, 32, 0.88);
-  border-color: var(--copper);
-}
-.pr.theme-ivory .pr-brand-tag span {
-  color: var(--orange);
-}
-.pr.theme-ivory .pr-d-cat {
-  color: var(--copper);
-}
-.pr.theme-ivory .pr-d-tick {
-  background: var(--copper);
-  box-shadow: none;
-}
-.pr.theme-ivory .pr-d-title {
-  color: #1b1c21;
-}
-.pr.theme-ivory .pr-d-text {
-  color: #4a5361;
-}
-.pr.theme-ivory .pr-more-ring {
-  color: var(--copper);
-  border-color: var(--copper);
-  box-shadow: none;
-}
-.pr.theme-ivory .pr-more:hover .pr-more-ring {
-  color: #fff;
-  background: var(--copper);
-  box-shadow: none;
-}
-.pr.theme-ivory .pr-more-label {
-  color: #3b4654;
-}
-.pr.theme-ivory .pr-track {
-  border-bottom-color: rgba(17, 24, 32, 0.15);
-}
-.pr.theme-ivory .pr-tab {
-  color: #8a929c;
-}
-.pr.theme-ivory .pr-tab:hover,
-.pr.theme-ivory .pr-tab.is-on {
-  color: #1b1c21;
-}
-.pr.theme-ivory .pr-track-bar {
-  background: var(--copper);
-  box-shadow: none;
-}
-.pr.theme-ivory .pr-inline {
-  background: #fffdf8;
-  border-color: rgba(17, 24, 32, 0.15);
-}
-.pr.theme-ivory .pr-inline-count {
-  color: #6b7480;
-}
 
-/* Concept to Commissioning — midnight navy, path heats to furnace orange */
-/* Execution Lifecycle — cool blueprint navy at the top warming to furnace graphite
-   at the bottom; the pinned stages scroll through it from concept to commissioning */
-.lc {
+/* Concept to Commissioning — midnight navy {
   isolation: isolate;
   background: linear-gradient(180deg, #06121f 0%, #0a1726 22%, #0f1a26 48%, #141a21 70%, #1a1611 88%, #1d140b 100%);
 }
-.lc::after {
-  display: none;
-}
-.lc-pin,
-.lc-stacked {
-  position: relative;
-  z-index: 1;
-}
-.lc-atmos {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.lc-atmos > span {
-  position: absolute;
-  inset: 0;
-}
-/* brushed steel plate: long, faint diagonal grain */
-.lc-plate {
+/* brushed steel plate: long {
   background: repeating-linear-gradient(115deg, rgba(213, 222, 232, 0.018) 0 1px, transparent 1px 7px);
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 35%, #000 100%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 35%, #000 100%);
 }
-/* blueprint grid: crisp where the project begins, fading out toward commissioning */
-.lc-grid {
+/* blueprint grid: crisp where the project begins {
   background:
     linear-gradient(rgba(16, 130, 204, 0.09) 1px, transparent 1px) 0 0 / 160px 160px,
     linear-gradient(90deg, rgba(16, 130, 204, 0.09) 1px, transparent 1px) 0 0 / 160px 160px,
@@ -537,138 +173,9 @@ h3,
   -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.7) 35%, rgba(0, 0, 0, 0.15) 70%, transparent 92%);
   mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.7) 35%, rgba(0, 0, 0, 0.15) 70%, transparent 92%);
 }
-/* cool design light at the start… */
-.lc-cool {
-  background:
-    radial-gradient(42% 22% at 18% 8%, rgba(16, 130, 204, 0.2), rgba(16, 130, 204, 0) 70%),
-    radial-gradient(36% 18% at 82% 24%, rgba(16, 130, 204, 0.1), rgba(16, 130, 204, 0) 70%);
-}
-/* ---- pinned desktop: the screen warms as the stages advance ---- */
-.lc-sky {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.lc-sky > span {
-  position: absolute;
-  inset: 0;
-}
-.lc-sky-cool {
-  background:
-    radial-gradient(55% 60% at 12% 20%, rgba(16, 130, 204, 0.2), rgba(16, 130, 204, 0) 70%),
-    radial-gradient(40% 45% at 70% 10%, rgba(11, 95, 158, 0.18), rgba(11, 95, 158, 0) 70%),
-    linear-gradient(180deg, rgba(6, 18, 34, 0.6), rgba(6, 18, 34, 0));
-}
-.lc-sky-warm {
-  background:
-    radial-gradient(60% 55% at 82% 88%, rgba(245, 154, 35, 0.26), rgba(245, 154, 35, 0) 70%),
-    radial-gradient(45% 40% at 30% 100%, rgba(184, 101, 11, 0.2), rgba(184, 101, 11, 0) 70%),
-    linear-gradient(0deg, rgba(40, 22, 6, 0.55), rgba(40, 22, 6, 0) 60%);
-}
-/* perspective floor the staircase stands on; slides with the stages */
-.lc-sky > .lc-floor {
-  inset: auto -60% -6% -60%;
-  height: 46%;
-  background-image:
-    linear-gradient(rgba(16, 130, 204, 0.16) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(16, 130, 204, 0.16) 1px, transparent 1px);
-  background-size: 90px 90px;
-  transform: perspective(700px) rotateX(66deg);
-  transform-origin: 50% 100%;
-  -webkit-mask-image: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 85%);
-  mask-image: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 85%);
-}
-.lc-sticky .lc-layout {
-  position: relative;
-}
 @media (min-width: 1100px) {
-  /* heading band across the top, the staircase across the full width below it */
-  .lc-sticky {
+  /* heading band across the top {
     align-items: stretch;
-  }
-  .lc-sticky .lc-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: clamp(8px, 2vh, 24px);
-    height: calc(100vh - var(--header-h));
-    padding-block: clamp(28px, 5vh, 56px) clamp(12px, 3vh, 32px);
-  }
-  .lc-head {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      'label label count'
-      'title text count';
-    align-items: end;
-    column-gap: clamp(32px, 4vw, 72px);
-    row-gap: 12px;
-    padding-bottom: clamp(16px, 2.4vh, 28px);
-    border-bottom: 1px solid rgba(168, 181, 196, 0.14);
-  }
-  .lc-head > .label {
-    grid-area: label;
-  }
-  .lc-head .lc-title {
-    grid-area: title;
-    margin: 0;
-    font-size: clamp(2rem, 2.9vw, 3rem);
-    line-height: 1;
-  }
-  .lc-head .lc-text {
-    grid-area: text;
-    max-width: 40ch;
-    margin: 0 0 4px;
-    font-size: 1rem;
-  }
-  .lc-head .lc-count {
-    grid-area: count;
-    align-self: end;
-    justify-content: flex-end;
-    margin: 0;
-    min-width: 280px;
-  }
-  .lc-head .lc-progress {
-    margin-left: auto;
-  }
-  .lc-head .lc-count-name {
-    text-align: right;
-  }
-  .lc-viewport {
-    height: 100%;
-  }
-  /* the track is placed from the top; script centres the cards in view */
-  .lc-viewport .lc-track {
-    top: 0;
-    bottom: auto;
-  }
-  /* compact heading band (no counter) to leave the height to the cards */
-  .lc-sticky .lc-layout {
-    padding-block: clamp(20px, 3.5vh, 44px) clamp(8px, 2vh, 24px);
-  }
-  .lc-head {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-      'label label'
-      'title text';
-    padding-bottom: clamp(12px, 2vh, 22px);
-  }
-  .lc-card {
-    padding: 22px 20px 0;
-  }
-  .lc-num {
-    font-size: 1.5rem;
-  }
-  .lc-name {
-    font-size: 1.0625rem;
-  }
-  .lc-plinth {
-    height: 104px;
-  }
-  .lc-plinth-top {
-    width: 84px;
-    height: 64px;
   }
 }
 /* short laptop screens: a slimmer heading band so the cards keep their height */
@@ -688,84 +195,6 @@ h3,
     font-size: 0.9375rem;
   }
 }
-/* big rolling stage number + eleven-segment progress */
-.lc-count {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 12px;
-  margin-top: 38px;
-}
-.lc-count-roll {
-  position: relative;
-  display: inline-flex;
-  overflow: hidden;
-  line-height: 1;
-}
-.lc-count .lc-count-roll strong {
-  display: inline-block;
-  font-family: var(--font-head);
-  font-size: clamp(3.4rem, 4.6vw, 4.6rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  color: var(--orange);
-  text-shadow: none;
-}
-.lc-count-of {
-  font-family: var(--font);
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: var(--silver-b);
-}
-.lc-progress {
-  display: flex;
-  gap: 4px;
-  flex-basis: 100%;
-  max-width: 300px;
-  margin-top: 14px;
-}
-.lc-progress > span {
-  flex: 1;
-  height: 3px;
-  background: rgba(168, 181, 196, 0.22);
-  transition: background 0.4s var(--ease);
-}
-.lc-progress > span.is-done {
-  background: var(--cyan);
-}
-.lc-progress > span.is-on {
-  background: var(--orange);
-}
-.lc-count .lc-count-name {
-  margin-top: 6px;
-  font-size: 0.8125rem;
-}
-/* comet at the head of the drawn path */
-.lc-comet {
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 3;
-  width: 16px;
-  height: 16px;
-  margin: -8px 0 0 -8px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff 0%, #ffd9a0 35%, rgba(245, 154, 35, 0.9) 60%, rgba(245, 154, 35, 0) 72%);
-  box-shadow:
-    0 0 18px 6px rgba(245, 154, 35, 0.55),
-    0 0 40px 12px rgba(16, 130, 204, 0.18);
-  pointer-events: none;
-  will-change: transform;
-}
-.lc-comet::after {
-  content: '';
-  position: absolute;
-  inset: -8px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 196, 107, 0.8);
-  animation: lc-ping 1.8s ease-out infinite;
-}
 @keyframes lc-ping {
   from {
     opacity: 0.9;
@@ -776,15 +205,6 @@ h3,
     transform: scale(1.8);
   }
 }
-/* a light sweep across each card as it becomes the current stage */
-.lc-card.is-on .lc-card-fill::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.22) 50%, rgba(255, 255, 255, 0) 70%);
-  background-size: 260% 100%;
-  animation: lc-sheen 1.1s cubic-bezier(0.45, 0, 0.25, 1) 0.1s both;
-}
 @keyframes lc-sheen {
   from {
     background-position: 130% 0;
@@ -793,62 +213,16 @@ h3,
     background-position: -130% 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .lc-comet::after,
-  .lc-card.is-on .lc-card-fill::after {
-    animation: none;
-  }
-}
-/* …furnace light at commissioning */
-.lc-warm {
-  background:
-    radial-gradient(48% 24% at 76% 96%, rgba(245, 154, 35, 0.24), rgba(245, 154, 35, 0) 70%),
-    radial-gradient(40% 18% at 22% 100%, rgba(184, 101, 11, 0.16), rgba(184, 101, 11, 0) 70%),
-    radial-gradient(30% 14% at 60% 70%, rgba(245, 154, 35, 0.07), rgba(245, 154, 35, 0) 70%);
-}
-.lc-node.is-on {
-  box-shadow: 0 0 10px 3px rgba(245, 154, 35, 0.5);
-}
 
-/* Projects — dark charcoal */
-.pj {
-  background: linear-gradient(180deg, #151a20 0%, #10141a 100%);
-}
-
-/* Gallery (home) — neutral background, silver typography */
-.gallery.theme-neutral {
+/* Gallery (home) — neutral background {
   background: #16181c;
 }
-.gallery.theme-neutral .label {
-  color: var(--silver-b);
-}
-.gallery.theme-neutral .tt-cobalt {
-  background-image: linear-gradient(180deg, #ffffff 0%, var(--silver-b) 60%, #9aa8b8 100%);
-}
-.gallery.theme-neutral .tile-tag {
-  color: var(--silver-b);
-}
-.gallery.theme-neutral .section-head-text {
-  border-left-color: var(--grey-b);
-}
 
-/* closing CTA — navy with natural furnace light, not an orange block */
+/* closing CTA — navy with natural furnace light,
+not an orange block */
 .cta::after {
   background: var(--steel-blue);
   opacity: 0.2;
-}
-/* lighter overlay so the site photograph reads clearly; the text side stays dark */
-.cta .cta-bg {
-  filter: brightness(0.9) contrast(1.1) saturate(1.05);
-}
-.cta .cta-shade {
-  background:
-    linear-gradient(to right, rgba(5, 8, 14, 0.86) 0%, rgba(20, 21, 25, 0.6) 40%, rgba(20, 21, 25, 0.18) 72%, rgba(20, 21, 25, 0.05) 100%),
-    linear-gradient(to bottom, rgba(20, 21, 25, 0.6) 0%, rgba(20, 21, 25, 0) 18%);
-}
-.cta-text .hero-text-bar {
-  background: var(--cyan);
-  box-shadow: none;
 }
 
 /* footer */
@@ -856,78 +230,30 @@ h3,
   background: linear-gradient(90deg, rgba(16, 130, 204, 0), var(--steel-blue) 20%, var(--cyan) 50%, var(--steel-blue) 80%, rgba(16, 130, 204, 0));
   box-shadow: none;
 }
-.footer-motto-dot {
-  box-shadow: none;
-}
 
 /* ============================ INNER PAGES ============================ */
 
-/* About — warm architectural white, graphite typography, cyan accents */
+/* About — warm architectural white,
+graphite typography,
+cyan accents */
 .pg-about {
   background: #f7f5f0;
 }
-.pg-about .label,
-.ph-ivory .ph-eyebrow,
-.ph-ivory .ph-crumbs [aria-current] {
+.pg-about .label {
   color: var(--cyan-ink);
 }
-.ph-ivory .split-word.is-accent,
 .pg-about .split-word.is-accent {
   color: var(--cyan-ink);
 }
-.ab2-dropcap::first-letter {
-  color: var(--cyan-ink);
-}
-.ab2-highlights svg,
-.ab2-founder-role,
-.ab2-hl-label {
-  color: var(--cyan);
-}
-.ab2-founder {
-  border-left-color: var(--cyan);
-}
-.ab2-lead,
-.ab2-dept-lead {
-  color: var(--cyan-ink);
-}
-.ab2-dept:hover {
-  border-color: var(--cyan);
-}
-.tl-spine-fill {
-  background: linear-gradient(180deg, var(--cyan), var(--steel-blue));
-}
-.tl-year {
-  color: var(--cyan-ink);
-}
-.tl-item.is-current .tl-node {
-  background: var(--cyan);
-  border-color: var(--cyan);
-  box-shadow: 0 0 0 6px rgba(16, 130, 204, 0.18);
-}
-.ab2-shop .label,
-.ab2-shop-table th {
-  color: var(--cyan);
-}
-.ab2-shop-table th {
-  border-bottom-color: rgba(16, 130, 204, 0.45);
-}
 
-/* Contact — midnight navy, silver typography, cyan form */
-.ph-navy {
+/* Contact — midnight navy,
+silver typography {
   background:
     radial-gradient(ellipse 60% 80% at 85% 20%, rgba(16, 130, 204, 0.12), transparent 70%),
     linear-gradient(rgba(213, 222, 232, 0.04) 1px, transparent 1px) 0 0 / 48px 48px,
     linear-gradient(90deg, rgba(213, 222, 232, 0.04) 1px, transparent 1px) 0 0 / 48px 48px,
     var(--navy);
   color: var(--white-b);
-}
-.ph-navy .ph-intro {
-  color: var(--silver-b);
-}
-.ph-navy .ph-eyebrow,
-.ph-navy .ph-crumbs [aria-current],
-.ph-navy .split-word.is-accent {
-  color: var(--cyan);
 }
 .pg-contact {
   background: var(--navy);
@@ -1022,147 +348,42 @@ h3,
 .ct-map {
   border-color: rgba(132, 147, 165, 0.25);
 }
-.pg-contact .chamfer-outline {
-  --edge: var(--silver-b);
-  --fill: linear-gradient(180deg, #1a2330, var(--graphite-b));
-  color: var(--white-b);
-}
 
-/* Services — light grid, dark capability index, cyan interaction */
-.sv-card:hover .sv-card-index {
+/* Services — light grid,
+dark capability index {
   background: var(--cyan);
   color: #ffffff;
-}
-.sv-card:hover .sv-card-cta {
-  color: var(--cyan-ink);
-}
-.ph-steel .split-word.is-accent {
-  color: var(--cyan-ink);
-}
-.sv-caps {
-  background: var(--navy);
-  color: var(--silver-b);
-}
-.sv-caps .label {
-  color: var(--cyan);
-}
-.sv-caps .pg-title {
-  color: var(--white-b);
-}
-.sv-caps .split-word.is-accent {
-  color: var(--cyan);
-}
-.sv-index {
-  border-top-color: var(--cyan);
-}
-.sv-index-row {
-  border-bottom-color: rgba(132, 147, 165, 0.2);
-}
-.sv-index-row:hover {
-  background: var(--graphite-b);
-}
-.sv-index-n {
-  color: var(--orange);
-}
-.sv-index-cat {
-  color: var(--cyan);
-}
-.sv-index-title {
-  color: var(--white-b);
-}
-.sv-index-text {
-  color: var(--grey-b);
-}
-.sv-index-row:hover .sv-index-arrow {
-  color: var(--cyan);
-}
-/* service detail */
-.sd-check svg {
-  color: var(--cyan-ink);
-}
-.sd-rp-card:hover {
-  border-color: var(--cyan);
-}
-.sd-rp-arrow {
-  color: var(--cyan-ink);
 }
 .sd-back:hover {
   color: var(--cyan-ink);
 }
-.sd-hl-cta {
-  color: var(--cyan);
-}
 
-/* Projects — dark charcoal, orange highlights */
-.pg-projects,
-.pg-pd,
-.ph-graphite {
+/* Projects — dark charcoal,
+orange highlights */
+.pg-projects {
   background-color: #121619;
 }
-.pj2-chip-bg {
-  background: var(--orange);
-}
 
-/* Gallery — neutral presentation, silver typography, cyan selection */
+/* Gallery — neutral presentation,
+silver typography,
+cyan selection */
 .pg-gallery {
   background: #16181c;
 }
-.pg-gallery .label,
-.gl-tag {
+.pg-gallery .label {
   color: var(--silver-b);
 }
-.gl-filter.is-on {
-  color: #04121c;
-  border-color: var(--cyan);
-}
-.gl-filter-bg {
-  background: var(--cyan);
-}
-.gl-video-play {
-  color: #ffffff;
-  background: var(--cyan);
-  box-shadow: 0 0 0 10px rgba(16, 130, 204, 0.18);
-}
 
-/* Engineering — blueprint navy, white drawings, cyan detail */
-.bp-mark-ring {
+/* Engineering — blueprint navy,
+white drawings {
   stroke: rgba(16, 130, 204, 0.6);
-}
-.bp-mark-dot {
-  stroke: var(--cyan);
-}
-.bp-mark:hover .bp-mark-dot,
-.bp-mark:focus-visible .bp-mark-dot,
-.bp-mark.is-on .bp-mark-dot {
-  fill: var(--cyan);
-}
-.eng-pillar-area,
-.eng-index-n,
-.wf-n {
-  color: var(--cyan);
-}
-.eng-pillar-tabs button.is-on,
-.eng-pillar-tabs button:hover {
-  color: #ffffff;
-  background: var(--cyan);
-  border-color: var(--cyan);
-}
-.wf-dot {
-  border-color: var(--cyan);
-}
-.wf-line-fill {
-  background: linear-gradient(90deg, var(--cyan), #a9d2f0);
-}
-.ph-blueprint .split-word.is-accent {
-  color: var(--cyan);
 }
 
 /* accent words in inner-page headings: cyan by default */
 .split-word.is-accent {
   color: var(--cyan);
 }
-.pg-projects .split-word.is-accent,
-.pg-pd .split-word.is-accent {
+.pg-projects .split-word.is-accent {
   color: var(--orange);
 }
 
@@ -1172,23 +393,19 @@ h3,
   background: var(--navy);
 }
 
-/* Home: one accent colour per section (blue in Projects, Gallery and the closing
-   call to action; the About and Metrics sections use amber in their own files) */
-.fp .label-tick,
-.gx .label-tick,
 .cta .label-tick {
   background: #1082cc;
   box-shadow: none;
 }
-.cta .cta-molten {
-  display: none;
-}
 
 /* ------------------------------------------------------------ TOP BAR (2026-12-01)
    The user's own picture of the bar: deep blue all the way across (also over the
-   home photo at the top), the logo on a darker blue panel that ends in a slanted
-   cut with a thin light-blue line, white menu words with an orange line under the
-   current page, and a white rounded CONTACT button with blue words. (Before: a
+   home photo at the top),
+the logo on a darker blue panel that ends in a slanted
+   cut with a thin light-blue line,
+white menu words with an orange line under the
+   current page,
+and a white rounded CONTACT button with blue words. (Before: a
    charcoal bar, see backups/header-charcoal_2026-12-01.) */
 /* 2026-12-02: the bar is see-through over the page top and turns blue on the first
    scroll. The blue sits on a ::before layer so it can fade in (a gradient background
@@ -1222,11 +439,12 @@ h3,
 }
 @media (prefers-reduced-motion: reduce) {
   .header,
-  .header::before {
+.header::before {
     transition: none;
   }
 }
-/* menu words: white, bold; the current page gets an orange line under it */
+/* menu words: white,
+bold; the current page gets an orange line under it */
 .header .nav-link {
   color: #ffffff;
   font-weight: 700;
@@ -1272,12 +490,14 @@ h3,
 
 /* ------------------------------------------- FLOATING GLASS PILL (2026-12-02)
    The user chose a floating bar: a rounded frosted capsule 14px off the top,
-   almost clear over the page top and a deep navy glass once the page scrolls.
+almost clear over the page top and a deep navy glass once the page scrolls.
    Menu words in normal case; the current page sits in a filled blue pill;
    CONTACT is a burnt-orange button (dark enough for white words to read). */
-/* 2026-12-02 (later): at the very top it is a flat, clear full-width bar; on the
+/* 2026-12-02 (later): at the very top it is a flat,
+clear full-width bar; on the
    first scroll it drops 14px and closes into the navy glass pill. Inner pages are
-   always "solid", so they always show the pill. */
+   always "solid",
+so they always show the pill. */
 .header,
 .header.is-solid {
   background: none;
@@ -1330,7 +550,8 @@ h3,
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-/* brand: logo and name, the tagline only on wide screens; the thin divider after
+/* brand: logo and name,
+the tagline only on wide screens; the thin divider after
    it only appears inside the pill */
 .header .brand {
   gap: 10px;
@@ -1420,7 +641,9 @@ h3,
   height: 24px;
 }
 
-/* CONTACT: burnt orange, white words, arrow nudges on hover */
+/* CONTACT: burnt orange,
+white words,
+arrow nudges on hover */
 .header .nav-item:last-child .nav-link,
 .header .nav-item:last-child .nav-link.active {
   min-height: 48px;
@@ -1521,7 +744,8 @@ h3,
   background: rgba(255, 255, 255, 0.18);
 }
 
-/* phone menu panel in deep navy, starting below the capsule */
+/* phone menu panel in deep navy,
+starting below the capsule */
 .mobile-menu {
   padding-top: 88px;
   background: linear-gradient(180deg, #061f31 0%, #08304a 55%, #0a3a59 100%);
@@ -1531,20 +755,15 @@ h3,
   border-color: #b9500a;
 }
 
-/* sticky bars further down the page sit below the floating capsule */
-.pj2-filter {
-  top: calc(var(--header-h) + 14px);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .header,
-  .header::before,
-  .header .brand,
-  .header .header-bar,
-  .header .nav-item,
-  .header .nav-caret svg,
-  .header .nav-item:last-child .nav-link,
-  .header .nav-item:last-child .nav-link svg {
+.header::before,
+.header .brand,
+.header .header-bar,
+.header .nav-item,
+.header .nav-caret svg,
+.header .nav-item:last-child .nav-link,
+.header .nav-item:last-child .nav-link svg {
     transition: none;
   }
   .header .nav-item:last-child .nav-link:hover {
@@ -1552,7 +771,8 @@ h3,
   }
 }
 
-/* the page's scrollbar on the right: thin, in the bar's blue (asked for, 2026-12-01:
+/* the page's scrollbar on the right: thin,
+in the bar's blue (asked for, 2026-12-01:
    the browser's default one was too wide) */
 html {
   scrollbar-width: thin;
@@ -1573,7 +793,8 @@ html::-webkit-scrollbar-thumb:hover {
   background: #1279ab;
 }
 
-/* clear bar over a light page top (Gallery, Global): navy words, no dark shade.
+/* clear bar over a light page top (Gallery, Global): navy words,
+no dark shade.
    From the first scroll the usual navy pill takes over. */
 .header.is-light::before {
   opacity: 0;

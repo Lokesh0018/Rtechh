@@ -1,6 +1,6 @@
 import '@fontsource/teko/500.css'
 import '@fontsource/teko/600.css'
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m as motion, useInView, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -8,6 +8,7 @@ import { EASE } from '../../components/ui/Reveal.jsx'
 import { HERO, HERO_SLIDES } from '../../data/home.js'
 import usePauseOffscreen from '../../hooks/usePauseOffscreen.js'
 import './Hero.css'
+import Img, { srcSetOf } from '../../components/ui/Img.jsx'
 
 /* Home hero: R TECHH's own text over a simple full-width slider of real project
    photographs (cross-fade + slow zoom). Big condensed title, three checked points,
@@ -48,12 +49,20 @@ export default function Hero() {
     return () => clearTimeout(t)
   }, [playing, i, go])
 
-  // fetch the other photographs once the first one is on screen
+  // fetch only the next photograph while this one shows (at the size this screen
+  // needs), so the first visit does not download every slide at once
   useEffect(() => {
-    const load = () => HERO_SLIDES.slice(1).forEach((x) => (new Image().src = x.image))
-    const id = window.requestIdleCallback ? requestIdleCallback(load) : setTimeout(load, 1200)
+    if (!playing) return
+    const next = HERO_SLIDES[(i + 1) % n].image
+    const load = () => {
+      const im = new Image()
+      im.sizes = '100vw'
+      im.srcset = srcSetOf(next) || ''
+      im.src = next
+    }
+    const id = window.requestIdleCallback ? requestIdleCallback(load, { timeout: 2000 }) : setTimeout(load, 1200)
     return () => (window.cancelIdleCallback ? cancelIdleCallback(id) : clearTimeout(id))
-  }, [])
+  }, [playing, i, n])
 
   return (
     <section
@@ -76,7 +85,7 @@ export default function Hero() {
       <div className="hx-slides" aria-hidden="true">
         <AnimatePresence initial={false}>
           <motion.div key={s.image} className="hx-slide" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.7, ease: 'easeInOut' }}>
-            <img src={s.image} alt="" className="hx-img" fetchPriority={i === 0 ? 'high' : undefined} />
+            <Img src={s.image} alt="" className="hx-img" fetchPriority={i === 0 ? 'high' : undefined} />
           </motion.div>
         </AnimatePresence>
         <div className="hx-shade" />

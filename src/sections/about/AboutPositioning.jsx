@@ -1,9 +1,10 @@
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m as motion, useInView, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EASE, Label } from '../../components/ui/Reveal.jsx'
 import './AboutPositioning.css'
+import Img from '../../components/ui/Img.jsx'
 
 /* About page — "Engineering excellence & industry positioning".
    A heading, then a photo card beside one short, plain paragraph about the company
@@ -65,7 +66,7 @@ export default function AboutPositioning({ positioning, highlights }) {
             {...rise(reduce, 0.1)}
           >
             {steps.map((s, i) => (
-              <img
+              <Img
                 key={s.image}
                 src={s.image}
                 alt={i === active ? s.imageAlt : ''}

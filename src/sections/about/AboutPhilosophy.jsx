@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m as motion, useReducedMotion } from 'framer-motion'
 import { BadgeCheck, Cpu, Factory, Flame, Leaf, Route, Sparkles } from 'lucide-react'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import './AboutPhilosophy.css'

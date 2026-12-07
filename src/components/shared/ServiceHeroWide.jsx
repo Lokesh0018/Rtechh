@@ -1,7 +1,8 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m as motion, useReducedMotion } from 'framer-motion'
 import { EASE } from '../ui/Reveal.jsx'
 import { StatValue } from './ServiceHero.jsx'
 import './ServiceHeroWide.css'
+import Img, { rsp } from '../ui/Img.jsx'
 
 /* Full-width photo hero (service pages, the Services page): one industrial
    photograph edge to edge, a soft dark shade for reading, an optional breadcrumb,
@@ -59,7 +60,7 @@ export default function ServiceHeroWide({ title, heading, intro, image, imageAlt
       {image && (
         <motion.img
           className="swh-photo"
-          src={image}
+          {...rsp(image, '100vw')}
           alt={imageAlt}
           /* trimBottom: enlarge the photo from its top edge so a strip at the bottom
              (e.g. a phone camera's "Shot on…" mark) falls outside the frame */
@@ -82,7 +83,7 @@ export default function ServiceHeroWide({ title, heading, intro, image, imageAlt
           animate={{ opacity: 1 }}
           transition={{ duration: 1.2, ease: 'easeOut' }}
         >
-          <img src={side.src} alt={side.alt || ''} style={{ objectPosition: side.focus || '50% 50%' }} />
+          <Img src={side.src} alt={side.alt || ''} style={{ objectPosition: side.focus || '50% 50%' }} />
         </motion.div>
       )}
 

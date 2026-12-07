@@ -1,10 +1,11 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import { GALLERY } from '../../data/home.js'
 import { getLenis } from '../../hooks/useLenis.js'
 import './Gallery.css'
+import Img from '../../components/ui/Img.jsx'
 
 /* Workshop & plant sites (home): heading, then all eight photo tiles in one screen
    with the title on the photo. A tile opens the photo large with its caption. */
@@ -88,7 +89,7 @@ export default function Gallery() {
                 aria-label={`${g.title} — open photo`}
               >
                 {/* every tile the same size; the photo fills it, centred on its subject */}
-                <img src={g.src} alt={g.alt} loading="lazy" style={{ objectPosition: g.focus || '50% 50%' }} />
+                <Img src={g.src} alt={g.alt} loading="lazy" style={{ objectPosition: g.focus || '50% 50%' }} />
                 <span className="gsx-name">{g.title}</span>
               </button>
             </motion.li>
@@ -142,7 +143,7 @@ export default function Gallery() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.45, ease: EASE }}
             >
-              <img src={item.src} alt={item.alt} />
+              <Img src={item.src} alt={item.alt} />
               <figcaption>
                 <span className="tile-tag">{GALLERY.lightboxNote}</span>
                 <span className="lightbox-title">{item.title}</span>

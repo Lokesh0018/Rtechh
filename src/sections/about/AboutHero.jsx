@@ -1,9 +1,10 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m as motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, Award, CalendarDays, CheckCircle2, Gauge, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { StatValue } from '../../components/shared/ServiceHero.jsx'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import './AboutHero.css'
+import Img from '../../components/ui/Img.jsx'
 
 /* About page header (2026-12-02): its own split hero instead of the shared photo
    header, so the words no longer sit over the busy site photo. Navy ground with a
@@ -43,7 +44,7 @@ export default function AboutHero({ eyebrow, title, intro, image, imageAlt, focu
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.4, ease: EASE }}
       >
-        <img src={image} alt={imageAlt} style={{ objectPosition: focus }} fetchPriority="high" />
+        <Img src={image} alt={imageAlt} style={{ objectPosition: focus }} fetchPriority="high" />
       </motion.div>
       <span className="abh-shade" aria-hidden="true" />
       <div className="abh-grid-bg" aria-hidden="true" />

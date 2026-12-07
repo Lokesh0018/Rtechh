@@ -1,6 +1,7 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m as motion, useReducedMotion } from 'framer-motion'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import './EngineeringSimple.css'
+import Img from '../../components/ui/Img.jsx'
 
 const rise = (reduce, delay = 0) => ({
   initial: reduce ? false : { opacity: 0, y: 18 },
@@ -47,7 +48,7 @@ export function EngineeringPillars({ pillars }) {
           {pillars.items.map((it, i) => (
             <motion.li key={it.title} className="egp-card" {...rise(reduce, (i % 3) * 0.06)}>
               <figure className="egp-photo">
-                <img src={it.image} alt={it.alt} loading="lazy" />
+                <Img src={it.image} alt={it.alt} loading="lazy" />
                 {it.n && <span className="egp-n">{it.n}</span>}
               </figure>
               <div className="egp-body">

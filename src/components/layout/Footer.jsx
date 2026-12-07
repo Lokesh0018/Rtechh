@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m as motion, useReducedMotion } from 'framer-motion'
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { ArrowRight, ArrowUp, ArrowUpRight, Code2, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'

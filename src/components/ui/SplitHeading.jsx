@@ -1,4 +1,4 @@
-import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { m as motion, useInView, useReducedMotion } from 'framer-motion'
 import { Fragment, useRef } from 'react'
 import { EASE } from './Reveal.jsx'
 

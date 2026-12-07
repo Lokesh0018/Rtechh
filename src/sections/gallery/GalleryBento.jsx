@@ -1,6 +1,7 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m as motion, useReducedMotion } from 'framer-motion'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import './GalleryBento.css'
+import Img from '../../components/ui/Img.jsx'
 
 /* Gallery page photos, made like the client's example (asked for): on a light
    cream ground, a centred heading and one line, then every photo once (no repeats,
@@ -42,7 +43,7 @@ export default function GalleryBento({ title, text, items, onOpen }) {
             >
               <button type="button" className="gbx-card" onClick={() => onOpen(items.indexOf(it))} aria-label={`${it.title}: open photo`}>
                 {/* `focus` (optional): which part of the photo the card keeps in view */}
-                <img src={it.src} alt="" loading="lazy" decoding="async" style={it.focus ? { objectPosition: it.focus } : undefined} />
+                <Img src={it.src} alt="" loading="lazy" decoding="async" style={it.focus ? { objectPosition: it.focus } : undefined} />
                 <span className="gbx-shade" aria-hidden="true" />
                 <span className="gbx-cap">
                   <span className="gbx-name">{it.title}</span>

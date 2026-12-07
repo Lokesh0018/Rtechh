@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ChevronLeft, ChevronRight, Expand, Gauge, MapPin, MessageSquareText, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -8,6 +8,7 @@ import { PROJECT_PHOTOS, projectPhoto } from '../../data/related.js'
 import { getLenis } from '../../hooks/useLenis.js'
 import { projectName } from './ProjectsGrid.jsx'
 import './ProjectModal.css'
+import Img from '../../components/ui/Img.jsx'
 
 /* One project in a window over the Projects page (2026-12-04, asked for: in place of
    the separate project page). Made like the project cards: white, rounded, the
@@ -149,7 +150,7 @@ export default function ProjectModal({ project: p, list, onClose, onGo }) {
                   transition={{ duration: 0.2 }}
                 >
                   <header className="pjw-top">
-                    {cover?.src ? <img src={cover.src} alt={cover.alt} /> : <span className="prj-plain" aria-hidden="true" />}
+                    {cover?.src ? <Img src={cover.src} alt={cover.alt} sizes="(max-width: 899px) 100vw, 50vw" /> : <span className="prj-plain" aria-hidden="true" />}
                     <span className="pjw-shade" aria-hidden="true" />
                     <div className="pjw-top-in">
                       {p.product && <span className="pjw-tag">{p.product}</span>}
@@ -194,7 +195,7 @@ export default function ProjectModal({ project: p, list, onClose, onGo }) {
                           {photos.map((ph, k) => (
                             <li key={ph.src}>
                               <button type="button" onClick={() => setBox(k)} aria-label={`${ph.title}: open photo`}>
-                                <img src={ph.src} alt={ph.title} loading="lazy" />
+                                <Img src={ph.src} alt={ph.title} loading="lazy" />
                                 <span className="pjw-zoom" aria-hidden="true">
                                   <Expand size={15} />
                                 </span>

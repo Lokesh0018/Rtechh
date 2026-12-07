@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m as motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import EnquiryBand from '../components/shared/EnquiryBand.jsx'
 import ServiceCarousel from '../sections/services/ServiceCarousel.jsx'

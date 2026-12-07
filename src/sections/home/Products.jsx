@@ -1,9 +1,10 @@
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m as motion, useInView, useReducedMotion } from 'framer-motion'
 import { Check, ChevronRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import { PRODUCTS } from '../../data/home.js'
 import './Products.css'
+import Img, { rsp } from '../../components/ui/Img.jsx'
 
 /* Ferro alloy products (home): centred heading; on the left a list of the five alloys
    on a small timeline, on the right one card for the chosen alloy (symbol, name, line,
@@ -126,7 +127,7 @@ export default function Products() {
                 >
                   <span className="pdx-dot" aria-hidden="true" />
                   <span className="pdx-tab-card">
-                    <img className="pdx-thumb" src={it.image} alt="" loading="lazy" style={{ objectPosition: it.focus }} />
+                    <Img className="pdx-thumb" src={it.image} alt="" loading="lazy" sizes="120px" style={{ objectPosition: it.focus }} />
                     <span className="pdx-tab-text">
                       <span className="pdx-tab-sym">{symbolOf(it.name)}</span>
                       <span className="pdx-tab-full">{it.full}</span>
@@ -177,7 +178,7 @@ export default function Products() {
               <AnimatePresence initial={false}>
                 <motion.img
                   key={item.image}
-                  src={item.image}
+                  {...rsp(item.image, '(max-width: 899px) 100vw, 45vw')}
                   alt={item.alt}
                   style={{ objectPosition: item.focus }}
                   initial={reduce ? false : { opacity: 0 }}

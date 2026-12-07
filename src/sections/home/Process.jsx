@@ -1,10 +1,11 @@
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m as motion, useInView, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import { PROCESS } from '../../data/home.js'
 import './Process.css'
+import { rsp } from '../../components/ui/Img.jsx'
 
 /* Our Process (home), redesigned 2026-12-02 (asked for: "change completely"): a
    capability explorer on a navy band. Left: the eight steps as a tab list (number,
@@ -172,7 +173,7 @@ export default function Process() {
               <AnimatePresence initial={false}>
                 <motion.img
                   key={s.image}
-                  src={s.image}
+                  {...rsp(s.image, '(max-width: 899px) 100vw, 50vw')}
                   alt={s.title}
                   loading="lazy"
                   className={s.whole ? 'is-whole' : ''}

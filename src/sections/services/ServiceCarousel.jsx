@@ -1,9 +1,10 @@
-import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { m as motion, useInView, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import './ServiceCarousel.css'
+import Img from '../../components/ui/Img.jsx'
 
 /* Services page: the nine services as a centre-focus carousel (from the user's
    "theme carousel" reference): the chosen card large in the middle, its neighbours
@@ -133,7 +134,7 @@ export default function ServiceCarousel({ services, photoOf, tagOf, label }) {
                     }
                   }}
                 >
-                  <img src={photoOf(s)} alt="" loading="lazy" draggable={false} />
+                  <Img src={photoOf(s)} alt="" loading="lazy" draggable={false} />
                   <span className="sv-tile-shade" aria-hidden="true" />
                   <span className="sv-tile-tag">{tagOf(s)}</span>
                   <span className="sv-tile-body">

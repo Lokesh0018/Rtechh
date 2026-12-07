@@ -1,10 +1,11 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m as motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, MapPin, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { projectPhoto } from '../../data/related.js'
 import ProjectsGrid from './ProjectsGrid.jsx'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import './ProjectsBoard.css'
+import Img from '../../components/ui/Img.jsx'
 
 /* Projects page register: the records in four groups, each a sliding row of photo
    cards like the Services page (ProjectRows.jsx). (Filtering by status, product or
@@ -78,7 +79,7 @@ export function ProjectPhotoCard({ p, delay = 0 }) {
           viewport={view}
           transition={{ duration: 1.5, ease: EASE, delay }}
         >
-          {photo.src ? <img src={photo.src} alt="" loading="lazy" decoding="async" /> : <span className="prj-plain" />}
+          {photo.src ? <Img src={photo.src} alt="" loading="lazy" decoding="async" /> : <span className="prj-plain" />}
         </motion.span>
       </motion.span>
       <span className="pjc-shade" aria-hidden="true" />
@@ -122,7 +123,7 @@ export function ProjectMiniCard({ p, delay = 0 }) {
       transition={{ duration: 0.55, ease: EASE, delay }}
     >
       <Link to={`/projects?project=${p.id}`} className="pjm">
-        {projectPhoto(p).src ? <img className="pjm-thumb" src={projectPhoto(p).src} alt="" loading="lazy" decoding="async" /> : <span className="pjm-thumb prj-plain" />}
+        {projectPhoto(p).src ? <Img className="pjm-thumb" src={projectPhoto(p).src} alt="" loading="lazy" decoding="async" sizes="120px" /> : <span className="pjm-thumb prj-plain" />}
         <span className="pjm-text">
           <span className="pjm-cap">{p.capacity}</span>
           <span className="pjm-client">{p.client}</span>

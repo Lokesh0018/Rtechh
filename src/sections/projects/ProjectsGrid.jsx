@@ -1,9 +1,10 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Gauge, MapPin } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { projectPhoto } from '../../data/related.js'
 import './ProjectsGrid.css'
+import Img from '../../components/ui/Img.jsx'
 
 /* Projects page: made like the client's example (asked for: an industrial
    portfolio page). The headings in a row on the left (no "All": asked for), in
@@ -121,7 +122,7 @@ export default function ProjectsGrid({ projects }) {
                 >
                   <Link to={openLink(p.id)} state={{ fromCard: true }} preventScrollReset className="pjg-card" aria-haspopup="dialog">
                     <span className="pjg-photo">
-                      {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <span className="prj-plain" aria-hidden="true" />}
+                      {src ? <Img src={src} alt="" loading="lazy" decoding="async" /> : <span className="prj-plain" aria-hidden="true" />}
                       {p.product && <span className="pjg-tag">{p.product}</span>}
                     </span>
                     <span className="pjg-body">

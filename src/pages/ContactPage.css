@@ -341,7 +341,8 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: url('/images/engineering/furnace-structure-twin-hd.webp') center 70% / cover no-repeat;
+  /* a 480 px copy (66 KB): it is only a faint texture (audit H2; was the 538 KB original) */
+  background: url('/images/_r/engineering/furnace-structure-twin-hd-480.webp') center 70% / cover no-repeat;
   opacity: 0.16;
   mix-blend-mode: luminosity;
   mask-image: linear-gradient(180deg, transparent 30%, #000 100%);
@@ -907,6 +908,61 @@
   border: 0;
   filter: saturate(0.85);
 }
+.ctn-map-stand {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 16px;
+  padding-left: min(420px, 40%);
+  background:
+    radial-gradient(circle at 62% 48%, rgba(240, 122, 26, 0.14) 0, rgba(240, 122, 26, 0) 22%),
+    linear-gradient(rgba(10, 55, 86, 0.06) 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(90deg, rgba(10, 55, 86, 0.06) 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(160deg, #eef3f7 0%, #e3ebf2 100%);
+}
+.ctn-map-pin {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #d4610d 0%, #b9500a 100%);
+  border-radius: 50% 50% 50% 6px;
+  transform: rotate(-45deg);
+  box-shadow: 0 16px 30px -14px rgba(185, 80, 10, 0.9);
+}
+.ctn-map-pin svg {
+  transform: rotate(45deg);
+}
+.ctn-map-load {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  font-family: var(--font);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0a2540;
+  background: #ffffff;
+  border: 1px solid rgba(10, 55, 86, 0.15);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 12px 24px -16px rgba(10, 37, 64, 0.6);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.ctn-map-load:hover {
+  color: #ffffff;
+  background: #0a2540;
+}
+.ctn-map-load:focus-visible {
+  outline: 2px solid #f07a1a;
+  outline-offset: 3px;
+}
 .ctn-office {
   position: absolute;
   top: 50%;
@@ -1021,9 +1077,13 @@
     display: flex;
     flex-direction: column;
   }
-  .ctn-map iframe {
+  .ctn-map iframe,
+  .ctn-map-stand {
     position: relative;
     height: 320px;
+  }
+  .ctn-map-stand {
+    padding-left: 0;
   }
   .ctn-office {
     position: relative;
@@ -1102,7 +1162,8 @@
     padding: 0 13px;
     font-size: 0.82rem;
   }
-  .ctn-map iframe {
+  .ctn-map iframe,
+  .ctn-map-stand {
     height: 260px;
   }
   .ctn-office {

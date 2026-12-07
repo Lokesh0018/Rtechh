@@ -1,9 +1,10 @@
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m as motion, useInView, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import { ABOUT } from '../../data/home.js'
 import './About.css'
+import { rsp } from '../../components/ui/Img.jsx'
 
 /* About (home): a big photo in a plain rounded frame on the left, and beside it
    the "Who We Are" heading, an orange label, rounded chips naming the
@@ -51,7 +52,12 @@ export default function About() {
     if (!inView) return
     photos.forEach((ph) => {
       const im = new Image()
-      im.src = ph.src
+      const r = rsp(ph.src, '(max-width: 899px) 100vw, 45vw')
+      if (r.srcSet) {
+        im.sizes = r.sizes
+        im.srcset = r.srcSet
+      }
+      im.src = r.src
     })
   }, [inView]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -72,7 +78,7 @@ export default function About() {
             <motion.img
               key={p.src}
               className="abx-photo"
-              src={p.src}
+              {...rsp(p.src, '(max-width: 899px) 100vw, 45vw')}
               alt={p.alt}
               loading="lazy"
               style={{ objectPosition: p.focus || '50% 50%' }}

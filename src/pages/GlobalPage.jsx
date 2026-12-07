@@ -28,7 +28,7 @@ export default function GlobalPage() {
         accent="Presence"
         intro={`Ferro alloy and furnace projects for clients in ${LOCATIONS.length} countries, delivered from our base in Visakhapatnam, India.`}
         // 2200 px for laptops (145 KB); phones only show the plain marble on the left,
-        // so they get that part alone (31 KB). Full-size master: global-hero-clean.webp
+        // so they get that part alone (31 KB). Full-size master: archive/images/global/global-hero-clean.webp
         image="/images/global/global-hero-wide.webp"
         imagePhone="/images/global/global-hero-phone.webp"
         imageAlt="R TECHH Prowess Private Limited — a world map on the head office wall"

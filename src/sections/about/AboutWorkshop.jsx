@@ -1,7 +1,8 @@
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m as motion, useInView, useReducedMotion } from 'framer-motion'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import './AboutWorkshop.css'
+import { rsp } from '../../components/ui/Img.jsx'
 
 /* About — workshop & fabrication capability, laid out like a showcase card: the
    category tabs as pills in a white rounded bar (the chosen one solid navy), then one
@@ -217,7 +218,7 @@ export default function AboutWorkshop({ workshop, image, imageAlt }) {
               <AnimatePresence initial={false}>
                 <motion.img
                   key={photo.src}
-                  src={photo.src}
+                  {...rsp(photo.src, '(max-width: 899px) 100vw, 50vw')}
                   alt={photo.alt}
                   loading="lazy"
                   // `whole` (a product photo on a white ground): the whole machine shows,

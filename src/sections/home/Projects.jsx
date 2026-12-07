@@ -1,10 +1,11 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m as motion, useReducedMotion } from 'framer-motion'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import { PROJECTS } from '../../data/home.js'
 import usePauseOffscreen from '../../hooks/usePauseOffscreen.js'
 import './Projects.css'
+import Img from '../../components/ui/Img.jsx'
 
 /* Featured projects (home): a light section with a centred heading and a row of tall
    photo cards that glides on its own in an endless loop (paused while the pointer is
@@ -23,7 +24,7 @@ function Card({ p, copy }) {
       >
         {/* the photo fills the same frame on every card, centred on its subject */}
         <span className="fpx-photo">
-          <img src={p.image} alt="" loading="lazy" style={{ objectPosition: p.focus || '50% 50%' }} />
+          <Img src={p.image} alt="" loading="lazy" style={{ objectPosition: p.focus || '50% 50%' }} />
         </span>
         {/* (the status name — ongoing / commissioned — was taken off the cards on request) */}
         <span className="fpx-panel">

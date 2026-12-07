@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { m as motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowDown, ChevronRight, Globe2 } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -7,6 +7,7 @@ import Counter from '../ui/Counter.jsx'
 import { EASE } from '../ui/Reveal.jsx'
 import SplitHeading from '../ui/SplitHeading.jsx'
 import './ProjectsHero.css'
+import { rsp } from '../ui/Img.jsx'
 
 /* Projects page header. The portfolio dial is drawn from the project records themselves:
    commissioned and ongoing shares of the total, and the countries worked in. */
@@ -56,7 +57,7 @@ export default function ProjectsHero({ eyebrow, title, intro, image, imageAlt, t
     <header ref={ref} className="pjh">
       <motion.div className="pjh-media" style={reduce ? undefined : { y: photoY }} aria-hidden="true">
         <motion.img
-          src={image}
+          {...rsp(image, '100vw')}
           alt=""
           initial={reduce ? false : { scale: 1.14, opacity: 0 }}
           animate={{ scale: 1.04, opacity: 1 }}

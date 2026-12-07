@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m as motion, useReducedMotion } from 'framer-motion'
+import { rsp } from './Img.jsx'
 
 export const EASE = [0.16, 1, 0.3, 1]
 
@@ -33,7 +34,7 @@ export function RevealImage({ src, alt, className = '', delay = 0, from = 'botto
       transition={{ duration: 1.2, ease: EASE, delay }}
     >
       <motion.img
-        src={src}
+        {...rsp(src, '(max-width: 899px) 100vw, 50vw')}
         alt={alt}
         loading={loading}
         initial={reduce ? false : { scale: 1.16 }}

@@ -21,12 +21,31 @@ export default function useLenis() {
     }
     window.addEventListener('scroll', onScroll, { passive: true, capture: true })
 
-    let raf = requestAnimationFrame(function loop(t) {
+    // The frame loop runs only while there is something to animate: it stops after
+    // about 20 quiet frames and wakes on wheel, touch, keys, pointer or a scrollTo()
+    // call (2026-12-05: before, it ran every frame for as long as the page was open).
+    let raf = 0
+    let quiet = 0
+    const loop = (t) => {
       lenis.raf(t)
-      raf = requestAnimationFrame(loop)
-    })
+      quiet = lenis.isScrolling ? 0 : quiet + 1
+      raf = quiet > 20 ? 0 : requestAnimationFrame(loop)
+    }
+    const wake = () => {
+      quiet = 0
+      if (!raf) raf = requestAnimationFrame(loop)
+    }
+    const scrollTo = lenis.scrollTo.bind(lenis)
+    lenis.scrollTo = (...args) => {
+      scrollTo(...args)
+      wake()
+    }
+    const WAKE = ['wheel', 'touchstart', 'keydown', 'pointerdown']
+    WAKE.forEach((e) => window.addEventListener(e, wake, { passive: true, capture: true }))
+    wake()
     return () => {
       cancelAnimationFrame(raf)
+      WAKE.forEach((e) => window.removeEventListener(e, wake, { capture: true }))
       window.removeEventListener('scroll', onScroll, { capture: true })
       lenis.destroy()
       instance = null

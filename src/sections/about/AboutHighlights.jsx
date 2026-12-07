@@ -1,9 +1,10 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m as motion, useReducedMotion } from 'framer-motion'
 import { Gauge, Globe2, Route, ShieldCheck, Sparkles } from 'lucide-react'
 import { useId } from 'react'
 import Counter from '../../components/ui/Counter.jsx'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import './AboutHighlights.css'
+import Img from '../../components/ui/Img.jsx'
 
 /* About — Key highlights (2026-12-03, redesigned): four cards on a light ground,
    each with a blue icon tile, a big figure (the MVA range and the country count
@@ -103,7 +104,7 @@ export default function AboutHighlights({ highlights }) {
               {flags && (
                 <span className="ahl-flags" aria-hidden="true">
                   {flags.map((p) =>
-                    FLAG[p] ? <img key={p} src={`/images/flags/${FLAG[p]}.svg`} alt="" title={p} loading="lazy" /> : null,
+                    FLAG[p] ? <Img key={p} src={`/images/flags/${FLAG[p]}.svg`} alt="" title={p} loading="lazy" /> : null,
                   )}
                 </span>
               )}

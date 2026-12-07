@@ -21,7 +21,11 @@
         var l = document.createElement('link')
         l.rel = 'preload'
         l.as = 'image'
-        l.href = '/images/home/epc-plant-hall-hd.jpg'
+        // the same choice the hero picture makes (components/ui/Img.jsx): resized WebP copies
+        var b = '/images/_r/home/epc-plant-hall-hd-'
+        l.href = b + '960.webp'
+        l.setAttribute('imagesrcset', b + '240.webp 240w, ' + b + '480.webp 480w, ' + b + '960.webp 960w, ' + b + '1448.webp 1448w')
+        l.setAttribute('imagesizes', '100vw')
         document.head.appendChild(l)
       }
     </script>

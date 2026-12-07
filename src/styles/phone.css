@@ -7,25 +7,12 @@
       less on a phone.
    ========================================================================== */
 @media (max-width: 639px) {
-  /* 1. readable small labels */
-  :root .fz-tag,
-  :root .fz-base-tag,
-  :root .fpx-status,
-  :root .ahx-stat dt,
   :root .apx-card-tag,
-  :root .svx-feature-tag,
-  :root .svx-thumb-tag,
-  :root .pj2-status-pill,
-  :root .sd-rp-status,
-  :root .pd2-nav-link em,
-  :root .gfx-tag,
-  :root .ct-card-label {
+:root .svx-feature-tag,
+:root .svx-thumb-tag,
+:root .gfx-tag,
+:root .ct-card-label {
     font-size: 0.6875rem;
-  }
-
-  /* 2. compact project cards */
-  :root .pjx-grid {
-    gap: 10px;
   }
   :root .prc {
     padding: 14px 16px 16px;
@@ -43,5 +30,21 @@
   }
   :root .prc-scope {
     padding-top: 9px;
+  }
+}
+
+/* Blur behind glass panels (backdrop-filter) re-blurs whatever is behind it on
+   every frame — the usual cause of jerky scrolling on mid-range phones. On phones
+   and tablets,
+and when the system asks for less transparency,
+it is switched off
+   everywhere except the fixed header and its menu (their tinted backgrounds keep
+   the panels readable). 2026-12-05,
+performance audit M1. */
+@media (max-width: 899px),
+(prefers-reduced-transparency: reduce) {
+  :where(*):not(.header, .header *) {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 }

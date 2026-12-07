@@ -1,9 +1,10 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m as motion, useReducedMotion } from 'framer-motion'
 import { Box, Maximize2 } from 'lucide-react'
 import { useState } from 'react'
 import Lightbox from '../../components/ui/Lightbox.jsx'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import './Design3D.css'
+import Img from '../../components/ui/Img.jsx'
 
 /* "Our 3D Design Work": R TECHH's own 3D CAD models (renders sent by the client,
    2026-11) as cards on white, all the same size (asked for: no empty space in the
@@ -33,7 +34,10 @@ export default function Design3D({ ids, title = 'Our 3D Design Work', text, cols
   const reduce = useReducedMotion()
   const [box, setBox] = useState(null)
   const items = ids.map((id) => RENDERS[id]).filter(Boolean)
-  const lightbox = items.map((r) => ({ src: r.src, alt: r.title, title: r.title, tag: '3D DESIGN', text: r.text }))
+  // the cards show 1200 px copies (-card.webp, about 60–120 KB); the full 4K render
+  // loads only when it is opened in the viewer
+  const card = (src) => src.replace('-4k.webp', '-card.webp')
+  const lightbox = items.map((r) => ({ src: r.src, thumb: card(r.src), alt: r.title, title: r.title, tag: '3D DESIGN', text: r.text }))
   // "Our 3D Design Work" → "Our 3D Design" + "Work" (in orange)
   const words = title.split(' ')
   const last = words.pop()
@@ -65,7 +69,7 @@ export default function Design3D({ ids, title = 'Our 3D Design Work', text, cols
             >
               <button type="button" className="d3d-card" onClick={() => setBox(i)} aria-label={`${r.title}: open the model large`}>
                 <span className="d3d-pic">
-                  <img src={r.src} alt="" loading="lazy" decoding="async" />
+                  <Img src={card(r.src)} alt="" loading="lazy" decoding="async" />
                   <span className="d3d-n" aria-hidden="true">
                     {String(i + 1).padStart(2, '0')}
                   </span>

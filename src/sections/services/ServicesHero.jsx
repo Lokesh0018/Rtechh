@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m as motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, CalendarDays, Globe2, Layers, PencilRuler } from 'lucide-react'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
@@ -7,6 +7,7 @@ import { EASE } from '../../components/ui/Reveal.jsx'
 import { getLenis } from '../../hooks/useLenis.js'
 import usePauseOffscreen from '../../hooks/usePauseOffscreen.js'
 import './ServicesHero.css'
+import Img, { srcSetOf } from '../../components/ui/Img.jsx'
 
 /* Services page header (2026-12-04): its own hero instead of the shared photo header,
    in the same family as the About hero. Navy ground with a faint blueprint grid; the
@@ -73,8 +74,8 @@ export default function ServicesHero({
         transition={{ duration: 1.4, ease: EASE }}
       >
         <picture>
-          {imagePhone && <source media="(max-width: 899px)" srcSet={imagePhone} />}
-          <img src={image} alt={imageAlt} style={{ objectPosition: focus, '--focus-phone': focusPhone || focus }} fetchPriority="high" />
+          {imagePhone && <source media="(max-width: 899px)" srcSet={srcSetOf(imagePhone) || imagePhone} sizes="100vw" />}
+          <Img src={image} alt={imageAlt} style={{ objectPosition: focus, '--focus-phone': focusPhone || focus }} fetchPriority="high" />
         </picture>
       </motion.div>
       <span className="svh-shade" aria-hidden="true" />
@@ -145,7 +146,7 @@ export default function ServicesHero({
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.45, ease: EASE, delay: 0.6 + i * 0.06 }}
                     >
-                      <img src={`/images/flags/${p.flag}.svg`} alt="" />
+                      <Img src={`/images/flags/${p.flag}.svg`} alt="" />
                     </motion.li>
                   ))}
                 </ul>

@@ -1,4 +1,4 @@
-import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { m as motion, useInView, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Building2, ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -7,6 +7,7 @@ import { EASE } from '../../components/ui/Reveal.jsx'
 import usePauseOffscreen from '../../hooks/usePauseOffscreen.js'
 import FootprintDots from './FootprintDots.jsx'
 import './GlobalFootprint.css'
+import Img from '../../components/ui/Img.jsx'
 
 /* Global page: where we work (2026-12-05, asked for: in place of the 3D Earth, a new
    design). A light section: a heading, then one card. Left: a dotted map of Europe,
@@ -170,7 +171,7 @@ export default function GlobalFootprint({ id, locations }) {
                   className={`gfp-tab${active === i ? ' is-on' : ''}`}
                   onClick={() => pick(i)}
                 >
-                  <img src={flagOf(l.country)} alt="" loading="lazy" decoding="async" />
+                  <Img src={flagOf(l.country)} alt="" loading="lazy" decoding="async" />
                   {short(l.country)}
                 </button>
               ))}
@@ -188,7 +189,7 @@ export default function GlobalFootprint({ id, locations }) {
                 <div key={l.country} className={`gfp-panel-in${active === i ? ' is-on' : ''}`} aria-hidden={active !== i} inert={active !== i ? true : undefined}>
                   <div className="gfp-country">
                     <span className="gfp-flag">
-                      <img src={flagOf(l.country)} alt="" loading="lazy" decoding="async" />
+                      <Img src={flagOf(l.country)} alt="" loading="lazy" decoding="async" />
                     </span>
                     <div>
                       <p className="gfp-region">

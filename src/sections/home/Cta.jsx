@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Reveal } from '../../components/ui/Reveal.jsx'
 import { CTA, FOOTER, METRICS } from '../../data/home.js'
 import './Cta.css'
+import Img from '../../components/ui/Img.jsx'
 
 /* Closing call to action (home), redesigned 2026-12-02: a floating navy card on the
    light page, in the same navy / blue / orange as the top bar and the metrics band.
@@ -83,7 +84,7 @@ export default function Cta() {
           </div>
 
           <Reveal delay={0.1} className="cta2-media">
-            <img src={CTA.image} alt="R TECHH structural steel erection on site, with a mobile crane" loading="lazy" />
+            <Img src={CTA.image} alt="R TECHH structural steel erection on site, with a mobile crane" loading="lazy" />
             <div className="cta2-media-shade" aria-hidden="true" />
             {STATS.map((s) => (
               <div key={s.caption} className={`cta2-stat ${s.pos}`}>

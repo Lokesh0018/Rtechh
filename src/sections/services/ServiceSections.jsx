@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m as motion, useInView, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, Check, MapPin } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -7,6 +7,7 @@ import { EASE, Label } from '../../components/ui/Reveal.jsx'
 import SplitHeading from '../../components/ui/SplitHeading.jsx'
 import './ServiceSections.css'
 import './ServiceSimple.css'
+import Img, { rsp } from '../../components/ui/Img.jsx'
 
 /* Service page sections (shared by all service pages). Every word, figure and photo
    comes from the service's own data; these components only present it. */
@@ -54,7 +55,7 @@ export function ServiceDeliver({ s }) {
           </div>
           {photo && (
             <motion.figure className="sds-photo" {...rise(reduce, 0.12)}>
-              <img src={photo.src} alt={photo.alt} loading="lazy" style={photo.focus ? { objectPosition: photo.focus } : undefined} />
+              <Img src={photo.src} alt={photo.alt} loading="lazy" style={photo.focus ? { objectPosition: photo.focus } : undefined} />
             </motion.figure>
           )}
         </div>
@@ -224,7 +225,7 @@ export function ServiceShowcase({ gallery, onOpen, lightboxOpen }) {
               <AnimatePresence initial={false} mode="popLayout">
                 <motion.img
                   key={ph.src + i}
-                  src={ph.src}
+                  {...rsp(ph.src, '(max-width: 899px) 100vw, 55vw')}
                   alt={ph.alt}
                   className="svx-feature-img"
                   initial={reduce ? false : { opacity: 0 }}
@@ -259,7 +260,7 @@ export function ServiceShowcase({ gallery, onOpen, lightboxOpen }) {
                   aria-label={`Show ${t.title}`}
                   aria-current={k === i ? 'true' : undefined}
                 >
-                  <img src={t.src} alt="" loading="lazy" />
+                  <Img src={t.src} alt="" loading="lazy" />
                   <span className="svx-thumb-text">
                     <span className="svx-thumb-tag">{t.tag}</span>
                     <span className="svx-thumb-title">{t.title}</span>
@@ -358,7 +359,7 @@ export function ServiceMore({ slug }) {
                   {img && (
                     <span className="svx-more-media">
                       <motion.img
-                        src={img}
+                        {...rsp(img, '(max-width: 599px) 100vw, (max-width: 1100px) 50vw, 33vw')}
                         alt=""
                         loading="lazy"
                         initial={reduce ? false : { clipPath: 'inset(0% 0% 100% 0%)' }}

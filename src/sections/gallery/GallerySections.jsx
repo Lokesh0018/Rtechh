@@ -1,4 +1,4 @@
-import { AnimatePresence, animate, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useTransform } from 'framer-motion'
+import { AnimatePresence, animate, m as motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion, useTransform } from 'framer-motion'
 import { ArrowDown, Expand, Play } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import Counter from '../../components/ui/Counter.jsx'
@@ -6,6 +6,7 @@ import { scrollToId } from '../../components/shared/ProjectsHero.jsx'
 import { EASE, Label, Reveal } from '../../components/ui/Reveal.jsx'
 import SplitHeading from '../../components/ui/SplitHeading.jsx'
 import './GallerySections.css'
+import Img, { rsp } from '../../components/ui/Img.jsx'
 
 /* Gallery page sections. Every photograph and caption comes from the gallery data. */
 
@@ -47,7 +48,7 @@ function HeroMosaic({ photos, captions, reduce }) {
             <AnimatePresence initial={false}>
               <motion.img
                 key={src}
-                src={src}
+                {...rsp(src, '(max-width: 899px) 50vw, 25vw')}
                 alt=""
                 className="gfx-mimg"
                 draggable="false"
@@ -261,13 +262,13 @@ export function GalleryFeatured({ title, text, items, extra = [], onOpen }) {
               const it = slotPhoto(s)
               return (
                 <div key={s} className="gfx-face" style={{ transform: `rotateY(${90 * s}deg) translateZ(calc(var(--s) / 2))` }}>
-                  <img src={it.src} alt="" draggable="false" />
+                  <Img src={it.src} alt="" draggable="false" />
                 </div>
               )
             })}
             {caps.map((it, i) => (
               <div key={it.src} className="gfx-face" style={{ transform: `rotateX(${i ? -90 : 90}deg) translateZ(calc(var(--s) / 2))` }}>
-                <img src={it.src} alt="" loading="lazy" draggable="false" />
+                <Img src={it.src} alt="" loading="lazy" draggable="false" />
               </div>
             ))}
           </motion.div>
@@ -355,7 +356,7 @@ export function GalleryPortfolio({ title, text, filters, items, onOpen }) {
                         aria-hidden={copy || undefined}
                         aria-label={copy ? undefined : `${it.title}: open photo`}
                       >
-                        <img src={it.src} alt={copy ? '' : it.title} loading="lazy" draggable="false" />
+                        <Img src={it.src} alt={copy ? '' : it.title} loading="lazy" draggable="false" />
                         <span className="gfx-card2-cap">
                           <span className="gfx-tag">{it.tag}</span>
                           <span className="gfx-tile-title">{it.title}</span>

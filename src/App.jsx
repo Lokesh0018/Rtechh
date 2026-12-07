@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { domAnimation, LazyMotion, m as motion, useReducedMotion } from 'framer-motion'
 import { Suspense, lazy, useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import Footer from './components/layout/Footer.jsx'
@@ -8,7 +8,7 @@ import useLenis, { getLenis } from './hooks/useLenis.js'
 import Home from './pages/Home.jsx'
 
 // Inner pages are code-split: the home page no longer downloads their code
-// (or GSAP, which only About and Engineering use) before it can show.
+// before it can show.
 const AboutPage = lazy(() => import('./pages/AboutPage.jsx'))
 const ContactPage = lazy(() => import('./pages/ContactPage.jsx'))
 const EngineeringPage = lazy(() => import('./pages/EngineeringPage.jsx'))
@@ -46,7 +46,9 @@ export default function App() {
   const location = useLocation()
   const reduce = useReducedMotion()
   return (
-    <>
+    // animations: the light motion components (m) with only the features the site
+    // uses (no layout / drag), loaded once here — about 25 KB less to download
+    <LazyMotion features={domAnimation}>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -83,6 +85,6 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppButton />
-    </>
+    </LazyMotion>
   )
 }

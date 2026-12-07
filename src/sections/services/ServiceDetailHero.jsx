@@ -1,9 +1,10 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m as motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ChevronRight, Home, LayoutGrid } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { StatValue } from '../../components/shared/ServiceHero.jsx'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import './ServiceDetailHero.css'
+import Img from '../../components/ui/Img.jsx'
 
 /* Individual service page header (2026-12-04), asked for: two photographs in the
    header. Navy ground with a faint blueprint grid, in the same family as the About
@@ -112,7 +113,7 @@ export default function ServiceDetailHero({
             animate={{ opacity: 1, x: 0, scale: 1 }}
             transition={{ duration: 1, ease: EASE, delay: 0.15 }}
           >
-            <img src={main.src} alt={main.alt} style={{ objectPosition: main.focus || '50% 50%' }} fetchPriority="high" />
+            <Img src={main.src} alt={main.alt} style={{ objectPosition: main.focus || '50% 50%' }} fetchPriority="high" />
             {main.label && <figcaption>{main.label}</figcaption>}
           </motion.figure>
           {second && (
@@ -122,7 +123,7 @@ export default function ServiceDetailHero({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.9, ease: EASE, delay: 0.45 }}
             >
-              <img src={second.src} alt={second.alt} style={{ objectPosition: second.focus || '50% 50%' }} />
+              <Img src={second.src} alt={second.alt} style={{ objectPosition: second.focus || '50% 50%' }} sizes="(max-width: 899px) 50vw, 30vw" />
               {second.label && <figcaption>{second.label}</figcaption>}
             </motion.figure>
           )}

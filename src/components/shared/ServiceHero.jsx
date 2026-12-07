@@ -1,10 +1,11 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { m as motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, ChevronRight } from 'lucide-react'
 import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import Counter from '../ui/Counter.jsx'
 import { EASE } from '../ui/Reveal.jsx'
 import './ServiceHero.css'
+import { rsp } from '../ui/Img.jsx'
 
 const places = (s) => (s.split('.')[1] || '').length
 const COUNT = { duration: 1.6, repeat: true, margin: '0px 0px -5% 0px' }
@@ -64,7 +65,7 @@ export default function ServiceHero({ eyebrow, title, intro, image, imageAlt, cr
       >
         <motion.img
           className="shx-photo"
-          src={image}
+          {...rsp(image, '100vw')}
           alt={imageAlt}
           style={{ objectPosition: focus }}
           initial={reduce ? false : { scale: 1.08 }}

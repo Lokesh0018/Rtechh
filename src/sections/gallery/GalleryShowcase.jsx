@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m as motion, useInView, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowRight, ChevronDown, Expand, Images, Sparkles, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import usePauseOffscreen from '../../hooks/usePauseOffscreen.js'
@@ -7,6 +7,7 @@ import Lightbox from '../../components/ui/Lightbox.jsx'
 import { getLenis } from '../../hooks/useLenis.js'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import './GalleryShowcase.css'
+import Img, { rsp } from '../../components/ui/Img.jsx'
 
 /* Gallery page (2026-12-04, redesigned completely). The header (asked for: dark
    blue): navy with a faint blueprint grid — pill label, the title with its last word
@@ -197,7 +198,7 @@ export default function GalleryShowcase({ page }) {
                 <li key={c.id}>
                   <a href="#gallery-photos" className="gsh-cat" onClick={goCategory(c.id)}>
                     <span className="gsh-cat-ph" aria-hidden="true">
-                      {c.photo && <img src={c.photo.src} alt="" loading="lazy" />}
+                      {c.photo && <Img src={c.photo.src} alt="" loading="lazy" sizes="64px" />}
                     </span>
                     <span className="gsh-cat-name">{sentence(c.label)}</span>
                     <span className="gsh-cat-n">{c.n}</span>
@@ -231,7 +232,7 @@ export default function GalleryShowcase({ page }) {
                   <AnimatePresence initial={false}>
                     <motion.img
                       key={it.src}
-                      src={it.src}
+                      {...rsp(it.src, '(max-width: 899px) 50vw, 22vw')}
                       alt=""
                       fetchPriority={k === 0 ? 'high' : undefined}
                       initial={{ opacity: 0, scale: 1.08 }}
@@ -256,7 +257,7 @@ export default function GalleryShowcase({ page }) {
             {[...items, ...items].map((it, k) => (
               <li key={k} aria-hidden={k >= items.length || undefined}>
                 <button type="button" onClick={() => openFromAll(it)} tabIndex={k >= items.length ? -1 : undefined} aria-label={`${it.title}: open photo`}>
-                  <img src={it.src} alt="" loading="lazy" decoding="async" />
+                  <Img src={it.src} alt="" loading="lazy" decoding="async" sizes="120px" />
                 </button>
               </li>
             ))}
@@ -320,7 +321,7 @@ export default function GalleryShowcase({ page }) {
                   transition={{ duration: 0.55, ease: EASE, delay: (i % 4) * 0.06 }}
                 >
                   <button type="button" className="gsg-card" onClick={() => setBox(i)} aria-label={`${it.title}: open photo`}>
-                    <img src={it.src} alt={it.alt || it.title} loading="lazy" decoding="async" />
+                    <Img src={it.src} alt={it.alt || it.title} loading="lazy" decoding="async" />
                     <span className="gsg-shade" aria-hidden="true" />
                     <span className="gsg-expand" aria-hidden="true">
                       <Expand size={16} />

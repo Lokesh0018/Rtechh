@@ -1,4 +1,4 @@
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from 'framer-motion'
+import { m as motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import { Building2, ChartColumnIncreasing, FileText, Globe, Handshake, Layers, Settings } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { EASE } from '../../components/ui/Reveal.jsx'

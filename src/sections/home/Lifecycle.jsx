@@ -1,7 +1,8 @@
-import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { m as motion, useInView, useReducedMotion } from 'framer-motion'
 import { useRef } from 'react'
 import { LIFECYCLE } from '../../data/home.js'
 import './Lifecycle.css'
+import Img from '../../components/ui/Img.jsx'
 
 /* Execution lifecycle (home), redesigned 2026-12-02: the five stages as one
    connected timeline. A track runs across the section with a numbered node per
@@ -78,7 +79,7 @@ export default function Lifecycle() {
               </span>
               <motion.article className="lcx-card" {...rise(0.08 * i)}>
                 <div className="lcx-media">
-                  <img src={PHOTOS[i].src} alt={PHOTOS[i].alt} loading="lazy" decoding="async" style={{ objectPosition: PHOTOS[i].focus }} />
+                  <Img src={PHOTOS[i].src} alt={PHOTOS[i].alt} loading="lazy" decoding="async" style={{ objectPosition: PHOTOS[i].focus }} />
                   <span className="lcx-chip">Stage {pad(i + 1)}</span>
                 </div>
                 <div className="lcx-copy">

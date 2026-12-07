@@ -1,5 +1,5 @@
-﻿import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Building2, CheckCircle2, ChevronDown, ClipboardList, Headset, Mail, MapPin, MessageCircle, Navigation, Phone, PhoneCall, Send, User, Users } from 'lucide-react'
+﻿import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion'
+import { ArrowUpRight, Building2, CheckCircle2, ChevronDown, ClipboardList, Headset, Mail, Map as MapIcon, MapPin, MessageCircle, Navigation, Phone, PhoneCall, Send, User, Users } from 'lucide-react'
 import { useState } from 'react'
 import { EASE } from '../components/ui/Reveal.jsx'
 import { CONTACT_PAGE as C } from '../data/pages.js'
@@ -131,6 +131,7 @@ export default function ContactPage() {
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(null)
   const [open, setOpen] = useState(0) // the FAQ answer shown
+  const [mapOn, setMapOn] = useState(false) // the Google map, loaded on request
   const on = (k) => (e) => setV((x) => ({ ...x, [k]: e.target.value }))
 
   const submit = (e) => {
@@ -431,7 +432,21 @@ export default function ContactPage() {
       <section className="ctn-visit" aria-labelledby="ctn-visit-title">
         <div className="frame">
           <motion.div className="ctn-map" {...rise(reduce)}>
-            <iframe title="R TECHH head office on the map" src={C.map.embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            {/* the Google map loads only when asked for (it is 0.5–1 MB of Google's
+                code and tiles); until then a light stand-in with the button */}
+            {mapOn ? (
+              <iframe title="R TECHH head office on the map" src={C.map.embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            ) : (
+              <div className="ctn-map-stand">
+                <span className="ctn-map-pin" aria-hidden="true">
+                  <MapPin size={26} />
+                </span>
+                <button type="button" className="ctn-map-load" onClick={() => setMapOn(true)}>
+                  <MapIcon size={17} aria-hidden="true" />
+                  Show map
+                </button>
+              </div>
+            )}
             <div className="ctn-office">
               <span className="ctn-office-ico" aria-hidden="true">
                 <MapPin size={20} />
