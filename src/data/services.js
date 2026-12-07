@@ -444,7 +444,7 @@ export const SERVICES = [
     "cardTitle": "Heavy Equipment Fabrication/Supply — Vizag",
     "category": "EQUIPMENT SUPPLY",
     "summary": "Precision manufacturing and supply of heavy process equipment, electrode systems, and SAF auxiliaries from our Visakhapatnam facility.",
-    "cardImage": "/images/industry/workshop-plate-rolling-cnc.jpg",
+    "cardImage": "/images/industry/workshop-plate-rolling-cnc.webp",
     "tag": "EQUIPMENT MANUFACTURING",
     "title": "Heavy Equipment Fabrication & Supply (Vizag)",
     "intro": "Customized manufacturing and supply of heavy machinery, furnace shells, hydraulic electrode columns, and industrial equipment from our Visakhapatnam facility.",
@@ -470,7 +470,7 @@ export const SERVICES = [
     ],
     "whatTitle": "Heavy Industrial Equipment Manufacturing",
     "deliverPhoto": {
-      "src": "/images/industry/workshop-plate-rolling-cnc.jpg",
+      "src": "/images/industry/workshop-plate-rolling-cnc.webp",
       "alt": "Heavy welded furnace plate assembly being fabricated in the Visakhapatnam workshop"
     },
     "body": [
@@ -597,7 +597,7 @@ export const SERVICES = [
           "desc": ""
         },
         {
-          "src": "/images/industry/workshop-plate-rolling-cnc.jpg",
+          "src": "/images/industry/workshop-plate-rolling-cnc.webp",
           "alt": "Furnace Plate Fabrication",
           "tag": "FURNACE PLATE",
           "title": "Furnace Plate Fabrication",
@@ -1947,7 +1947,7 @@ export const CAPABILITIES = [
     "summary": "Rigorous inspection of bought-out components, shop fabrication, electrode column assembly, and site quality control.",
     "description": "Rigorous inspection of bought-out components, shop fabrication quality, electrode column assembly verification, ultrasonic weld testing, and comprehensive site quality control protocols.",
     "images": [
-      "/images/industry/workshop-plate-rolling-cnc.jpg",
+      "/images/industry/workshop-plate-rolling-cnc.webp",
       "/images/ferro-alloy/plate-rolling-furnace-shell-hd.webp"
     ]
   },

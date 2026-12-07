@@ -1,10 +1,7 @@
 import { AnimatePresence, m as motion, useInView, useReducedMotion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, Check, MapPin } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { relatedProjects, relatedServices } from '../../data/related.js'
-import { EASE, Label } from '../../components/ui/Reveal.jsx'
-import SplitHeading from '../../components/ui/SplitHeading.jsx'
+import { EASE } from '../../components/ui/Reveal.jsx'
 import './ServiceSections.css'
 import './ServiceSimple.css'
 import Img, { rsp } from '../../components/ui/Img.jsx'
@@ -284,105 +281,3 @@ export function ServiceShowcase({ gallery, onOpen, lightboxOpen }) {
   )
 }
 
-/* ======================================================= RELATED PROJECTS */
-export function ServiceRelated({ slug }) {
-  const reduce = useReducedMotion()
-  const list = relatedProjects(slug)
-  if (!list.length) return null
-  return (
-    <section className="sdr" aria-labelledby={`rel-${slug}`}>
-      <div className="frame">
-        <div className="sdr-head">
-          <div>
-            <motion.p className="sds-eyebrow" {...rise(reduce)}>
-              PROJECT EXPERIENCE
-            </motion.p>
-            <motion.h2 id={`rel-${slug}`} className="sds-title" {...rise(reduce, 0.05)}>
-              Related <span className="sdr-blue">Projects</span>
-            </motion.h2>
-          </div>
-          <Link to="/projects" className="sdr-all">
-            View all projects <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-
-        {/* plain cards: status and alloy, capacity, client, place and scope */}
-        <ul className="sdr-grid">
-          {list.map((p, i) => (
-            <motion.li key={p.id} {...rise(reduce, (i % 3) * 0.06)}>
-              <Link to={`/projects?project=${p.id}`} className="sdr-card">
-                <span className="sdr-top">
-                  <span className="sdr-status">{p.status}</span>
-                  {p.product && <span className="sdr-alloy">{p.product}</span>}
-                </span>
-                <span className="sdr-cap">{p.capacity}</span>
-                <span className="sdr-client">{p.client}</span>
-                <span className="sdr-place">
-                  <MapPin size={13} aria-hidden="true" />
-                  {p.location}
-                </span>
-                <span className="sdr-scope">{p.scope}</span>
-              </Link>
-            </motion.li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
-
-/* ======================================================= RELATED SERVICES */
-/* Photo cards for the neighbouring services; the photo opens like a shutter. */
-export function ServiceMore({ slug }) {
-  const reduce = useReducedMotion()
-  const list = relatedServices(slug)
-  return (
-    <section className="svx-more" aria-labelledby={`more-${slug}`}>
-      <div className="frame">
-        <div className="svx-more-head">
-          <div>
-            <Label>EXPLORE MORE</Label>
-            <div id={`more-${slug}`}>
-              <SplitHeading text="Related Services" className="svx-h2" accentLast={1} />
-            </div>
-          </div>
-          <Link to="/services" className="svx-more-all">
-            ALL SERVICES <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-        <ul className="svx-more-grid">
-          {list.map((m, i) => {
-            const img = m.cardImage || m.images?.[0]
-            return (
-              <motion.li key={m.slug} {...rise(reduce, i * 0.08)}>
-                <Link to={`/services/${m.slug}`} className="svx-more-card">
-                  {img && (
-                    <span className="svx-more-media">
-                      <motion.img
-                        {...rsp(img, '(max-width: 599px) 100vw, (max-width: 1100px) 50vw, 33vw')}
-                        alt=""
-                        loading="lazy"
-                        initial={reduce ? false : { clipPath: 'inset(0% 0% 100% 0%)' }}
-                        whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, ease: EASE, delay: 0.1 + i * 0.1 }}
-                      />
-                    </span>
-                  )}
-                  <span className="svx-more-body">
-                    <span className="svx-more-cat">{m.category.toUpperCase()}</span>
-                    <span className="svx-more-title">{m.cardTitle || m.title}</span>
-                    <span className="svx-more-text">{m.summary}</span>
-                    <span className="svx-more-go">
-                      VIEW DETAILS <ArrowUpRight size={15} aria-hidden="true" />
-                    </span>
-                  </span>
-                </Link>
-              </motion.li>
-            )
-          })}
-        </ul>
-      </div>
-    </section>
-  )
-}

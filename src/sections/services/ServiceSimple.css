@@ -13,8 +13,10 @@
   gap: clamp(24px, 4vw, 60px);
   align-items: center;
 }
-/* laptops: text and photo take equal halves with a small gap, and the photo is
-   as tall as the text beside it, so there's no empty space between them */
+/* laptops: text and photo take equal halves with a small gap,
+and the photo is
+   as tall as the text beside it,
+so there's no empty space between them */
 @media (min-width: 960px) {
   .sds-top {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -162,7 +164,9 @@
 }
 
 /* --------------------------------------------------------------- process */
-/* centred heading, a thin line across with numbered circles, text under each */
+/* centred heading,
+a thin line across with numbered circles,
+text under each */
 .sdp {
   padding-block: clamp(44px, 5vw, 76px);
   text-align: center;
@@ -205,7 +209,8 @@
   padding: 0;
   list-style: none;
 }
-/* the thin line through the middle of the circles, from the first to the last */
+/* the thin line through the middle of the circles,
+from the first to the last */
 .sdp-line {
   position: absolute;
   top: 22px;
@@ -254,7 +259,8 @@
   line-height: 1.55;
   color: #5b6573;
 }
-/* phones and small tablets: a vertical list, line down the left */
+/* phones and small tablets: a vertical list,
+line down the left */
 @media (max-width: 759px) {
   .sdp-steps {
     grid-template-columns: minmax(0, 1fr);
@@ -288,7 +294,9 @@
   }
 }
 /* phones (asked for: professional, no long text on mobile): a compact numbered list
-   — smaller circles, the step names only, left-aligned heading */
+   — smaller circles,
+the step names only,
+left-aligned heading */
 @media (max-width: 599px) {
   .sdp {
     padding-block: 34px;
@@ -339,8 +347,11 @@
 }
 
 /* ------------------------------------------------- photo showcase (simple) */
-/* same layout as before (big photo + list), plainer look: rounded corners, blue
-   instead of orange, light list cards */
+/* same layout as before (big photo + list),
+plainer look: rounded corners,
+blue
+   instead of orange,
+light list cards */
 .svx-show.is-simple {
   padding-block: clamp(32px, 3.6vw, 52px);
   background: #eef1f4;
@@ -349,7 +360,8 @@
   margin-top: clamp(16px, 2vw, 24px);
 }
 /* laptops and up: no fixed height; the row is as tall as the list of six cards
-   and the big photo fills the same height, so nothing scrolls */
+   and the big photo fills the same height,
+so nothing scrolls */
 @media (min-width: 1000px) {
   .is-simple .svx-show-grid {
     height: auto;
@@ -429,8 +441,10 @@
     background: #0f2a44;
   }
 }
-/* phones (asked for: professional on mobile): under the big photo, the others as a
-   neat grid of small pictures, three a row (no half-cut row of cards with words) */
+/* phones (asked for: professional on mobile): under the big photo,
+the others as a
+   neat grid of small pictures,
+three a row (no half-cut row of cards with words) */
 @media (max-width: 599px) {
   .is-simple .svx-thumbs {
     grid-auto-flow: row;
@@ -465,146 +479,19 @@
 }
 
 /* ------------------------------------------------------ related projects */
-/* white section, plain white cards with a thin border; no grid, no glow, no tilt */
-.sdr {
+/* white section,
+plain white cards with a thin border; no grid,
+no glow {
   padding-block: clamp(40px, 4.6vw, 68px);
   background: #ffffff;
 }
-.sdr-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 14px 24px;
-}
-.sdr-blue {
-  color: #1082cc;
-}
-.sdr-all {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  font-family: var(--font);
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: #0b2a4a;
-  text-decoration: none;
-  background: #eef1f4;
-  border-radius: 999px;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
-}
-.sdr-all:hover,
-.sdr-all:focus-visible {
-  color: #ffffff;
-  background: #1082cc;
-}
-.sdr-grid {
-  display: grid;
-  gap: 14px;
-  margin: clamp(22px, 2.6vw, 32px) 0 0;
-  padding: 0;
-  list-style: none;
-}
-@media (min-width: 640px) {
-  .sdr-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1000px) {
-  .sdr-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-.sdr-grid > li {
-  display: flex;
-}
-.sdr-card {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 18px 20px 20px;
-  text-decoration: none;
-  background: #ffffff;
-  border: 1px solid rgba(11, 42, 74, 0.12);
-  border-radius: 14px;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-.sdr-card:hover,
-.sdr-card:focus-visible {
-  border-color: #1082cc;
-  box-shadow: 0 16px 30px -22px rgba(11, 42, 74, 0.5);
-}
-.sdr-card:focus-visible {
-  outline: 2px solid #1082cc;
-  outline-offset: 2px;
-}
-.sdr-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.sdr-status {
-  font-family: var(--font);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #0b6fb8;
-}
-.sdr-alloy {
-  padding: 3px 10px;
-  font-family: var(--font);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #0b3a66;
-  background: #eef5fb;
-  border-radius: 999px;
-}
-.sdr-cap {
-  margin-top: 12px;
-  font-family: var(--font-head);
-  font-size: clamp(1.45rem, 2.1vw, 1.8rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: #0f2a44;
-}
-.sdr-client {
-  margin-top: 8px;
-  font-family: var(--font-head);
-  font-size: 0.9375rem;
-  font-weight: 700;
-  line-height: 1.35;
-  color: #0f2a44;
-}
-.sdr-place {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 4px 0 14px;
-  font-family: var(--font);
-  font-size: 0.8125rem;
-  color: #6b7785;
-}
-.sdr-scope {
-  margin-top: auto;
-  padding-top: 12px;
-  font-family: var(--font);
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: #4a5563;
-  border-top: 1px solid rgba(11, 42, 74, 0.1);
-}
 
 /* ------------------------------------------------------- feature cards */
-/* section backgrounds take turns, white and silver (logo colours), so the page
-   isn't all blue: hero, deliver white · features silver · process white ·
+/* section backgrounds take turns,
+white and silver (logo colours),
+so the page
+   isn't all blue: hero,
+deliver white · features silver · process white ·
    photos silver · related projects white */
 .sdf {
   padding-block: clamp(36px, 4.2vw, 60px);
@@ -652,8 +539,11 @@
 
 /* ---------------------------------------------------------------------------
    Phones (asked for: professional, no long text on mobile): the opening line of
-   "what we deliver" only, the deliverables as a neat list with thin lines, smaller
-   standard tags, and the feature cards two a row with just their names
+   "what we deliver" only,
+the deliverables as a neat list with thin lines,
+smaller
+   standard tags,
+and the feature cards two a row with just their names
    --------------------------------------------------------------------------- */
 @media (max-width: 639px) {
   .sds {

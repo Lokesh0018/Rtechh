@@ -28,28 +28,6 @@ export const ALLOYS = [
   { id: 'other', label: 'OTHER', test: (p) => !/FeCr|SiMn|FeMn|FeSi|Mn Alloys/.test(p) },
 ]
 
-/* one project as a plain card: alloy, capacity, client, place, scope (the status
-   name — ongoing / upcoming / commissioned — was taken off the cards on request).
-   Also used for "Related projects" on each project's page. */
-export function RegisterCard({ p }) {
-  return (
-    <Link to={`/projects?project=${p.id}`} className={`prc is-${p.status}`}>
-      {p.product && (
-        <span className="prc-top">
-          <span className="prc-alloy">{p.product}</span>
-        </span>
-      )}
-      <span className="prc-cap">{p.capacity}</span>
-      <span className="prc-client">{p.client}</span>
-      <span className="prc-place">
-        <MapPin size={13} aria-hidden="true" />
-        {p.location}
-      </span>
-      <span className="prc-scope">{p.scope}</span>
-    </Link>
-  )
-}
-
 /* one project as a photo card, like the Services page cards: a photo filling the
    card (the project's own, or a representative R TECHH photo of the same kind of
    work), the product as a small tag, and at the bottom the capacity, client, place

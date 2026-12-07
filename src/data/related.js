@@ -3,47 +3,8 @@
 import { PROJECTS } from './projects.js'
 import { CAPABILITIES, SERVICES } from './services.js'
 
-// keyword tests on a project's scope + category + client + capacity
-const RULES = {
-  'ferro-alloy-design-engineering': /design|consult/i,
-  'heavy-steel-fabrication-erection': /fabricat|erection|execution/i,
-  'heavy-equipment-fabrication-supply-vizag': /equipment|supply|electrode/i,
-  'ferro-alloy-epc-contracts': /\bepc\b/i,
-  'briquetting-plants': /briquet/i,
-  'sintering-plants': /sinter/i,
-  'metal-recovery-plant': /\bmrp\b|metal recovery/i,
-  'om-services': /o\s*&\s*m|operation/i,
-  'project-management-services': /project management|pmc|monitor/i,
-  'basic-detailed-design': /design/i,
-  'furnace-engineering': /design|engineering/i,
-  'equipment-supply': /equipment|supply/i,
-  'electrode-assembly': /electrode/i,
-  'construction-erection': /erection|execution|construction/i,
-  'installation-commissioning': /commission|execution/i,
-  'qa-qc-inspection': /fabricat|supply/i,
-  'furnace-upgradation': /renovat|upgrad|modif/i,
-  'troubleshooting': /troubleshoot|renovat/i,
-  'project-monitoring': /execution|epc/i,
-  'epc-projects': /\bepc\b/i,
-}
-const hay = (p) => `${p.scope} ${p.category} ${p.client} ${p.capacity}`
-
-export function relatedProjects(slug, limit = 6) {
-  const rule = RULES[slug]
-  if (!rule) return []
-  return PROJECTS.filter((p) => rule.test(hay(p))).slice(0, limit)
-}
-
 export function findService(slug) {
   return SERVICES.find((s) => s.slug === slug) || CAPABILITIES.find((c) => c.slug === slug) || null
-}
-
-export function relatedServices(slug, limit = 3) {
-  const all = [...SERVICES, ...CAPABILITIES]
-  const i = all.findIndex((s) => s.slug === slug)
-  const pool = all.filter((s) => s.slug !== slug)
-  // neighbours in the source order, so related items share a theme
-  return Array.from({ length: limit }, (_, k) => pool[(Math.max(i, 0) + k) % pool.length])
 }
 
 // real photographs that show a specific project (matched by the source captions)
@@ -173,7 +134,3 @@ const PROJECT_COVER_OVERRIDES = {
 }
 export const projectPhoto = (p) => PROJECT_COVER_OVERRIDES[p.id] || PHOTO_OF[p.id]
 
-export function relatedToProject(project, limit = 3) {
-  const same = PROJECTS.filter((p) => p.id !== project.id && (p.product === project.product || p.country === project.country))
-  return same.slice(0, limit)
-}

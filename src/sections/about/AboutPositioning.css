@@ -141,33 +141,6 @@
   line-height: 1.25;
   letter-spacing: -0.01em;
 }
-.apx-card-bars {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  gap: 6px;
-  margin-top: 16px;
-}
-.apx-bar {
-  position: relative;
-  height: 3px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.25);
-  border-radius: 3px;
-}
-.apx-bar.is-done {
-  background: rgba(255, 255, 255, 0.7);
-}
-.apx-bar i {
-  position: absolute;
-  inset: 0;
-  background: #f59a23;
-  border-radius: inherit;
-  transform-origin: left;
-}
-.apx-bar i.is-running {
-  animation: apx-fill linear both;
-}
 @keyframes apx-fill {
   from {
     transform: scaleX(0);
@@ -177,7 +150,8 @@
   }
 }
 
-/* the paragraph beside the photo: large, easy-to-read text with the key facts in bold */
+/* the paragraph beside the photo: large,
+easy-to-read text with the key facts in bold */
 .apx-summary {
   max-width: 60ch;
   margin: 0;
@@ -190,7 +164,8 @@
   font-weight: 700;
   color: #15171c;
 }
-/* the full paragraph on laptops and tablets, the short one on phones */
+/* the full paragraph on laptops and tablets,
+the short one on phones */
 .apx-summary.is-short {
   display: none;
 }
@@ -207,100 +182,9 @@
   outline: 2px solid #0b5f9e;
   outline-offset: 3px;
 }
-
-/* -------------------------------------------------------- key highlights */
-/* white cards on a plain dark strip: the big figure with a short caption
-   under it; three across on wide screens */
-.khl {
-  padding-block: clamp(32px, 3.8vw, 52px);
-  background: #0e0f12;
-}
-.khl-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 14px;
-  font-family: var(--font);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #e6ebf1;
-}
-.khl-title::before {
-  content: '';
-  width: 28px;
-  height: 2px;
-  background: #f59a23;
-}
-.khl-sub {
-  color: #f59a23;
-}
-.khl-row {
-  display: grid;
-  /* four cards in one row (two were removed: asked for) */
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin: 18px 0 0;
-}
-.khl-card {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  padding: 18px 22px;
-  background: #ffffff;
-  border-radius: 10px;
-}
-.khl-text {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-.khl-figure {
-  order: 1;
-  margin: 0;
-  font-family: var(--font-head);
-  font-size: clamp(1.4rem, 1.9vw, 1.9rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  color: #0e0f12;
-  font-variant-numeric: tabular-nums;
-}
-/* captions can be a list (products, countries): let them wrap */
-.khl-caption {
-  order: 2;
-  font-family: var(--font);
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: #2a2d33;
-  overflow-wrap: anywhere;
-}
-.khl-dash {
-  margin: 0 3px;
-}
-.khl-unit {
-  margin-left: 6px;
-  font-size: 0.5em;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: #ec6a12;
-}
-.khl-words {
-  font-size: 0.8em;
-}
-
-@media (max-width: 1100px) {
-  .khl-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-.khl-short {
-  display: none;
-}
-/* phones (asked for: simple on mobile): the four cards two by two, smaller, and
+/* phones (asked for: simple on mobile): the four cards two by two,
+smaller,
+and
    the countries card with a short line instead of all eight names */
 @media (max-width: 600px) {
   .khl-row {

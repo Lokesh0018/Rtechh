@@ -12,7 +12,6 @@ import { BITS, GRID } from './footprintGrid.js'
    while the map is off screen or everything is at rest; with reduced motion the
    dots are drawn once and do not move. */
 const MAP_W = 362
-const MAP_H = 222
 const HOME_EVERY = 6000 // ms between head-office ripples
 // colours: the dots at rest and fully lit
 const REST = [156, 190, 219]

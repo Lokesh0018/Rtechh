@@ -24,7 +24,7 @@ export default function AboutPage() {
         imageAlt={A.heroAlt}
         focus="50% 60%"
         stats={[
-          { value: '2011', label: 'FOUNDED' }, // (the city is on the photo's badge)
+          { value: '2026', label: 'FOUNDED' }, // (the city is on the photo's badge)
           { value: '20+', label: 'YEARS OF EXPERTISE' },
           { value: '2.6-51 MVA', label: 'SAF DESIGN RANGE' },
         ]}
@@ -43,7 +43,7 @@ export default function AboutPage() {
       <AboutTeam leadership={A.leadership} team={TEAM} />
 
       {/* workshop — interactive equipment register */}
-      <AboutWorkshop workshop={WORKSHOP} image="/images/industry/workshop-plate-rolling-cnc.jpg" imageAlt="CNC-cut heavy plate in the workshop" />
+      <AboutWorkshop workshop={WORKSHOP} image="/images/industry/workshop-plate-rolling-cnc.webp" imageAlt="CNC-cut heavy plate in the workshop" />
 
       {/* philosophy — Think Ferro / Think Future */}
       <AboutPhilosophy philosophy={A.philosophy} />

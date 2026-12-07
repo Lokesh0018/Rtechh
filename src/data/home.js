@@ -62,63 +62,9 @@ export const PROJECTS_DROP = [
   // (Commissioned was taken out of the menu on request)
 ]
 
-/* Services mega menu (desktop, no longer shown — the header uses SERVICES_DROP): the nine services and the core capabilities in four
-   groups; pointing at a group on the left shows its services and capabilities in
-   the middle and four real site photographs on the right. Every page is linked. */
-export const SERVICES_MENU = [
-  {
-    label: 'Design & Engineering',
-    services: [
-      { label: 'Ferro Alloy Design & Engineering', to: '/services/ferro-alloy-design-engineering' },
-      { label: 'Project Management Services', to: '/services/project-management-services' },
-    ],
-    capabilities: [
-      { label: 'Basic & Detailed Design', to: '/services/basic-detailed-design' },
-      { label: 'Furnace Engineering', to: '/services/furnace-engineering' },
-      { label: 'Technical Troubleshooting', to: '/services/troubleshooting' },
-      { label: 'Project Monitoring & Coordination', to: '/services/project-monitoring' },
-    ],
-    photos: ['/images/ferro-alloy/saf-electrode-cooling-tubes-hd.webp', '/images/ferro-alloy/saf-transformer-substation-hd.webp', '/images/ferro-alloy/saf-furnace-plant-structure-hd.webp', '/images/industry/site-crane-erection.jpg'],
-  },
-  {
-    label: 'Fabrication & Supply',
-    services: [
-      { label: 'Heavy Steel Fabrication & Erection', to: '/services/heavy-steel-fabrication-erection' },
-      { label: 'Heavy Equipment Fabrication/Supply — Vizag', to: '/services/heavy-equipment-fabrication-supply-vizag' },
-    ],
-    capabilities: [
-      { label: 'Equipment Supply', to: '/services/equipment-supply' },
-      { label: 'Electrode Assembly Components', to: '/services/electrode-assembly' },
-      { label: 'Quality Assurance & Testing', to: '/services/qa-qc-inspection' },
-    ],
-    photos: ['/images/ferro-alloy/plate-rolling-furnace-shell-hd.webp', '/images/industry/workshop-plate-rolling-cnc.jpg', '/images/ferro-alloy/saf-electrode-contact-clamps-hd.webp', '/images/industry/saf-structural-erection-hd.webp'],
-  },
-  {
-    label: 'EPC & Plants',
-    services: [
-      { label: 'Ferro Alloy EPC Contracts', to: '/services/ferro-alloy-epc-contracts' },
-      { label: 'Briquetting Plants', to: '/services/briquetting-plants' },
-      { label: 'Sintering Plants', to: '/services/sintering-plants' },
-      { label: 'Metal Recovery Plants', to: '/services/metal-recovery-plant' },
-    ],
-    capabilities: [
-      { label: 'Complete EPC Projects', to: '/services/epc-projects' },
-      { label: 'Plant Construction & Erection', to: '/services/construction-erection' },
-      { label: 'Installation & Commissioning', to: '/services/installation-commissioning' },
-    ],
-    photos: ['/images/industry/simn-plant-hd.webp', '/images/industry/sinter-plant-crane-hd.webp', '/images/briquetting/briquetting-plant-structure-hd.webp', '/images/industry/fecr-smelting-plant-hd.webp'],
-  },
-  {
-    label: 'Operations',
-    services: [{ label: 'O&M Services', to: '/services/om-services' }],
-    capabilities: [{ label: 'Furnace Upgradation & Renovation', to: '/services/furnace-upgradation' }],
-    photos: ['/images/industry/saf-furnace-tapping-hd.webp', '/images/ferro-alloy/saf-electrode-slipping-device.jpg', '/images/industry/dust-collector-hoppers-hd.webp', '/images/industry/furnace-building-crane-hd.jpg'],
-  },
-]
-
 /* ---------------------------------------------------------------------- hero */
 export const HERO = {
-  eyebrow: 'FOUNDED DECEMBER 2011',
+  eyebrow: 'FOUNDED DECEMBER 2026',
   title: BRAND,
   tagline: TAGLINE,
   text: 'Specialized engineering and execution for Submerged Electric Arc Furnaces (SAF) and Ferro Alloy Smelting Plants.',
@@ -147,22 +93,9 @@ export const HERO_SLIDES = [
   { image: '/images/industry/sinter-plant-crane-hd.webp', caption: '100 TPH Sinter Plant · Berry Alloys project' },
 ]
 
-/* Hero media slot.
-   `video` is empty for now: the cinematic 3D film will be dropped in later.
-   To integrate it, put the file in /public/videos and set e.g.
-     video: '/videos/hero-3d.mp4'
-   Nothing else on the page needs to change. `poster` stays as the still frame
-   shown while the film loads and for visitors who prefer reduced motion. */
-export const HERO_MEDIA = {
-  video: '',
-  poster: '/images/home/epc-plant-hall-hd.jpg',
-  posterAlt: 'Submerged arc furnace building with overhead crane and steel structure',
-  showPlaceholderNote: false, // "3D film placeholder" card on the hero; set true to show it
-}
-
 /* ------------------------------------------------------------------- metrics */
 export const METRICS = {
-  year: '2011',
+  year: '2026',
   label: 'ENGINEERING PRECISION & EXECUTION',
   heading: 'TECHNICAL METRICS & EXPERIENCE',
   items: [
@@ -181,7 +114,7 @@ export const ABOUT = {
     // asked for (2026-11-26): "We entered as RS Associates in the Ferro World", the
     // rest of the sentence as it was
     `We entered as RS Associates in the Ferro World with expertise in Design, Detailed Engineering, Troubleshooting, Installation and Commissioning of Submerged Electric Arc Furnaces for the production of Ferro Alloys.`,
-    `Founded by Mr. Ramesh in December 2011, ${BRAND} provides project support from design consultation and engineering through equipment supply, installation, commissioning and performance demonstration. Managing a team of experienced technocrats, ${BRAND} ensures quality assurance and micro-level project monitoring across every stage of fabrication and plant construction.`,
+    `Founded by Mr. Ramesh in December 2026, ${BRAND} provides project support from design consultation and engineering through equipment supply, installation, commissioning and performance demonstration. Managing a team of experienced technocrats, ${BRAND} ensures quality assurance and micro-level project monitoring across every stage of fabrication and plant construction.`,
   ],
   link: { label: `ABOUT ${BRAND.toUpperCase()}`, to: '/about' },
   // simple layout: title-case heading and three points, all from the paragraphs above
@@ -427,12 +360,3 @@ export const FOOTER = {
   credit: { label: 'Developed by', name: 'SHM Technologies', href: 'https://shmtechnologies.com' },
 }
 
-/* Routes that exist but are intentionally blank for now. */
-export const BLANK_PAGES = [
-  { path: '/about', title: 'ABOUT' },
-  { path: '/services', title: 'SERVICES' },
-  { path: '/projects', title: 'PROJECTS' },
-  { path: '/engineering', title: 'ENGINEERING' },
-  { path: '/gallery', title: 'GALLERY' },
-  { path: '/contact', title: 'CONTACT' },
-]

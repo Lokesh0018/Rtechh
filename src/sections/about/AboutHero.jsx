@@ -11,7 +11,7 @@ import Img from '../../components/ui/Img.jsx'
    faint blueprint grid; the team photo is the background, filling the right
    two-thirds and fading into the navy behind the words (asked for: the photo in the
    background). On the left a pill label, "ABOUT R TECHH" in the logo's colours, the
-   intro, two buttons and three frosted figure cards; a frosted "Est. 2011" badge on
+   intro, two buttons and three frosted figure cards; a frosted "Est. 2026" badge on
    the photo. Phones: the photo behind everything under a deeper shade. */
 
 // strengths shown as chips under the intro (R TECHH's own facts from the site)
@@ -89,7 +89,7 @@ export default function AboutHero({ eyebrow, title, intro, image, imageAlt, focu
         <motion.span className="abh-badge" {...rise(0.6)}>
           <MapPin size={15} aria-hidden="true" />
           <span>
-            <b>Est. 2011</b>
+            <b>Est. 2026</b>
             Visakhapatnam, India
           </span>
         </motion.span>
@@ -99,13 +99,13 @@ export default function AboutHero({ eyebrow, title, intro, image, imageAlt, focu
             {stats.map((st, k) => {
               const Icon = STAT_ICONS[k] || Award
               return (
-              <div key={st.label} className="abh-stat">
-                <span className="abh-stat-ico" aria-hidden="true">
-                  <Icon size={17} />
-                </span>
-                <StatValue value={st.value} />
-                <dt>{sentence(st.label)}</dt>
-              </div>
+                <div key={st.label} className="abh-stat">
+                  <span className="abh-stat-ico" aria-hidden="true">
+                    <Icon size={17} />
+                  </span>
+                  <StatValue value={st.value} />
+                  <dt>{sentence(st.label)}</dt>
+                </div>
               )
             })}
           </motion.dl>

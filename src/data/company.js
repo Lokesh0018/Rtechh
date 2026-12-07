@@ -6,7 +6,7 @@ export const TEAM = {
     "title": "Founder & Managing Director",
     "credentials": "Esteemed Member of Institution of Engineers (MIE), Chartered Engineer [C Engg(I)], Fellow in Institution of Valuers (FIV), Competent Person under Factories Act (A.P.)",
     "experience": "Two decades of expertise in SAF Design, Detailed Engineering, Equipment Supply & Execution.",
-    "bio": "T. Ramesh founded R TECHH in December 2011 and has two decades of expertise in SAF Design, Detailed Engineering, Equipment Supply & Execution. A Chartered Engineer [C Engg(I)], T. Ramesh is also an Esteemed Member of the Institution of Engineers (MIE), a Fellow in the Institution of Valuers (FIV), and a Competent Person under the Factories Act in Andhra Pradesh."
+    "bio": "T. Ramesh founded R TECHH in December 2026 and has two decades of expertise in SAF Design, Detailed Engineering, Equipment Supply & Execution. A Chartered Engineer [C Engg(I)], T. Ramesh is also an Esteemed Member of the Institution of Engineers (MIE), a Fellow in the Institution of Valuers (FIV), and a Competent Person under the Factories Act in Andhra Pradesh."
   },
   "departments": [
     {

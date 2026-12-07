@@ -36,10 +36,13 @@
     radial-gradient(60% 80% at 80% 20%, rgba(245, 154, 35, 0.14) 0%, rgba(245, 154, 35, 0) 70%),
     linear-gradient(160deg, #1d2633 0%, #121922 60%, #0d131b 100%);
 }
-/* darker behind the text on the left, lighter to the right; a little at the top
+/* darker behind the text on the left,
+lighter to the right; a little at the top
    so the navbar sits cleanly */
-/* `side` (Services): the second photo on the right, cut on a slant with a white line
-   along the cut, above the shade so it shows clear (as in the user's picture) */
+/* `side` (Services): the second photo on the right,
+cut on a slant with a white line
+   along the cut,
+above the shade so it shows clear (as in the user's picture) */
 .swh-side {
   position: absolute;
   top: 0;
@@ -58,8 +61,7 @@
   object-fit: cover;
   clip-path: polygon(calc(26% + 5px) 0, 100% 0, 100% 100%, 5px 100%);
 }
-/* under the heading: a short orange line, then a thin white line */
-.swh-rule {
+/* under the heading: a short orange line {
   display: block;
   width: min(380px, 70%);
   height: 4px;
@@ -69,7 +71,8 @@
     linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)) right center / 48% 1.5px no-repeat;
 }
 /* the left photo bright and clear as in the user's picture (asked for, 2026-11-28):
-   a light shadow only behind the words, and the photo's colours a little richer */
+   a light shadow only behind the words,
+and the photo's colours a little richer */
 .swh.has-side .swh-shade {
   background:
     linear-gradient(90deg, rgba(7, 18, 31, 0.78) 0%, rgba(7, 18, 31, 0.62) 28%, rgba(7, 18, 31, 0.25) 46%, rgba(7, 18, 31, 0) 60%),
@@ -77,8 +80,11 @@
 }
 /* the left photo framed as in the user's picture (asked for, 2026-11-28: "first photo
    elagaa vudhoo alane exact gaa"): the whole photo top to bottom — the crane's hook at
-   the top left, the floor at the bottom — set to the header's height from the left
-   edge, not zoomed to the full width; at least as wide as the slanted cut, so no gap */
+   the top left,
+the floor at the bottom — set to the header's height from the left
+   edge,
+not zoomed to the full width; at least as wide as the slanted cut,
+so no gap */
 /* (`vivid`: the Services page only; the service pages keep their own framing) */
 .swh.has-side.is-vivid .swh-photo {
   filter: saturate(1.25) brightness(1.08) contrast(1.04);
@@ -135,7 +141,8 @@
     min-width: 0;
     object-position: 30% 45%;
   }
-  /* phones: the crane photo alone, so the usual shade keeps the words readable */
+  /* phones: the crane photo alone,
+so the usual shade keeps the words readable */
   .swh.has-side .swh-shade {
     background:
       linear-gradient(90deg, rgba(7, 18, 31, 0.8) 0%, rgba(7, 18, 31, 0.5) 60%, rgba(7, 18, 31, 0.3) 100%),
@@ -166,9 +173,12 @@
   padding-top: calc(var(--header-h) + clamp(40px, 6vh, 80px));
   padding-bottom: clamp(44px, 7vh, 88px);
 }
-/* the whole photo exactly as taken, not cropped or enlarged (Engineering's upright
-   furnace photo): it stands at full height in the right part, its right edge in line
-   with the page's content, on plain dark ground; the words keep to the left part (no
+/* the whole photo exactly as taken,
+not cropped or enlarged (Engineering's upright
+   furnace photo): it stands at full height in the right part,
+its right edge in line
+   with the page's content,
+on plain dark ground; the words keep to the left part (no
    shade needed) */
 .swh.is-whole {
   --whole-edge: max(var(--gutter), (100vw - 1440px) / 2); /* the content's right edge */
@@ -188,10 +198,14 @@
   --whole-gap: clamp(40px, 4.5vw, 72px);
   background: #0b1b2c;
 }
-/* the whole upright photo, in its own 3:4 shape, nothing cut off and not enlarged
+/* the whole upright photo,
+in its own 3:4 shape,
+nothing cut off and not enlarged
    (asked for: "same picture, don't zoom"): as tall as the space under the navbar
-   allows (never wider than the right half), its right edge in line with the
-   page's content, centred top to bottom. Rounded corners and a soft shadow. */
+   allows (never wider than the right half),
+its right edge in line with the
+   page's content,
+centred top to bottom. Rounded corners and a soft shadow. */
 .swh.is-whole .swh-photo {
   inset: auto;
   top: calc(var(--header-h) + (100% - var(--header-h) - var(--whole-h)) / 2);
@@ -208,7 +222,8 @@
 }
 /* the words fill the height beside the photo (asked for: no empty space under
    them): a large heading on three lines (R TECHH / ENGINEERING / CAPABILITY, its
-   width set by the longest word), sized by the screen's height and kept within
+   width set by the longest word),
+sized by the screen's height and kept within
    the space beside the photo; a slightly larger description; two buttons */
 /* the words' column: from the content's left edge up to the photo (and its gap);
    the words box is a size container so this is exact (100cqi = its width) */
@@ -230,9 +245,13 @@
   max-width: var(--whole-col);
   font-size: clamp(1rem, 2.1svh, 1.3rem);
 }
-/* wide, short screens (a laptop browser window): three lines would leave a wide
-   empty band beside the heading, so it goes on two lines (R TECHH ENGINEERING /
-   CAPABILITY), sized so the first line reaches the photo, as large as the height
+/* wide,
+short screens (a laptop browser window): three lines would leave a wide
+   empty band beside the heading,
+so it goes on two lines (R TECHH ENGINEERING /
+   CAPABILITY),
+sized so the first line reaches the photo,
+as large as the height
    allows (asked for: extend the text, no gap) */
 @media (min-width: 900px) and (min-aspect-ratio: 39 / 20) and (max-height: 820px) {
   .swh.is-whole .swh-title {
@@ -244,7 +263,9 @@
   }
 }
 /* tablets upright and phones: everything in one screen (asked for): the photo whole
-   on top, the words under it at their full size, and the photo (still whole, never
+   on top,
+the words under it at their full size,
+and the photo (still whole, never
    cropped) only as tall as the space the words leave */
 @media (max-width: 899px) {
   .swh.is-whole {
@@ -288,7 +309,8 @@
   }
 }
 /* phones (asked for: professional on mobile): the photo as a wide picture across
-   the top of the screen (edge to edge), the words under it */
+   the top of the screen (edge to edge),
+the words under it */
 @media (max-width: 599px) {
   .swh.is-whole {
     display: block;
@@ -311,7 +333,8 @@
   }
 }
 /* `split` (Global): the words on plain navy on the left; the photo a full-height panel
-   on the right (60%), fading into the navy at its left edge; nothing over the photo */
+   on the right (60%),
+fading into the navy at its left edge; nothing over the photo */
 @media (min-width: 900px) {
   .swh.is-split {
     --split-photo: 60%;
@@ -358,10 +381,12 @@
     border-top: 1px solid rgba(255, 255, 255, 0.2);
   }
 }
-/* `framed` (service and capability pages): the words on navy on the left half, the
+/* `framed` (service and capability pages): the words on navy on the left half,
+the
    photo filling the right half in a rounded frame (the same size on every page),
-   with only a fixed gap between them (asked for: no empty space beside the photo).
-   The frame is about as wide as tall, so the site's photos (mostly 1024–1920 px)
+with only a fixed gap between them (asked for: no empty space beside the photo).
+   The frame is about as wide as tall,
+so the site's photos (mostly 1024–1920 px)
    are shown at or near their real size and stay sharp (full-screen, they were
    stretched and looked blurred) */
 @media (min-width: 900px) {
@@ -417,8 +442,10 @@
   }
 }
 /* `wideFrame`: a wide 3 : 2 frame (landscape photos shown whole: Global, Services,
-   Projects); it starts where the words' column ends plus the gap, so on a short
-   screen any spare room falls at the outer edge, never between words and photo */
+   Projects); it starts where the words' column ends plus the gap,
+so on a short
+   screen any spare room falls at the outer edge,
+never between words and photo */
 @media (min-width: 900px) {
   .swh.is-framed.is-wideframe {
     --fr-h: min(100% - var(--header-h) - 2 * clamp(28px, 6vh, 64px), var(--fr-col) / 1.5);
@@ -437,7 +464,8 @@
   }
 }
 /* Projects: its one figure reads on one line — "8 COUNTRIES" side by side (asked
-   for), the number first */
+   for),
+the number first */
 .pg-projects .swh-stat {
   flex-direction: row-reverse;
   justify-content: flex-end;
@@ -448,7 +476,8 @@
   font-size: 0.8rem;
 }
 /* phones and upright tablets: the photo across the top (it is wider than a phone,
-   so it stays sharp), the words under it */
+   so it stays sharp),
+the words under it */
 @media (max-width: 899px) {
   .swh.is-framed {
     flex-direction: column;
@@ -469,7 +498,8 @@
     margin-top: clamp(20px, 4vw, 32px);
   }
 }
-/* phones and upright tablets: the photo on top at its own shape, the words under it */
+/* phones and upright tablets: the photo on top at its own shape,
+the words under it */
 @media (max-width: 899px) {
   .swh.is-split {
     flex-direction: column;
@@ -491,34 +521,6 @@
     margin-top: clamp(20px, 4vw, 32px);
   }
 }
-.swh-crumbs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: clamp(18px, 2.4vh, 28px);
-  font-family: var(--font);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  color: rgba(255, 255, 255, 0.7);
-}
-.swh-crumbs a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-.swh-crumbs a:hover,
-.swh-crumbs [aria-current] {
-  color: #ffffff;
-}
-.swh-eyebrow {
-  font-family: var(--font);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  color: #9fd6ff;
-}
 .swh-title {
   max-width: 15ch;
   margin-top: clamp(14px, 1.6vw, 20px);
@@ -534,14 +536,8 @@
   color: #1082cc;
 }
 /* pages whose headings are highlighted in the site's orange */
-.swh.is-orange .swh-title span,
-.swh.is-orange .swh-eyebrow {
+.swh.is-orange .swh-title span {
   color: #f59a23;
-}
-/* a word in the logo's blue (About: the "R" of R TECHH) */
-.swh .swh-title span.swh-blue,
-.swh.is-orange .swh-title span.swh-blue {
-  color: #1082cc;
 }
 .swh-intro {
   max-width: 54ch;
@@ -560,47 +556,11 @@
   color: rgba(255, 255, 255, 0.78);
 }
 /* buttons under the description (Engineering): a blue pill like the navbar's
-   Contact, and a plain outlined one */
-.swh-actions {
+   Contact {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   margin-top: clamp(10px, 2.4svh, 26px);
-}
-.swh-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: clamp(46px, 6.4svh, 56px);
-  padding: 0 26px;
-  font-family: var(--font);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: #ffffff;
-  border-radius: 999px;
-  transition:
-    transform 0.25s ease,
-    background 0.25s ease,
-    border-color 0.25s ease;
-}
-.swh-btn.is-solid {
-  background: linear-gradient(180deg, #1a8fdb 0%, #0f78bd 100%);
-  box-shadow: 0 14px 28px -16px rgba(16, 130, 204, 0.85);
-}
-.swh-btn.is-line {
-  border: 1.5px solid rgba(255, 255, 255, 0.34);
-}
-.swh-btn:hover,
-.swh-btn:focus-visible {
-  transform: translateY(-2px);
-}
-.swh-btn.is-line:hover,
-.swh-btn.is-line:focus-visible {
-  border-color: #ffffff;
-  background: rgba(255, 255, 255, 0.06);
 }
 /* narrow phones: only the main button (two would stack and shrink the photo) */
 @media (max-width: 519px) {
@@ -608,17 +568,10 @@
     display: none;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .swh-btn {
-    transition: none;
-  }
-  .swh-btn:hover,
-  .swh-btn:focus-visible {
-    transform: none;
-  }
-}
 
-/* statistics: one row, the figure above its label, a thin line between; the
+/* statistics: one row,
+the figure above its label,
+a thin line between; the
    figures keep the site's orange */
 .swh-stats {
   display: flex;
@@ -658,7 +611,8 @@
   color: rgba(255, 255, 255, 0.72);
 }
 
-/* phones: the shade covers the whole photo evenly, the text sits lower */
+/* phones: the shade covers the whole photo evenly,
+the text sits lower */
 @media (max-width: 639px) {
   .swh {
     align-items: flex-end;

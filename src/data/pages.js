@@ -18,7 +18,7 @@ export const ABOUT_PAGE = {
     paragraphs: [
       `To scale the heights of excellence and provide best-of-breed Design, Detailed Engineering, troubleshooting solutions, and superior quality Smelting technology for the Ferro Alloy Industry, ${BRAND} entered the Ferro World with wide experience and expertise in designing and installation with latest concepts.`,
       `${BRAND} has an expert team in Design, Detailed Engineering, Troubleshooting, Installation and Commissioning of Submerged Electric Arc Furnaces (SAF) for the production of Ferro Alloys, managed by a group of well-experienced experts in the field of Design and Execution of projects since the last two decades.`,
-      `Founded by Mr. Ramesh as a proprietary firm in December 2011 in Visakhapatnam, Andhra Pradesh, ${BRAND} caters to Ferro Alloy plants, rolling mills, briquetting plants, and sintering plant units. Mr. Ramesh is an Esteemed Member of Institution of Engineers (MIE), Chartered Engineer [C Engg(I)], Fellow in Institution of Valuers (FIV), and Competent Person under the Factories Act in Andhra Pradesh.`,
+      `Founded by Mr. Ramesh as a proprietary firm in December 2026 in Visakhapatnam, Andhra Pradesh, ${BRAND} caters to Ferro Alloy plants, rolling mills, briquetting plants, and sintering plant units. Mr. Ramesh is an Esteemed Member of Institution of Engineers (MIE), Chartered Engineer [C Engg(I)], Fellow in Institution of Valuers (FIV), and Competent Person under the Factories Act in Andhra Pradesh.`,
     ],
     image: '/images/industry/saf-furnace-tapping-hd.webp',
     imageAlt: 'Submerged Electric Arc Furnace tapping floor',
@@ -26,14 +26,14 @@ export const ABOUT_PAGE = {
     // paragraph (same facts, simpler words); **…** marks the key facts shown in bold
     summary:
       `${BRAND} designs **Submerged Electric Arc Furnaces (SAF)** for the Ferro Alloy industry and handles each project from design to commissioning. ` +
-      `The company was started by **Mr. Ramesh** in **December 2011** in **Visakhapatnam, Andhra Pradesh**. ` +
+      `The company was started by **Mr. Ramesh** in **December 2026** in **Visakhapatnam, Andhra Pradesh**. ` +
       `Our team has **more than 20 years of experience** in furnace design, detailed engineering, troubleshooting, installation and commissioning. ` +
       `We work with Ferro Alloy plants, rolling mills, briquetting plants and sintering plants. ` +
       `Mr. Ramesh is a **Chartered Engineer**, a Member of the Institution of Engineers, a Fellow of the Institution of Valuers, and a Competent Person under the Factories Act in Andhra Pradesh.`,
     // phones show this short version instead (asked for: no long text on mobile)
     summaryShort:
       `${BRAND} designs **Submerged Electric Arc Furnaces (SAF)** for the Ferro Alloy industry, from design to commissioning. ` +
-      `Started by **Mr. Ramesh** in **December 2011** in **Visakhapatnam**.`,
+      `Started by **Mr. Ramesh** in **December 2026** in **Visakhapatnam**.`,
     // site photos the card beside the paragraph steps through
     photos: [
       // R TECHH's own office (photo from the client, 2026-11; every office photo is
@@ -63,7 +63,7 @@ export const ABOUT_PAGE = {
     title: 'Milestones of Engineering Excellence',
     text: 'A journey of growth, innovation, and trusted project delivery in the industrial and engineering sector.',
     items: [
-      { year: '2011', icon: 'founded', title: 'Organisation Founded', text: '2 × 9.0 MVA furnace project' },
+      { year: '2026', icon: 'founded', title: 'Organisation Founded', text: '2 × 9.0 MVA furnace project' },
       { year: '2017', icon: 'equipment', title: 'Equipment Supply', text: 'First Furnace Equipment Supply Order' },
       { year: '2019', icon: 'epc', title: 'First EPC', text: 'First EPC Order' },
       { year: '2021', icon: 'export', title: 'Export EPC', text: 'Second EPC Order – For Export' },
@@ -177,7 +177,7 @@ export const GALLERY_PAGE = {
   // header photo wall: real site and project photographs only
   heroWall: [
     ['/images/site/site-photo-01.webp', '/images/industry/saf-furnace-tapping-hd.webp', '/images/ferro-alloy/saf-transformer-substation-hd.webp', '/images/site/site-photo-05.jpg', '/images/sintering/sinter-box-battery-fans.jpg'],
-    ['/images/industry/fecr-smelting-plant-hd.webp', '/images/site/site-photo-03.webp', '/images/ferro-alloy/saf-electrode-contact-clamps-hd.webp', '/images/industry/workshop-plate-rolling-cnc.jpg', '/images/briquetting/high-pressure-roller-press-hd.jpg'],
+    ['/images/industry/fecr-smelting-plant-hd.webp', '/images/site/site-photo-03.webp', '/images/ferro-alloy/saf-electrode-contact-clamps-hd.webp', '/images/industry/workshop-plate-rolling-cnc.webp', '/images/briquetting/high-pressure-roller-press-hd.jpg'],
     ['/images/industry/simn-plant-hd.webp', '/images/site/site-photo-07.jpg', '/images/ferro-alloy/saf-furnace-plant-structure-hd.webp', '/images/industry/sinter-plant-crane-hd.webp', '/images/ferro-alloy/plate-rolling-furnace-shell-hd.webp'],
   ],
   gridTitle: 'Our Work in Pictures',

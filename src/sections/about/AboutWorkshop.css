@@ -92,7 +92,9 @@
   border-radius: 24px;
   box-shadow: 0 20px 44px -34px rgba(15, 42, 68, 0.5);
 }
-/* wide screens: the list on the left, the photo on the right, the same height */
+/* wide screens: the list on the left,
+the photo on the right,
+the same height */
 @media (min-width: 960px) {
   .awk-card {
     grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
@@ -107,7 +109,8 @@
   background: #e9edf1;
   border-radius: 14px;
 }
-/* phones and tablets: the photo first, the list under it */
+/* phones and tablets: the photo first,
+the list under it */
 @media (max-width: 959px) {
   .awk-photo {
     order: -1;
@@ -122,21 +125,11 @@
   height: 100%;
   object-fit: cover;
 }
-.awk-photo-tag {
-  position: absolute;
-  left: 12px;
-  top: 12px;
-  padding: 4px 10px;
-  font-family: var(--font);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: #0f2a44;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 999px;
-}
-/* the machine list, like a spec sheet: small "Equipment / Qty" headings, then one
-   row per machine — the name on the left, the count on the right. A row with a
+/* the machine list,
+like a spec sheet: small "Equipment / Qty" headings,
+then one
+   row per machine — the name on the left,
+the count on the right. A row with a
    photo can be clicked; the one shown is solid navy with its count in orange */
 .awk-list-wrap {
   display: flex;
@@ -184,23 +177,6 @@
 .awk-list:has(> li:nth-child(6)) .awk-row {
   padding-block: 10px;
 }
-.awk-list:has(> li:nth-child(6)) .awk-row-count strong {
-  font-size: 1.3rem;
-}
-.awk-row-count {
-  flex: none;
-  font-size: 0.875rem;
-  white-space: nowrap;
-  color: #6b7380;
-}
-.awk-row-count strong {
-  margin-right: 4px;
-  font-family: var(--font-head);
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #0b5f9e;
-  font-variant-numeric: tabular-nums;
-}
 .awk-row.is-photo {
   position: relative;
   cursor: pointer;
@@ -218,12 +194,6 @@
   background: #0f2a44;
   border-bottom-color: transparent;
   border-radius: 10px;
-}
-.awk-row.is-on .awk-row-count {
-  color: rgba(255, 255, 255, 0.72);
-}
-.awk-row.is-on .awk-row-count strong {
-  color: #f59a23;
 }
 .awk-row:focus-visible {
   outline: 2px solid #1082cc;
@@ -250,47 +220,12 @@
 }
 
 /* the photo credits the free licences ask for: folded away under one small grey
-   "Image credits" link at the foot of the list; clicked, it opens a small list */
-.awk-credits {
+   "Image credits" link at the foot of the list; clicked {
   margin-top: auto;
   padding-top: 12px;
   font-family: var(--font);
   font-size: 0.75rem;
   color: #6b7380;
-}
-.awk-credits summary {
-  width: fit-content;
-  padding: 2px 18px;
-  cursor: pointer;
-  list-style: none;
-}
-.awk-credits summary::-webkit-details-marker {
-  display: none;
-}
-.awk-credits summary:hover {
-  color: #0f2a44;
-  text-decoration: underline;
-}
-.awk-credits summary:focus-visible {
-  outline: 2px solid #1082cc;
-  outline-offset: 2px;
-}
-.awk-credits ul {
-  max-height: 220px;
-  margin: 8px 0 0;
-  padding: 12px 18px;
-  overflow-y: auto;
-  list-style: none;
-  background: #f5f7f9;
-  border-radius: 12px;
-}
-.awk-credits li {
-  break-inside: avoid;
-  padding: 2px 0;
-  line-height: 1.45;
-}
-.awk-credits a {
-  color: #0b5f9e;
 }
 
 @media (max-width: 959px) {
@@ -332,7 +267,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .awk-tab,
-  .awk-row.is-photo {
+.awk-row.is-photo {
     transition: none;
   }
   .awk-row-time {

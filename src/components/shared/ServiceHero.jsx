@@ -26,7 +26,7 @@ export function StatValue({ value }) {
       </>
     )
   } else if (single && !/^(19|20)\d{2}$/.test(value)) {
-    // (a year such as "2011" is shown as written, not counted up from 0)
+    // (a year such as "2026" is shown as written, not counted up from 0)
     const raw = single[1]
     inner = (
       <>

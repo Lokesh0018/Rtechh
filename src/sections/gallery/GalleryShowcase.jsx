@@ -7,7 +7,7 @@ import Lightbox from '../../components/ui/Lightbox.jsx'
 import { getLenis } from '../../hooks/useLenis.js'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import './GalleryShowcase.css'
-import Img, { rsp } from '../../components/ui/Img.jsx'
+import Img from '../../components/ui/Img.jsx'
 
 /* Gallery page (2026-12-04, redesigned completely). The header (asked for: dark
    blue): navy with a faint blueprint grid — pill label, the title with its last word
@@ -232,7 +232,7 @@ export default function GalleryShowcase({ page }) {
                   <AnimatePresence initial={false}>
                     <motion.img
                       key={it.src}
-                      {...rsp(it.src, '(max-width: 899px) 50vw, 22vw')}
+                      src={it.src} /* the original photo (asked for: full quality, 2026-12-07) */
                       alt=""
                       fetchPriority={k === 0 ? 'high' : undefined}
                       initial={{ opacity: 0, scale: 1.08 }}
@@ -321,7 +321,7 @@ export default function GalleryShowcase({ page }) {
                   transition={{ duration: 0.55, ease: EASE, delay: (i % 4) * 0.06 }}
                 >
                   <button type="button" className="gsg-card" onClick={() => setBox(i)} aria-label={`${it.title}: open photo`}>
-                    <Img src={it.src} alt={it.alt || it.title} loading="lazy" decoding="async" />
+                    <img src={it.src} alt={it.alt || it.title} loading="lazy" decoding="async" /* the original photo, full quality (asked for) */ />
                     <span className="gsg-shade" aria-hidden="true" />
                     <span className="gsg-expand" aria-hidden="true">
                       <Expand size={16} />

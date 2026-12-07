@@ -53,7 +53,7 @@ export default function ServicesHero({
   const stats = ownStats || [
     { Icon: Layers, value: services.length, label: 'Core services' },
     { Icon: PencilRuler, value: capabilities.length, label: 'Engineering capabilities' },
-    { Icon: CalendarDays, value: '2011', label: 'Delivering since' },
+    { Icon: CalendarDays, value: '2026', label: 'Delivering since' },
   ]
   const toList = (e) => {
     const el = document.getElementById(listId)
@@ -116,43 +116,43 @@ export default function ServicesHero({
           </motion.div>
 
           {(stats.length > 0 || places?.length > 0) && (
-          <motion.dl className={`svh-stats${stats.length >= 4 ? ' is-four' : ''}`} style={{ '--n': Math.min(stats.length || 1, 4) }} {...rise(0.42)}>
-            {stats.map(({ Icon, value, label }) => (
-              <div key={label} className="svh-stat">
-                <span className="svh-stat-ico" aria-hidden="true">
-                  <Icon size={17} />
-                </span>
-                <StatValue value={String(value)} />
-                <dt>{label}</dt>
-              </div>
-            ))}
-            {places?.length > 0 && (
-              <div className="svh-stat is-places">
-                <div className="svh-places-top">
+            <motion.dl className={`svh-stats${stats.length >= 4 ? ' is-four' : ''}`} style={{ '--n': Math.min(stats.length || 1, 4) }} {...rise(0.42)}>
+              {stats.map(({ Icon, value, label }) => (
+                <div key={label} className="svh-stat">
                   <span className="svh-stat-ico" aria-hidden="true">
-                    <Globe2 size={17} />
+                    <Icon size={17} />
                   </span>
-                  <div>
-                    <dd>{places.length}</dd>
-                    <dt>Countries</dt>
-                  </div>
+                  <StatValue value={String(value)} />
+                  <dt>{label}</dt>
                 </div>
-                <ul className="svh-flags" aria-label={places.map((p) => p.name).join(', ')}>
-                  {places.map((p, i) => (
-                    <motion.li
-                      key={p.name}
-                      title={p.name}
-                      initial={reduce ? false : { opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.45, ease: EASE, delay: 0.6 + i * 0.06 }}
-                    >
-                      <Img src={`/images/flags/${p.flag}.svg`} alt="" />
-                    </motion.li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </motion.dl>
+              ))}
+              {places?.length > 0 && (
+                <div className="svh-stat is-places">
+                  <div className="svh-places-top">
+                    <span className="svh-stat-ico" aria-hidden="true">
+                      <Globe2 size={17} />
+                    </span>
+                    <div>
+                      <dd>{places.length}</dd>
+                      <dt>Countries</dt>
+                    </div>
+                  </div>
+                  <ul className="svh-flags" aria-label={places.map((p) => p.name).join(', ')}>
+                    {places.map((p, i) => (
+                      <motion.li
+                        key={p.name}
+                        title={p.name}
+                        initial={reduce ? false : { opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.45, ease: EASE, delay: 0.6 + i * 0.06 }}
+                      >
+                        <Img src={`/images/flags/${p.flag}.svg`} alt="" />
+                      </motion.li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </motion.dl>
           )}
           {extra && <motion.div {...rise(0.42)}>{extra}</motion.div>}
         </div>

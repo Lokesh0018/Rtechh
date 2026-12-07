@@ -1,5 +1,5 @@
-import '@fontsource/teko/500.css'
-import '@fontsource/teko/600.css'
+import '@fontsource/teko/latin-500.css' // Latin only (audit L1)
+import '@fontsource/teko/latin-600.css'
 import { AnimatePresence, m as motion, useInView, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -19,7 +19,7 @@ import Img, { srcSetOf } from '../../components/ui/Img.jsx'
 // next photo comes as soon as the zoom ends (asked for, 2026-11-26: it used to wait)
 const STEP = 3
 
-// "FOUNDED DECEMBER 2011" → "Founded December 2011"
+// "FOUNDED DECEMBER 2026" → "Founded December 2026"
 const titleCase = (t) => t.toLowerCase().replace(/(^|\s)\w/g, (c) => c.toUpperCase())
 
 const rise = (reduce, delay) => ({
@@ -93,7 +93,7 @@ export default function Hero() {
 
       <div className="frame hx-layout">
         <div className="hx-copy">
-          {/* "FOUNDED DECEMBER 2011" as a frosted chip with an orange dot */}
+          {/* "FOUNDED DECEMBER 2026" as a frosted chip with an orange dot */}
           <motion.p className="hx-tag" {...rise(reduce, 0.15)}>
             <span className="hx-tag-dot" aria-hidden="true" />
             {titleCase(HERO.eyebrow)}
