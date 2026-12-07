@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
-import { BITS, GRID } from './footprintGrid.js'
+import { BITS, GRID } from '../../data/footprintGrid.js'
 
 /* The dotted map of the Global page's "Where we work" card, drawn on a canvas so each
    dot can move (2026-12-05, asked for: the dots respond to the cursor, with a
-   ripple). The dots come from footprintGrid.js (map units: 362 × 222).
+   ripple). The dots come from data/footprintGrid.js (map units: 362 × 222).
    - near the cursor the dots are pushed aside and light up, then spring back;
    - moving the cursor leaves small ripples, a click or tap sends out a large one;
    - a slow ripple runs out from the head office every few seconds, and one from a
@@ -32,7 +32,7 @@ function loadDots() {
   return cache
 }
 
-export default function FootprintDots({ home, pick, pickKey, reduce }) {
+export default function GlobalFootprintDots({ home, pick, pickKey, reduce }) {
   const wrap = useRef(null)
   const canvas = useRef(null)
   const api = useRef(null)

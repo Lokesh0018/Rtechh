@@ -3,7 +3,7 @@ import { Box, Maximize2 } from 'lucide-react'
 import { useState } from 'react'
 import Lightbox from '../../components/ui/Lightbox.jsx'
 import { EASE } from '../../components/ui/Reveal.jsx'
-import './Design3D.css'
+import './EngineeringDesign3D.css'
 import Img from '../../components/ui/Img.jsx'
 
 /* "Our 3D Design Work": R TECHH's own 3D CAD models (renders sent by the client,
@@ -30,7 +30,7 @@ export const RENDERS = {
   building: { src: '/images/design-3d/furnace-building-model-4k.webp', title: 'Furnace Building Model', text: 'The multi-level furnace building and its steel structure.' },
 }
 
-export default function Design3D({ ids, title = 'Our 3D Design Work', text, cols = 4 }) {
+export default function EngineeringDesign3D({ ids, title = 'Our 3D Design Work', text, cols = 4 }) {
   const reduce = useReducedMotion()
   const [box, setBox] = useState(null)
   const items = ids.map((id) => RENDERS[id]).filter(Boolean)

@@ -1,17 +1,17 @@
 import { ArrowLeft } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import Design3D from '../sections/engineering/Design3D.jsx'
+import EngineeringDesign3D from '../sections/engineering/EngineeringDesign3D.jsx'
 import EnquiryBand from '../components/shared/EnquiryBand.jsx'
 import Lightbox from '../components/ui/Lightbox.jsx'
-import ServiceHeroWide from '../components/shared/ServiceHeroWide.jsx'
+import ServiceHeroWide from '../sections/services/ServiceHeroWide.jsx'
 import { Label, Reveal, RevealImage } from '../components/ui/Reveal.jsx'
 import ServiceDetailHero from '../sections/services/ServiceDetailHero.jsx'
 import { ServiceDeliver, ServiceFeatures, ServiceProcess, ServiceShowcase } from '../sections/services/ServiceSections.jsx'
 import SplitHeading from '../components/ui/SplitHeading.jsx'
 import { findService } from '../data/related.js'
 import usePageTitle from '../hooks/usePageTitle.js'
-import NotFound from './NotFound.jsx'
+import NotFoundPage from './NotFoundPage.jsx'
 
 // Every service and capability page uses the site's one page header like the About
 // page (asked for, 2026-11-23): the photo fills the whole header behind the words
@@ -19,8 +19,7 @@ import NotFound from './NotFound.jsx'
 // figures in one row. (The framed form — photo in a frame beside the words — is
 // still in ServiceHeroWide as `framed` if wanted back.) Per page: `compact` a lower header with a smaller heading (long
 // titles), `focus` places the photo, `trimBottom` cuts a strip off its bottom.
-// (The earlier variants — ServiceHero, ServiceHeroNavy, PageHero — are still in
-// components/ if they're wanted back.)
+// (Earlier header variants were removed; they are in the git history.)
 const HERO = {
   'ferro-alloy-design-engineering': { compact: true },
   'heavy-steel-fabrication-erection': { compact: true },
@@ -127,16 +126,16 @@ function CapabilityView({ c }) {
         </div>
       </section>
       {/* R TECHH's own 3D CAD models, on the capabilities they belong to */}
-      {c.renders?.length > 0 && <Design3D ids={c.renders} text={c.rendersText} cols={c.renders.length % 4 === 0 ? 4 : 3} />}
+      {c.renders?.length > 0 && <EngineeringDesign3D ids={c.renders} text={c.rendersText} cols={c.renders.length % 4 === 0 ? 4 : 3} />}
       <EnquiryBand title={`Ready to Start Your ${c.title} Project?`} text="Consult our senior technical engineers for plant design, equipment sizing, or turnkey proposal execution." secondary={{ label: 'VIEW PROJECTS', to: '/projects' }} />
     </div>
   )
 }
 
-export default function ServiceDetail() {
+export default function ServiceDetailPage() {
   const { slug } = useParams()
   const item = findService(slug)
   usePageTitle(item ? item.cardTitle || item.title : 'Not found')
-  if (!item) return <NotFound />
+  if (!item) return <NotFoundPage />
   return item.kind === 'service' ? <ServiceView key={slug} s={item} /> : <CapabilityView key={slug} c={item} />
 }

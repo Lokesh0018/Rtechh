@@ -3,7 +3,7 @@ import { Check, ChevronRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import { PRODUCTS } from '../../data/home.js'
-import './Products.css'
+import './HomeProducts.css'
 import Img, { rsp } from '../../components/ui/Img.jsx'
 
 /* Ferro alloy products (home): centred heading; on the left a list of the five alloys
@@ -33,7 +33,7 @@ const up = (reduce, delay = 0) => ({
   transition: { duration: 0.7, ease: EASE, delay },
 })
 
-export default function Products() {
+export default function HomeProducts() {
   const reduce = useReducedMotion()
   const [active, setActive] = useState(0)
   const [held, setHeld] = useState(false)

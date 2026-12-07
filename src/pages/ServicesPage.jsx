@@ -2,7 +2,7 @@ import { m as motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import EnquiryBand from '../components/shared/EnquiryBand.jsx'
 import ServiceCarousel from '../sections/services/ServiceCarousel.jsx'
-import ServicesHero from '../sections/services/ServicesHero.jsx'
+import PageHero from '../components/shared/PageHero.jsx'
 import { EASE } from '../components/ui/Reveal.jsx'
 import { CAPABILITIES, SERVICES } from '../data/services.js'
 import usePageTitle from '../hooks/usePageTitle.js'
@@ -32,7 +32,7 @@ export default function ServicesPage() {
     <div className="pg pg-services">
       {/* the page's own hero (2026-12-04): the plant photo as the background, the
           title, buttons and figure cards on the left, a service index on the right */}
-      <ServicesHero
+      <PageHero
         services={SERVICES}
         capabilities={CAPABILITIES}
         image="/images/industry/furnace-building-crane-hd.jpg"

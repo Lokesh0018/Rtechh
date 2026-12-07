@@ -2,7 +2,7 @@ import { useInView, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import Counter from '../../components/ui/Counter.jsx'
 import { METRICS } from '../../data/home.js'
-import './Metrics.css'
+import './HomeMetrics.css'
 
 /* Technical metrics: four rounded cards, big figure over its caption. One card at a
    time is highlighted in soft orange, and the highlight moves on to the next card by
@@ -33,7 +33,7 @@ function Figure({ item, play }) {
   return <span className="mx-words">{item.text}</span>
 }
 
-export default function Metrics() {
+export default function HomeMetrics() {
   const reduce = useReducedMotion()
   const ref = useRef(null)
   // not once: the figures count up again on every visit to the section

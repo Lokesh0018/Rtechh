@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight, Mail, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Reveal } from '../../components/ui/Reveal.jsx'
 import { CTA, FOOTER, METRICS } from '../../data/home.js'
-import './Cta.css'
+import './HomeCta.css'
 import Img from '../../components/ui/Img.jsx'
 
 /* Closing call to action (home), redesigned 2026-12-02: a floating navy card on the
@@ -31,7 +31,7 @@ const STATS = [
   { value: `${years.to}${years.suffix}`, unit: years.unit, caption: 'Of execution expertise', pos: 'is-b' },
 ]
 
-export default function Cta() {
+export default function HomeCta() {
   const phone = FOOTER.phones[0]
   return (
     <section className="cta2" id="cta" aria-labelledby="cta-h">

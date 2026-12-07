@@ -1,7 +1,7 @@
 import { m as motion, useInView, useReducedMotion } from 'framer-motion'
 import { useRef } from 'react'
 import { LIFECYCLE } from '../../data/home.js'
-import './Lifecycle.css'
+import './HomeLifecycle.css'
 import Img from '../../components/ui/Img.jsx'
 
 /* Execution lifecycle (home), redesigned 2026-12-02: the five stages as one
@@ -32,7 +32,7 @@ const titleCase = (s) =>
     .map((w, i) => (i > 0 && w === 'to' ? w : w.charAt(0).toUpperCase() + w.slice(1)))
     .join(' ')
 
-export default function Lifecycle() {
+export default function HomeLifecycle() {
   const reduce = useReducedMotion()
   const trackRef = useRef(null)
   const shown = useInView(trackRef, { once: true, margin: '0px 0px -20% 0px' })

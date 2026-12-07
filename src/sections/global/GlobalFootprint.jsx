@@ -2,10 +2,10 @@ import { m as motion, useInView, useReducedMotion } from 'framer-motion'
 import { ArrowRight, Building2, ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { COUNTRY_CODE } from '../../components/shared/ProjectsHero.jsx'
+import { COUNTRY_CODE } from '../../data/countries.js'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import usePauseOffscreen from '../../hooks/usePauseOffscreen.js'
-import FootprintDots from './FootprintDots.jsx'
+import GlobalFootprintDots from './GlobalFootprintDots.jsx'
 import './GlobalFootprint.css'
 import Img from '../../components/ui/Img.jsx'
 
@@ -120,7 +120,7 @@ export default function GlobalFootprint({ id, locations }) {
           <div className="gfp-mapside">
             <div className="gfp-map">
               {/* the dots: they move away from the cursor and ripple (a canvas) */}
-              <FootprintDots home={home} pick={active !== homeIdx ? pts[active] : null} pickKey={active} reduce={reduce} />
+              <GlobalFootprintDots home={home} pick={active !== homeIdx ? pts[active] : null} pickKey={active} reduce={reduce} />
               <svg className="gfp-routes" viewBox={`0 0 ${MAP.w} ${MAP.h}`} aria-hidden="true">
                 {routes.map((r) =>
                   r ? (

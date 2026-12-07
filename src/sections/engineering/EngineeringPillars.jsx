@@ -1,6 +1,6 @@
 import { m as motion, useReducedMotion } from 'framer-motion'
 import { EASE } from '../../components/ui/Reveal.jsx'
-import './EngineeringSimple.css'
+import './EngineeringPillars.css'
 import Img from '../../components/ui/Img.jsx'
 
 const rise = (reduce, delay = 0) => ({

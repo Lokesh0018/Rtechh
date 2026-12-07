@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import { GALLERY } from '../../data/home.js'
 import { getLenis } from '../../hooks/useLenis.js'
-import './Gallery.css'
+import './HomeGallery.css'
 import Img from '../../components/ui/Img.jsx'
 
 /* Workshop & plant sites (home): heading, then all eight photo tiles in one screen
@@ -12,7 +12,7 @@ import Img from '../../components/ui/Img.jsx'
 
 const N = GALLERY.items.length
 
-export default function Gallery() {
+export default function HomeGallery() {
   const reduce = useReducedMotion()
   const [open, setOpen] = useState(null) // index or null
   const lastTrigger = useRef(null)

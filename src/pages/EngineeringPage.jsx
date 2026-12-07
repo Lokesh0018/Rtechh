@@ -1,8 +1,8 @@
 import { Factory, Gauge, PencilRuler, ShieldCheck } from 'lucide-react'
-import Design3D from '../sections/engineering/Design3D.jsx'
-import { EngineeringPillars } from '../sections/engineering/EngineeringSimple.jsx'
+import EngineeringDesign3D from '../sections/engineering/EngineeringDesign3D.jsx'
+import { EngineeringPillars } from '../sections/engineering/EngineeringPillars.jsx'
 import EnquiryBand from '../components/shared/EnquiryBand.jsx'
-import ServicesHero from '../sections/services/ServicesHero.jsx'
+import PageHero from '../components/shared/PageHero.jsx'
 import { ServiceProcess } from '../sections/services/ServiceSections.jsx'
 import { ENGINEERING_PAGE as E } from '../data/pages.js'
 import usePageTitle from '../hooks/usePageTitle.js'
@@ -37,7 +37,7 @@ export default function EngineeringPage() {
           heading, line and two buttons on the left, the four figures as frosted cards
           that count up; a slow zoom on the photo and corner marks like Projects.
           (Before: the shared ServiceHeroWide header.) */}
-      <ServicesHero
+      <PageHero
         variant="engineering"
         label={titleCase(E.eyebrow)}
         title="R TECHH Engineering"
@@ -55,7 +55,7 @@ export default function EngineeringPage() {
       />
       <EngineeringPillars pillars={{ ...E.pillars, title: titleCase(E.pillars.title) }} />
       {/* R TECHH's own 3D CAD models (renders from the client) */}
-      <Design3D
+      <EngineeringDesign3D
         ids={['assembly', 'power', 'elevation', 'electrodes', 'roof', 'top', 'holders', 'building']}
         text="Furnaces, electrode systems and plant structures, modelled in 3D by our design team before anything is built."
       />

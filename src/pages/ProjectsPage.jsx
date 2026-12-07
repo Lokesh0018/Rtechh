@@ -1,6 +1,6 @@
 import EnquiryBand from '../components/shared/EnquiryBand.jsx'
 import ProjectsBoard, { ALLOYS, STATUS } from '../sections/projects/ProjectsBoard.jsx'
-import ServicesHero from '../sections/services/ServicesHero.jsx'
+import PageHero from '../components/shared/PageHero.jsx'
 import { LOCATIONS, PROJECTS } from '../data/projects.js'
 import usePageTitle from '../hooks/usePageTitle.js'
 import { useCallback } from 'react'
@@ -57,7 +57,7 @@ export default function ProjectsPage() {
       {/* the same header as the Services page (2026-12-04, asked for): the plant
           photo shown clearly across the whole header, the words, buttons and the
           figure on the left */}
-      <ServicesHero
+      <PageHero
         label="Proven Portfolio"
         title="Project"
         accent="Experience"

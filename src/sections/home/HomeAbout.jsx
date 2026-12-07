@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import { ABOUT } from '../../data/home.js'
-import './About.css'
+import './HomeAbout.css'
 import { rsp } from '../../components/ui/Img.jsx'
 
 /* About (home): a big photo in a plain rounded frame on the left, and beside it
@@ -35,7 +35,7 @@ const up = (reduce, delay = 0) => ({
   transition: { duration: 0.7, ease: EASE, delay },
 })
 
-export default function About() {
+export default function HomeAbout() {
   const reduce = useReducedMotion()
   const frameRef = useRef(null)
   const inView = useInView(frameRef, { margin: '0px 0px -10% 0px' })

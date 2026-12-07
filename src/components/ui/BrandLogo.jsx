@@ -9,7 +9,7 @@ import './BrandLogo.css'
    about 120 KB together), and the animation below is the original file's script,
    unchanged in its drawing (same coordinates, clip shape, timings and colours). It
    runs only while the logo is on screen and the tab is visible; with reduced motion
-   it stays still. (The original file is kept in archive/brand/.)
+   it stays still. (The original file is in the git history: public/brand/rtechh-logo-animated.html.)
    Size it with `width`; the logo keeps its own 875:1040 proportions. */
 
 const S = 1254 // the drawing's own coordinates

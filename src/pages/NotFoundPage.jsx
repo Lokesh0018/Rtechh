@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import usePageTitle from '../hooks/usePageTitle.js'
 
-export default function NotFound() {
+export default function NotFoundPage() {
   usePageTitle('Page not found')
   return (
     <div className="pg nf">

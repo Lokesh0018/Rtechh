@@ -1,8 +1,8 @@
 import { m as motion, useReducedMotion } from 'framer-motion'
-import { EASE } from '../ui/Reveal.jsx'
-import { StatValue } from './ServiceHero.jsx'
+import { EASE } from '../../components/ui/Reveal.jsx'
+import StatValue from '../../components/ui/StatValue.jsx'
 import './ServiceHeroWide.css'
-import Img, { rsp } from '../ui/Img.jsx'
+import Img, { rsp } from '../../components/ui/Img.jsx'
 
 /* Full-width photo hero (service pages, the Services page): one industrial
    photograph edge to edge, a soft dark shade for reading, an optional breadcrumb,

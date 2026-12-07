@@ -2,12 +2,12 @@ import { m as motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, CalendarDays, Globe2, Layers, PencilRuler } from 'lucide-react'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { StatValue } from '../../components/shared/ServiceHero.jsx'
-import { EASE } from '../../components/ui/Reveal.jsx'
+import StatValue from '../ui/StatValue.jsx'
+import { EASE } from '../ui/Reveal.jsx'
 import { getLenis } from '../../hooks/useLenis.js'
 import usePauseOffscreen from '../../hooks/usePauseOffscreen.js'
-import './ServicesHero.css'
-import Img, { srcSetOf } from '../../components/ui/Img.jsx'
+import './PageHero.css'
+import Img, { srcSetOf } from '../ui/Img.jsx'
 
 /* Services page header (2026-12-04): its own hero instead of the shared photo header,
    in the same family as the About hero. Navy ground with a faint blueprint grid; the
@@ -21,7 +21,7 @@ import Img, { srcSetOf } from '../../components/ui/Img.jsx'
    each with its flag) for a wider card with the flags; `variant="projects"` adds
    a slow zoom on the photo (paused off screen) and thin orange corner marks. */
 
-export default function ServicesHero({
+export default function PageHero({
   services = [],
   capabilities = [],
   image,

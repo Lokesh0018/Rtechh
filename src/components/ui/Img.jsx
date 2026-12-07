@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { IMAGE_SIZES } from '../../data/imageSizes.js'
 
 /* A photo that loads only as large as it is shown (2026-12-05, performance audit C2).
-   scripts/images.py writes WebP copies of every photo 240 / 480 / 960 / 1600 /
+   scripts/generate-image-sizes.py writes WebP copies of every photo 240 / 480 / 960 / 1600 /
    2400 px wide (and a full-size WebP of each JPG / PNG) to public/images/_r and lists
    them in data/imageSizes.js; this offers them to the browser as a srcset, so a phone
    or a small card gets a small file and a large screen a large one.

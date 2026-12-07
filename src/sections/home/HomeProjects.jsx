@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import { PROJECTS } from '../../data/home.js'
 import usePauseOffscreen from '../../hooks/usePauseOffscreen.js'
-import './Projects.css'
+import './HomeProjects.css'
 import Img from '../../components/ui/Img.jsx'
 
 /* Featured projects (home): a light section with a centred heading and a row of tall
@@ -39,7 +39,7 @@ function Card({ p, copy }) {
   )
 }
 
-export default function Projects() {
+export default function HomeProjects() {
   const rootRef = useRef(null)
   usePauseOffscreen(rootRef) // the endless photo strip rests while off screen
   const reduce = useReducedMotion()

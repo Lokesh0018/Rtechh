@@ -3,7 +3,7 @@
    Projects grid and Key Highlights — light ground, a pill label, the heading's
    last word in blue, white rounded cards with the photo, its number, the area in
    blue, title, text and tag chips; navy / blue / orange.
-   (The old header rules for this page were removed: it now uses ServicesHero.)
+   (The old header rules for this page were removed: it now uses PageHero.)
    ========================================================================== */
 .egp {
   padding-block: clamp(56px, 7vw, 100px);

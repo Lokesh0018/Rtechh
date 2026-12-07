@@ -1,7 +1,7 @@
 import { m as motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, Award, CalendarDays, CheckCircle2, Gauge, MapPin } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { StatValue } from '../../components/shared/ServiceHero.jsx'
+import StatValue from '../../components/ui/StatValue.jsx'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import './AboutHero.css'
 import Img from '../../components/ui/Img.jsx'

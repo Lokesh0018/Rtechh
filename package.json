@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/static-routes.mjs",
+    "build": "vite build && node scripts/build-static-routes.mjs",
     "preview": "vite preview",
     "deploy": "npm run build && firebase deploy --only hosting:rtechh"
   },

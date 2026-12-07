@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import { HERO, HERO_SLIDES } from '../../data/home.js'
 import usePauseOffscreen from '../../hooks/usePauseOffscreen.js'
-import './Hero.css'
+import './HomeHero.css'
 import Img, { srcSetOf } from '../../components/ui/Img.jsx'
 
 /* Home hero: R TECHH's own text over a simple full-width slider of real project
@@ -28,7 +28,7 @@ const rise = (reduce, delay) => ({
   transition: { duration: 0.85, ease: EASE, delay },
 })
 
-export default function Hero() {
+export default function HomeHero() {
   const reduce = useReducedMotion()
   const ref = useRef(null)
   const touchX = useRef(null)

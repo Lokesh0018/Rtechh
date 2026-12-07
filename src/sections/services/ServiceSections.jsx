@@ -3,7 +3,6 @@ import { Check } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import './ServiceSections.css'
-import './ServiceSimple.css'
 import Img, { rsp } from '../../components/ui/Img.jsx'
 
 /* Service page sections (shared by all service pages). Every word, figure and photo

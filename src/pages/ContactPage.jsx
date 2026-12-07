@@ -6,7 +6,7 @@ import { CONTACT_PAGE as C } from '../data/pages.js'
 import { LOCATIONS } from '../data/projects.js'
 import { SERVICES } from '../data/services.js'
 import usePageTitle from '../hooks/usePageTitle.js'
-import ServicesHero from '../sections/services/ServicesHero.jsx'
+import PageHero from '../components/shared/PageHero.jsx'
 import './ContactPage.css'
 
 /* Contact page (2026-12-05, asked for: a complete new design).
@@ -174,7 +174,7 @@ export default function ContactPage() {
 
   return (
     <div className="pg pg-contact">
-      <ServicesHero
+      <PageHero
         label="Get in touch"
         title="Let's Discuss Your"
         accent="Next Project"

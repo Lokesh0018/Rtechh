@@ -5,7 +5,7 @@ import Footer from './components/layout/Footer.jsx'
 import Header from './components/layout/Header.jsx'
 import WhatsAppButton from './components/layout/WhatsAppButton.jsx'
 import useLenis, { getLenis } from './hooks/useLenis.js'
-import Home from './pages/Home.jsx'
+import HomePage from './pages/HomePage.jsx'
 
 // Inner pages are code-split: the home page no longer downloads their code
 // before it can show.
@@ -14,9 +14,9 @@ const ContactPage = lazy(() => import('./pages/ContactPage.jsx'))
 const EngineeringPage = lazy(() => import('./pages/EngineeringPage.jsx'))
 const GalleryPage = lazy(() => import('./pages/GalleryPage.jsx'))
 const GlobalPage = lazy(() => import('./pages/GlobalPage.jsx'))
-const NotFound = lazy(() => import('./pages/NotFound.jsx'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'))
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage.jsx'))
-const ServiceDetail = lazy(() => import('./pages/ServiceDetail.jsx'))
+const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage.jsx'))
 const ServicesPage = lazy(() => import('./pages/ServicesPage.jsx'))
 
 // shown for the fraction of a second while a page's code arrives
@@ -66,10 +66,10 @@ export default function App() {
           >
             <Suspense fallback={<PageLoading />}>
             <Routes location={location}>
-              <Route path="/" element={<Home />} />
+              <Route path="/" element={<HomePage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/services" element={<ServicesPage />} />
-              <Route path="/services/:slug" element={<ServiceDetail />} />
+              <Route path="/services/:slug" element={<ServiceDetailPage />} />
               <Route path="/projects" element={<ProjectsPage />} />
               {/* (the separate project page was removed: asked for) old addresses open
                   the project's window on the Projects page */}
@@ -78,7 +78,7 @@ export default function App() {
               <Route path="/gallery" element={<GalleryPage />} />
               <Route path="/global" element={<GlobalPage />} />
               <Route path="/contact" element={<ContactPage />} />
-              <Route path="*" element={<NotFound />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
             </Suspense>
         </motion.div>

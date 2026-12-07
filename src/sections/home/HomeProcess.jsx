@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import { PROCESS } from '../../data/home.js'
-import './Process.css'
+import './HomeProcess.css'
 import { rsp } from '../../components/ui/Img.jsx'
 
 /* Our Process (home), redesigned 2026-12-02 (asked for: "change completely"): a
@@ -29,7 +29,7 @@ const up = (reduce, delay = 0) => ({
   transition: { duration: 0.7, ease: EASE, delay },
 })
 
-export default function Process() {
+export default function HomeProcess() {
   const reduce = useReducedMotion()
   const [active, setActive] = useState(0)
   const rootRef = useRef(null)

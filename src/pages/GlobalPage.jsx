@@ -1,9 +1,9 @@
 import EnquiryBand from '../components/shared/EnquiryBand.jsx'
-import { COUNTRY_CODE } from '../components/shared/ProjectsHero.jsx'
+import { COUNTRY_CODE } from '../data/countries.js'
 import { LOCATIONS } from '../data/projects.js'
 import usePageTitle from '../hooks/usePageTitle.js'
 import GlobalFootprint from '../sections/global/GlobalFootprint.jsx'
-import ServicesHero from '../sections/services/ServicesHero.jsx'
+import PageHero from '../components/shared/PageHero.jsx'
 import './GlobalPage.css'
 
 /* Global page: the shared page header over the office-wall picture, then where we
@@ -21,14 +21,14 @@ export default function GlobalPage() {
           a card with their flags, over the office-wall picture with its printed
           words taken off the marble. (Before: the picture with the words in it,
           global-hero-desktop / -mobile.webp, removed 2026-12-05; in git history.) */}
-      <ServicesHero
+      <PageHero
         variant="projects"
         label="International footprint"
         title="Global Project"
         accent="Presence"
         intro={`Ferro alloy and furnace projects for clients in ${LOCATIONS.length} countries, delivered from our base in Visakhapatnam, India.`}
         // 2200 px for laptops (145 KB); phones only show the plain marble on the left,
-        // so they get that part alone (31 KB). Full-size master: archive/images/global/global-hero-clean.webp
+        // so they get that part alone (31 KB). Full-size master: in the git history (archive/images/global/global-hero-clean.webp)
         image="/images/global/global-hero-wide.webp"
         imagePhone="/images/global/global-hero-phone.webp"
         imageAlt="R TECHH Prowess Private Limited — a world map on the head office wall"
