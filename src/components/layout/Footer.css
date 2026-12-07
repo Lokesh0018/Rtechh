@@ -448,3 +448,247 @@
     pointer-events: none;
   }
 }
+
+/* ======================================================================
+   Phones (2026-12-07, asked for: a better footer on phones). The quick links
+   get a heading like "Contact us" and become tappable tiles; WhatsApp is a full
+   width button; each contact line is a soft card with each phone number on its
+   own line; the bottom row is centred and kept clear of the WhatsApp button.
+   ====================================================================== */
+.sf-quick-h {
+  display: none;
+}
+@media (max-width: 680px) {
+  .sf-main {
+    gap: 30px;
+    padding-top: 30px;
+    padding-bottom: 22px;
+  }
+  /* quick links */
+  .sf-quick-h {
+    display: flex;
+    margin-top: 26px;
+    margin-bottom: 12px;
+  }
+  .sf-quick {
+    gap: 8px;
+    margin-top: 0;
+  }
+  .sf-quick a {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #e2ecf6;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(150, 200, 235, 0.14);
+    border-radius: 12px;
+  }
+  .sf-quick a::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    opacity: 0.45;
+    transform: rotate(45deg);
+  }
+  .sf-quick a:active {
+    background: rgba(240, 122, 26, 0.14);
+    border-color: rgba(240, 122, 26, 0.45);
+  }
+  .sf .sf-wa {
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 14px;
+  }
+
+  /* contact: each line a soft card */
+  .sf-contact {
+    gap: 10px;
+  }
+  .sf-contact li {
+    align-items: center;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(150, 200, 235, 0.14);
+    border-radius: 14px;
+  }
+  .sf-ico {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+  .sf-phones {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sf-phones a,
+  .sf-contact li > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    font-size: 1rem;
+  }
+  .sf-contact address {
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  /* bottom row: centred, clear of the round WhatsApp button */
+  .sf-base {
+    align-items: center;
+    gap: 14px;
+    padding-top: 18px;
+    padding-right: 0;
+    padding-bottom: 96px;
+    text-align: center;
+  }
+  .sf-copy {
+    order: 3;
+    font-size: 0.82rem;
+  }
+  .sf-top {
+    order: 1;
+  }
+  .sf-credit {
+    order: 2;
+  }
+}
+
+/* ======================================================================
+   Desktop (2026-12-07, asked for: a better footer on desktop). Four even
+   columns: brand (logo, a line about the company, WhatsApp) | quick links
+   (now with a heading like the others) | contact | services (one list). The
+   brand block spans the first two columns as a subgrid, so the page order and
+   the phone / tablet layouts stay as they are.
+   ====================================================================== */
+.sf-about {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .sf-main {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.6fr) minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: clamp(28px, 3.2vw, 56px);
+    padding-block: clamp(40px, 3.6vw, 56px) clamp(26px, 2.4vw, 36px);
+  }
+
+  /* brand: logo, about line and WhatsApp in column 1; quick links in column 2 */
+  .sf-brand {
+    grid-column: 1 / 3;
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: auto auto 1fr;
+    align-content: start;
+  }
+  .sf-logo {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+  }
+  .sf-about {
+    grid-column: 1;
+    grid-row: 2;
+    display: block;
+    max-width: 40ch;
+    margin: 18px 0 0;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--sf-muted);
+  }
+  .sf-brand .sf-wa {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: start;
+    justify-self: start;
+    margin-top: 20px;
+  }
+  .sf-brand nav {
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+  .sf-quick-h {
+    display: flex;
+  }
+  .sf-quick {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    margin-top: 0;
+  }
+
+  /* quick links and services: one list each, a small marker that slides in on hover */
+  .sf-quick a,
+  .sf-list a {
+    position: relative;
+    min-height: 0;
+    padding-block: 5px;
+    font-size: 0.92rem;
+    color: var(--sf-text);
+    transition:
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+  .sf-quick a:hover,
+  .sf-list a:hover {
+    color: #ffffff;
+    transform: translateX(3px);
+  }
+  .sf-quick a::before {
+    content: '';
+    width: 0;
+    height: 2px;
+    margin-right: 0;
+    border-radius: 2px;
+    background: #f59a23;
+    transition:
+      width 0.2s ease,
+      margin-right 0.2s ease;
+  }
+  .sf-quick a:hover::before {
+    width: 10px;
+    margin-right: 8px;
+  }
+  .sf-list {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .sf-list a:hover svg {
+    transform: none;
+  }
+
+  /* contact: no extra indent now the columns are even */
+  .sf-contact-col {
+    padding-left: 0;
+  }
+  .sf-contact {
+    gap: 14px;
+  }
+  .sf-contact li {
+    font-size: 0.9rem;
+  }
+
+  /* the setting sun: under the last service ("Complete EPC Projects"), now one list */
+  .sf-sun {
+    left: 42%;
+  }
+
+  /* bottom row: copyright under the brand column */
+  .sf-copy {
+    width: auto;
+  }
+}
+@media (min-width: 1100px) and (prefers-reduced-motion: reduce) {
+  .sf-quick a,
+  .sf-list a,
+  .sf-quick a::before {
+    transition: none;
+  }
+  .sf-quick a:hover,
+  .sf-list a:hover {
+    transform: none;
+  }
+}

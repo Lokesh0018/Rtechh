@@ -96,6 +96,8 @@ export default function Footer() {
               </span>
             </Link>
             <nav aria-label="Quick links">
+              {/* (phones only: the links get a heading like "Contact us") */}
+              <h2 className="sf-h sf-quick-h">Quick links</h2>
               <ul className="sf-quick">
                 {NAV.map((l) => (
                   <li key={l.label}>
@@ -104,6 +106,8 @@ export default function Footer() {
                 ))}
               </ul>
             </nav>
+            {/* (desktop only: a line about the company under the logo) */}
+            <p className="sf-about">{FOOTER.summary}</p>
             <a className="sf-wa" href={FOOTER.whatsapp} target="_blank" rel="noopener noreferrer">
               <MessageCircle size={16} aria-hidden="true" />
               Chat on WhatsApp
