@@ -5,10 +5,12 @@ import Footer from './components/layout/Footer.jsx'
 import Header from './components/layout/Header.jsx'
 import WhatsAppButton from './components/layout/WhatsAppButton.jsx'
 import useLenis, { getLenis } from './hooks/useLenis.js'
-import HomePage from './pages/HomePage.jsx'
 
 // Inner pages are code-split: the home page no longer downloads their code
 // before it can show.
+// (the Home page too: its sections and text no longer ride along with every other
+// page; its first photo is still fetched early by index.html — review P4)
+const HomePage = lazy(() => import('./pages/HomePage.jsx'))
 const AboutPage = lazy(() => import('./pages/AboutPage.jsx'))
 const ContactPage = lazy(() => import('./pages/ContactPage.jsx'))
 const EngineeringPage = lazy(() => import('./pages/EngineeringPage.jsx'))

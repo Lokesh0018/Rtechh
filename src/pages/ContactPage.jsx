@@ -1,10 +1,10 @@
 ﻿import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Building2, CheckCircle2, ChevronDown, ClipboardList, Headset, Mail, Map as MapIcon, MapPin, MessageCircle, Navigation, Phone, PhoneCall, Send, User, Users } from 'lucide-react'
+import { ArrowUpRight, Building2, CheckCircle2, ChevronDown, ClipboardList, Headset, Mail, MapPin, MessageCircle, Navigation, Phone, PhoneCall, Send, User, Users } from 'lucide-react'
 import { useState } from 'react'
 import { EASE } from '../components/ui/Reveal.jsx'
 import { CONTACT_PAGE as C } from '../data/pages.js'
 import { LOCATIONS } from '../data/projects.js'
-import { SERVICES } from '../data/services.js'
+import { SERVICE_NAMES } from '../data/serviceNames.js'
 import usePageTitle from '../hooks/usePageTitle.js'
 import PageHero from '../components/shared/PageHero.jsx'
 import './ContactPage.css'
@@ -91,7 +91,7 @@ const FAQ = [
   },
   {
     q: 'What services can you provide?',
-    a: `${SERVICES.map((x) => x.title).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`,
+    a: `${SERVICE_NAMES.join(', ').replace(/, ([^,]*)$/, ' and $1')}.`,
   },
   {
     q: 'Can you upgrade or troubleshoot an existing furnace?',
@@ -131,7 +131,6 @@ export default function ContactPage() {
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(null)
   const [open, setOpen] = useState(0) // the FAQ answer shown
-  const [mapOn, setMapOn] = useState(false) // the Google map, loaded on request
   const on = (k) => (e) => setV((x) => ({ ...x, [k]: e.target.value }))
 
   const submit = (e) => {
@@ -432,21 +431,9 @@ export default function ContactPage() {
       <section className="ctn-visit" aria-labelledby="ctn-visit-title">
         <div className="frame">
           <motion.div className="ctn-map" {...rise(reduce)}>
-            {/* the Google map loads only when asked for (it is 0.5–1 MB of Google's
-                code and tiles); until then a light stand-in with the button */}
-            {mapOn ? (
-              <iframe title="R TECHH head office on the map" src={C.map.embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-            ) : (
-              <div className="ctn-map-stand">
-                <span className="ctn-map-pin" aria-hidden="true">
-                  <MapPin size={26} />
-                </span>
-                <button type="button" className="ctn-map-load" onClick={() => setMapOn(true)}>
-                  <MapIcon size={17} aria-hidden="true" />
-                  Show map
-                </button>
-              </div>
-            )}
+            {/* the Google map, loaded as the visitor nears it (asked for, 2026-12-07:
+                shown at the end of the page again, not behind a "Show map" button) */}
+            <iframe title="R TECHH head office on the map" src={C.map.embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             <div className="ctn-office">
               <span className="ctn-office-ico" aria-hidden="true">
                 <MapPin size={20} />

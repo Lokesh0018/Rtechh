@@ -4,10 +4,15 @@ import { useEffect } from 'react'
 let instance = null
 export const getLenis = () => instance
 
-/* Smooth wheel scrolling for the whole site. Skipped for reduced-motion users. */
+/* Smooth wheel scrolling for the whole site (mouse and trackpad). Skipped for
+   reduced-motion users and on touch screens. */
 export default function useLenis() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // touch screens (phones, tablets) already scroll smoothly on their own: no Lenis
+    // there, the page scrolls natively (review P5). Callers of getLenis() fall back to
+    // window.scrollTo / scrollIntoView when it returns null.
+    if (window.matchMedia('(pointer: coarse)').matches) return
     const lenis = new Lenis({ duration: 1.1, smoothWheel: true })
     instance = lenis
 

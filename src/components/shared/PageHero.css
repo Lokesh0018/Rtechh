@@ -630,3 +630,31 @@
     transform: none;
   }
 }
+
+/* phones and upright tablets: a picture shown whole at the centre of the header
+   (Global: the gold name and world map from the office-wall picture), its edges faded
+   into the background so it sits on the marble without a frame */
+.svh-phone-art {
+  display: none;
+}
+@media (max-width: 899px) {
+  /* (header.svh … img.svh-phone-art: beats the .svh-bg img fill / crop / slow-zoom rules) */
+  header.svh .svh-bg img.svh-phone-art {
+    object-fit: contain;
+    object-position: 50% 50% !important;
+    animation: none;
+    filter: none;
+  }
+  .svh-phone-art {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: min(96vw, 560px);
+    height: auto;
+    translate: -50% -50%;
+    -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+    pointer-events: none;
+  }
+}

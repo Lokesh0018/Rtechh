@@ -27,6 +27,8 @@ const PATH = [
 const SPOUT = { x: 662, y: 530 }
 const POOL = { x: 696, y: 649, rx: 88, ry: 11 }
 const BATH = { cx: 600, cy: 451, rx: 104, ry: 12 }
+const INTRO_S = 6 // seconds at full frame rate
+const CALM_MS = 50 // then a frame every 50 ms (about 20 a second)
 const Y0 = PATH[0].y
 const Y1 = PATH[PATH.length - 1].y
 
@@ -71,6 +73,7 @@ export default function BrandLogo({ width = 56, className = '' }) {
     let reduce = !!motionQuery?.matches
     let elapsed = 0
     let rafId = null
+    let sleepId = null // between frames once the intro is over
     let ready = false
     let onScreen = false
     let alive = true
@@ -133,7 +136,7 @@ export default function BrandLogo({ width = 56, className = '' }) {
     const frame = (now) => {
       rafId = null
       const realDt = Math.max(0, (now - last) / 1000)
-      const dt = Math.min(realDt, 0.05)
+      const dt = Math.min(realDt, 0.1) // (up to 0.1 s: steps of ~0.05 s once calm)
       last = now
       if (!reduce) elapsed += realDt
       setRotation(reduce ? 0 : elapsed)
@@ -267,11 +270,23 @@ export default function BrandLogo({ width = 56, className = '' }) {
         }
         ctx.globalCompositeOperation = 'source-over'
       }
-      if (!reduce && !document.hidden && onScreen) rafId = requestAnimationFrame(frame)
+      if (!reduce && !document.hidden && onScreen) {
+        // full rate for the intro (spin-up and the bright moment), then about 20
+        // frames a second — the slow rings and the flicker look the same, and the
+        // page is otherwise idle between frames (performance review P2)
+        if (elapsed < INTRO_S) rafId = requestAnimationFrame(frame)
+        else
+          sleepId = setTimeout(() => {
+            sleepId = null
+            rafId = requestAnimationFrame(frame)
+          }, CALM_MS)
+      }
     }
 
     // start / stop: runs only when the artwork is ready, on screen, the tab visible
     const sync = () => {
+      clearTimeout(sleepId)
+      sleepId = null
       if (rafId !== null) {
         cancelAnimationFrame(rafId)
         rafId = null
@@ -311,6 +326,7 @@ export default function BrandLogo({ width = 56, className = '' }) {
 
     return () => {
       alive = false
+      clearTimeout(sleepId)
       if (rafId !== null) cancelAnimationFrame(rafId)
       ro.disconnect()
       io.disconnect()

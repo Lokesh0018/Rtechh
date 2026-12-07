@@ -31,6 +31,8 @@ export default function GlobalPage() {
         // so they get that part alone (31 KB). Full-size master: in the git history (archive/images/global/global-hero-clean.webp)
         image="/images/global/global-hero-wide.webp"
         imagePhone="/images/global/global-hero-phone.webp"
+        // phones: the gold name and the world map at the centre, on the marble
+        phoneArt="/images/global/global-hero-map-phone.webp"
         imageAlt="R TECHH Prowess Private Limited — a world map on the head office wall"
         focus="60% 42%"
         focusPhone="50% 50%"

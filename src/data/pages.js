@@ -1,7 +1,7 @@
 // Content for the About, Engineering, Gallery and Contact pages.
 // SOURCE: rsagroups.com about.html, insights.html, gallery.html, contact.html,
 // thinking-rs.html and thinking-future.html — text verbatim, company name → R TECHH.
-import { BRAND } from './home.js'
+import { BRAND } from './site.js'
 
 /* ================================ ABOUT ================================ */
 export const ABOUT_PAGE = {

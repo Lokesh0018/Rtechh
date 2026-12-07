@@ -1,7 +1,8 @@
 import { ArrowRight, ArrowUpRight, Mail, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Reveal } from '../../components/ui/Reveal.jsx'
-import { CTA, FOOTER, METRICS } from '../../data/home.js'
+import { CTA, METRICS } from '../../data/home.js'
+import { FOOTER } from '../../data/site.js'
 import './HomeCta.css'
 import Img from '../../components/ui/Img.jsx'
 

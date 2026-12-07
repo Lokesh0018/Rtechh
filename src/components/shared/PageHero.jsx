@@ -38,6 +38,7 @@ export default function PageHero({
   places, // [{ name, flag }]: a card with the count and the flags
   variant,
   imagePhone, // an upright photo for phones and upright tablets
+  phoneArt, // phones only: a picture shown whole at the centre, edges faded into the background (Global: the map)
   focusPhone,
   secondary = { label: 'Get in Touch', to: '/contact' },
   extra, // anything more under the buttons (Contact: the quick-contact card)
@@ -77,6 +78,7 @@ export default function PageHero({
           {imagePhone && <source media="(max-width: 899px)" srcSet={srcSetOf(imagePhone) || imagePhone} sizes="100vw" />}
           <Img src={image} alt={imageAlt} style={{ objectPosition: focus, '--focus-phone': focusPhone || focus }} fetchPriority="high" />
         </picture>
+        {phoneArt && <img className="svh-phone-art" src={phoneArt} alt="" aria-hidden="true" fetchPriority="high" />}
       </motion.div>
       <span className="svh-shade" aria-hidden="true" />
       <div className="svh-grid-bg" aria-hidden="true" />

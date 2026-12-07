@@ -33,8 +33,13 @@ export function sizedSrc(src, want = 960) {
   return w ? `${base(src)}-${w}.webp` : src
 }
 
-export default function Img({ src, sizes, ...rest }) {
+export default function Img({ src, sizes, style, ...rest }) {
   const set = srcSetOf(src)
+  // the photo's own shape, so its box is reserved before it loads (no jump). Passed as
+  // --ar and applied by a zero-specificity rule in styles/base.css, so any stylesheet
+  // that sets the picture's size or aspect-ratio still wins.
+  const m = src && IMAGE_SIZES[src]
+  const box = m ? { '--ar': `${m.w} / ${m.h}`, ...style } : style
   const ref = useRef(null)
   const measure = Boolean(set && !sizes && !rest.fetchPriority)
   const [laidOut, setLaidOut] = useState(null)
@@ -47,10 +52,10 @@ export default function Img({ src, sizes, ...rest }) {
     setLaidOut(w > 0 ? `${Math.ceil(w)}px` : '100vw')
   }, [measure, src])
 
-  if (!set) return <img ref={ref} src={src} {...rest} />
+  if (!set) return <img ref={ref} src={src} style={box} {...rest} />
   // until measured (a moment before the first paint): no file chosen yet
-  if (measure && !laidOut) return <img ref={ref} {...rest} />
-  return <img ref={ref} src={sizedSrc(src, 960)} srcSet={set} sizes={sizes || laidOut || '100vw'} {...rest} />
+  if (measure && !laidOut) return <img ref={ref} style={box} {...rest} />
+  return <img ref={ref} src={sizedSrc(src, 960)} srcSet={set} sizes={sizes || laidOut || '100vw'} style={box} {...rest} />
 }
 
 // props for pictures that cannot use <Img> (animated motion.img, preloads):
@@ -58,4 +63,13 @@ export default function Img({ src, sizes, ...rest }) {
 export function rsp(src, sizes = '100vw') {
   const set = srcSetOf(src)
   return set ? { src: sizedSrc(src, 960), srcSet: set, sizes } : { src }
+}
+
+// the photo at its full original size, as WebP (the full-size copy of a JPG / PNG,
+// made at quality 90 — same pixels, much smaller); a WebP original is returned as it
+// is. For pictures that must show the whole photo: the Gallery, the photo viewer.
+export function fullSrc(src) {
+  const m = src && IMAGE_SIZES[src]
+  if (!m || m.v[m.v.length - 1] !== m.w) return src
+  return `${base(src)}-${m.w}.webp`
 }

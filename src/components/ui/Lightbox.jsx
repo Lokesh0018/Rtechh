@@ -6,7 +6,7 @@ import { createPortal } from 'react-dom'
 import { getLenis } from '../../hooks/useLenis.js'
 import { EASE } from './Reveal.jsx'
 import './Lightbox.css'
-import Img from './Img.jsx'
+import Img, { fullSrc } from './Img.jsx'
 
 /* Full-screen photo viewer with previous/next, keyboard (Esc, ←, →) and focus return.
    items: [{ src, title, tag?, text?, alt? }] · index: number | null
@@ -131,7 +131,7 @@ export default function Lightbox({ items, index, onChange, label = 'Photo', vari
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.img
                       key={item.src}
-                      src={item.src} /* opened: always the original, full quality */
+                      src={fullSrc(item.src)} /* opened: the full-size photo */
                       alt={item.alt || item.title || ''}
                       draggable="false"
                       initial={{ opacity: 0, scale: 0.94 }}
@@ -243,7 +243,7 @@ export default function Lightbox({ items, index, onChange, label = 'Photo', vari
             </>
           )}
           <motion.figure key={item.src + index} className="lbx-fig" initial={{ opacity: 0, scale: 0.97, y: 14 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.4, ease: EASE }} onClick={(e) => e.stopPropagation()}>
-            <img src={item.src} alt={item.alt || item.title || ''} /* opened: the original */ />
+            <img src={fullSrc(item.src)} alt={item.alt || item.title || ''} /* opened: the full-size photo */ />
             <figcaption>
               <span className="lbx-meta">
                 {item.tag && <span className="lbx-tag">{item.tag}</span>}

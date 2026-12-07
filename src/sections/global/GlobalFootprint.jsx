@@ -16,7 +16,10 @@ import Img from '../../components/ui/Img.jsx'
    from the head office in Visakhapatnam; under it the eight countries as tabs.
    Right: the chosen country — flag, name, region and its key projects from the
    records, with the way on to the Projects page. The countries come round one after
-   another while the card is on screen (stops on hover or once one is picked). */
+   another every few seconds while the card is on screen (asked for, 2026-12-07);
+   a country the visitor picks stays a little longer before the round carries on,
+   and it rests while keyboard focus is inside the card. (Before: it stopped on hover
+   — nearly always, the card is large — and for good after one pick.) */
 
 // the dotted map: this part (in px) of the 2872 × 1401 office-wall picture
 const MAP = { x: 1479, y: 618, w: 362, h: 222 }
@@ -24,7 +27,8 @@ const toMap = (lat, lng) => {
   const m = 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * ((lat * Math.PI) / 180)))
   return { x: 1070 + (lng + 180) * 2.525 - MAP.x, y: 770.3 - 152.3 * m - MAP.y }
 }
-const TOUR_MS = 4200
+const TOUR_MS = 4500 // each country in turn
+const HOLD_MS = 12000 // after a pick, the chosen country stays this long
 
 const short = (name) => name.replace('United Arab Emirates (Dubai)', 'UAE')
 const flagOf = (name) => `/images/flags/${(COUNTRY_CODE[name] || '').toLowerCase()}.svg`
@@ -48,20 +52,22 @@ export default function GlobalFootprint({ id, locations }) {
   const inView = useInView(ref, { amount: 0.35 })
   const homeIdx = Math.max(0, locations.findIndex((l) => l.country === 'India'))
   const [active, setActive] = useState(homeIdx)
-  const [held, setHeld] = useState(false) // a country was picked: no more touring
-  const [hover, setHover] = useState(false)
+  const holdUntil = useRef(0) // after a pick: no change before this time
+  const [focusIn, setFocusIn] = useState(false) // keyboard focus inside the card
   const pts = locations.map((l) => toMap(l.lat, l.lng))
   const home = pts[homeIdx]
   const regions = [...new Set(locations.map((l) => l.region))]
 
+  // the round: next country every TOUR_MS (longer right after a pick)
   useEffect(() => {
-    if (reduce || !inView || held || hover) return
-    const t = setTimeout(() => setActive((a) => (a + 1) % locations.length), TOUR_MS)
+    if (reduce || !inView || focusIn) return
+    const wait = Math.max(TOUR_MS, holdUntil.current - Date.now())
+    const t = setTimeout(() => setActive((a) => (a + 1) % locations.length), wait)
     return () => clearTimeout(t)
-  }, [active, inView, held, hover, reduce, locations.length])
+  }, [active, inView, focusIn, reduce, locations.length])
 
   const pick = (i) => {
-    setHeld(true)
+    holdUntil.current = Date.now() + HOLD_MS
     setActive(i)
   }
   // each route: from the head office, bowing northwards (as flight paths on a flat
@@ -109,8 +115,8 @@ export default function GlobalFootprint({ id, locations }) {
 
         <motion.div
           className="gfp-card"
-          onMouseEnter={() => setHover(true)}
-          onMouseLeave={() => setHover(false)}
+          onFocus={(e) => e.target.matches(':focus-visible') && setFocusIn(true)}
+          onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocusIn(false)}
           initial={reduce ? false : { opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}

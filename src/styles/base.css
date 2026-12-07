@@ -1112,3 +1112,10 @@ so components adapt without new markup. */
 [data-offscreen] * {
   animation-play-state: paused !important;
 }
+
+/* Photos drawn by <Img> (components/ui/Img.jsx) pass their own shape as --ar so the
+   space is reserved before they load. :where() keeps this rule at zero specificity:
+   any rule that sizes a picture or gives it another aspect-ratio wins. */
+:where(img) {
+  aspect-ratio: var(--ar, auto);
+}

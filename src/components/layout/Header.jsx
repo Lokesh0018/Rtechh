@@ -2,7 +2,7 @@ import { AnimatePresence, m as motion, useMotionValueEvent, useScroll } from 'fr
 import { ArrowRight, ChevronDown, Mail, Menu, Phone, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { BRAND, FOOTER, NAV, PROJECTS_DROP, SERVICES_DROP, TAGLINE } from '../../data/home.js'
+import { BRAND, FOOTER, NAV, PROJECTS_DROP, SERVICES_DROP, TAGLINE } from '../../data/site.js'
 import { getLenis } from '../../hooks/useLenis.js'
 import BrandLogo from '../ui/BrandLogo.jsx'
 import NavDrop from './NavDrop.jsx'

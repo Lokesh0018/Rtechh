@@ -1,4 +1,4 @@
-import { FOOTER } from '../../data/home.js'
+import { FOOTER } from '../../data/site.js'
 
 export default function WhatsAppButton() {
   return (
