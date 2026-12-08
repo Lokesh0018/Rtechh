@@ -2,7 +2,7 @@ import { AnimatePresence, m as motion, useMotionValueEvent, useScroll } from 'fr
 import { ArrowRight, ChevronDown, Mail, Menu, Phone, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { BRAND, FOOTER, NAV, PROJECTS_DROP, SERVICES_DROP, TAGLINE } from '../../data/site.js'
+import { BRAND, BRAND_ONE_WORD, FOOTER, NAV, PROJECTS_DROP, SERVICES_DROP, TAGLINE } from '../../data/site.js'
 import { getLenis } from '../../hooks/useLenis.js'
 import BrandLogo from '../ui/BrandLogo.jsx'
 import NavDrop from './NavDrop.jsx'
@@ -96,7 +96,7 @@ export default function Header() {
         transition={{ duration: 0.45, ease: EASE }}
       >
         <div className="frame header-bar">
-          <Link to="/" className="brand" aria-label={`${BRAND} — home`}>
+          <Link to="/" className="brand" aria-label={`${BRAND} (${BRAND_ONE_WORD}) — home`}>
             <BrandLogo width={46} />
             <span className="brand-text">
               <span className="brand-name">{BRAND}</span>

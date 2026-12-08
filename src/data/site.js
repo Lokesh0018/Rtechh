@@ -4,6 +4,13 @@
 // SOURCE: https://rsagroups.com/home, as home.js.
 
 export const BRAND = 'R TECHH'
+// the name as one word, as people type it into search ("rtechh"); Google reads
+// "R TECHH" as the words "r" and "techh", so it is also written this way (2026-12-07)
+export const BRAND_ONE_WORD = 'RTECHH'
+// the company's earlier name ("We entered as RS Associates in the Ferro World", home.js);
+// written into the footer, page descriptions and structured data so a search for
+// "RS Associates" finds the site (asked for, 2026-12-08)
+export const FORMER_NAME = 'RS Associates'
 export const TAGLINE = 'DESIGN • ENGINEERING • CONSTRUCTION'
 
 /* ---------------------------------------------------------------- navigation */
@@ -81,7 +88,7 @@ export const FOOTER = {
     { label: 'QA / QC Inspection', to: '/services/qa-qc-inspection' },
     { label: 'Complete EPC Projects', to: '/services/epc-projects' },
   ],
-  copyright: `© 2026 ${BRAND}. All Rights Reserved.`,
+  copyright: `© 2026 ${BRAND} (${BRAND_ONE_WORD}), formerly ${FORMER_NAME}. All Rights Reserved.`,
   motto: [], // removed at the client's request ("Think Ferro • Think Future")
   credit: { label: 'Developed by', name: 'SHM Technologies', href: 'https://shmtechnologies.com' },
 }

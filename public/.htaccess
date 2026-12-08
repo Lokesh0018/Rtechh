@@ -4,17 +4,22 @@
 Options -MultiViews
 DirectoryIndex index.html
 
-# Page addresses (/about, /global, /services/...) are handled by the React app:
-# anything that is not a real file or folder is answered with index.html, so a page
-# can be refreshed or opened from a link without a 404.
+# Every page address has its own folder with an index.html (scripts/build-static-routes.mjs),
+# so no catch-all is needed. Any other address gets 404.html (the app, which shows its
+# "page not found") with a real 404 status, so search engines do not index it.
+ErrorDocument 404 /404.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+  # one address per page for search engines: www.<domain> goes to <domain>
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 </IfModule>
+
+# text files (robots.txt, llms.txt, sitemap.xml) read as UTF-8
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .txt .xml .html
 
 # Compression for text files
 <IfModule mod_deflate.c>

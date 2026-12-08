@@ -3,8 +3,7 @@ import { ArrowUpRight, Building2, CheckCircle2, ChevronDown, ClipboardList, Head
 import { useState } from 'react'
 import { EASE } from '../components/ui/Reveal.jsx'
 import { CONTACT_PAGE as C } from '../data/pages.js'
-import { LOCATIONS } from '../data/projects.js'
-import { SERVICE_NAMES } from '../data/serviceNames.js'
+import { CONTACT_FAQ } from '../data/faq.js'
 import usePageTitle from '../hooks/usePageTitle.js'
 import PageHero from '../components/shared/PageHero.jsx'
 import './ContactPage.css'
@@ -78,26 +77,8 @@ const STEPS = [
   { Icon: Send, title: 'Proposal', text: 'You receive a clear scope and offer for your project.' },
 ]
 
-// common questions, answered from the site's own data (services, project countries)
-const COUNTRIES = LOCATIONS.map((l) => l.country.replace(/ \(Dubai\)$/, ''))
-const FAQ = [
-  {
-    q: 'What should I include in my enquiry?',
-    a: 'The furnace capacity (MVA), the ferro alloy you plan to produce, the site location and the scope you need from us — design, equipment, construction or a complete EPC. Drawings or specifications help; you can send them by email or WhatsApp.',
-  },
-  {
-    q: 'Do you take up projects outside India?',
-    a: `Yes. Alongside India, our project records include ${COUNTRIES.filter((c) => c !== 'India').join(', ').replace(/, ([^,]*)$/, ' and $1')}.`,
-  },
-  {
-    q: 'What services can you provide?',
-    a: `${SERVICE_NAMES.join(', ').replace(/, ([^,]*)$/, ' and $1')}.`,
-  },
-  {
-    q: 'Can you upgrade or troubleshoot an existing furnace?',
-    a: 'Yes — furnace upgradation, commissioning and troubleshooting are part of our work. Choose the matching project type in the form and describe the current set-up.',
-  },
-]
+// common questions: src/data/faq.js (also written into the page's HTML for search engines)
+const FAQ = CONTACT_FAQ
 
 // size: 'half' (two to a row), 'third' (three to a row) or 'wide' (the full row)
 function Field({ id, label, required, children, error, size = 'half', hint, icon: Icon }) {
