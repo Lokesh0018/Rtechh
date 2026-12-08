@@ -1,0 +1,42 @@
+keyword,category,intent,target_domain,target_url,gsc_impressions_16mo,gsc_avg_position,search_volume,difficulty,commercial_value,priority,notes
+rtechh,brand,navigational,both (self-canonical),/,0,not shown,not available (no keyword tool),low (estimate),high,Critical,"Name was only written 'R TECHH'; one-word RTECHH added 2026-12-07"
+r techh,brand,navigational,both,/,0,not shown,not available,low (estimate),high,High,
+rtechh visakhapatnam,brand + local,navigational,both,/contact/,0,not shown,not available,low (estimate),high,High,Matches Google Business Profile
+rs associates visakhapatnam,brand (former name),navigational,both,/about/,0,not shown,not available,medium (estimate; common name),high,High,"Former name; added 2026-12-08"
+rs associates ferro alloy,brand (former name),navigational,both,/about/,0,not shown,not available,low (estimate),high,Medium,
+submerged arc furnace design,primary,commercial,both,/services/ferro-alloy-design-engineering/,0,not shown,not available,high (estimate; OEMs rank),high,High,
+ferro alloy plant design and engineering,primary,commercial,both,/services/ferro-alloy-design-engineering/,0,not shown,not available,medium (estimate),high,High,
+saf furnace detailed engineering,secondary,commercial,both,/services/basic-detailed-design/,0,not shown,not available,medium (estimate),high,Medium,"Keep distinct from the design-engineering service page"
+ferro alloy plant epc contractor india,high-intent,transactional,both,/services/ferro-alloy-epc-contracts/,0,not shown,not available,medium (estimate),very high,High,"Competitors: Thermax, Eastern Metec"
+complete epc ferro alloy project,secondary,transactional,both,/services/epc-projects/,0,not shown,not available,medium (estimate),very high,Medium,"Second EPC page: avoid targeting the same phrase as ferro-alloy-epc-contracts"
+saf erection and commissioning,high-intent,transactional,both,/services/installation-commissioning/,0,not shown,not available,low (estimate),high,High,
+furnace upgrade,primary,commercial,both,/services/furnace-upgradation/,3,60.7,not available,medium (estimate),high,High,Real Search Console query
+furnace retrofitting,secondary,commercial,both,/services/furnace-upgradation/,1,76,not available,medium (estimate),high,Medium,Real Search Console query
+metal recovery plant,primary,commercial,both,/services/metal-recovery-plant/,17,21.9,not available,medium (estimate),high,Critical,"Best non-brand query; page 2-3. Strengthen page"
+slag metal recovery plant,long-tail,commercial,both,/services/metal-recovery-plant/,0,not shown,not available,low (estimate),high,High,
+jigging plant for ferro alloy slag,long-tail,commercial,both,/services/metal-recovery-plant/,0,not shown,not available,low (estimate),high,Medium,
+briquetting plant for ferro alloy fines,primary,commercial,both,/services/briquetting-plants/,0,not shown,not available,medium (estimate),high,High,
+sintering plant design,primary,commercial,both,/services/sintering-plants/,0,not shown,not available,medium (estimate),high,Medium,
+heavy steel fabrication visakhapatnam,local,transactional,both,/services/heavy-steel-fabrication-erection/,0,not shown,not available,low (estimate),high,High,
+heavy equipment fabrication vizag,local,transactional,both,/services/heavy-equipment-fabrication-supply-vizag/,0,not shown,not available,low (estimate),high,High,
+electrode column assembly saf,industry,commercial,both,/services/electrode-assembly/,0,not shown,not available,low (estimate),high,Medium,
+ferro alloy plant operation and maintenance,secondary,commercial,both,/services/om-services/,0,not shown,not available,low (estimate),medium,Medium,
+ferro alloy project management consultancy,secondary,commercial,both,/services/project-management-services/,0,not shown,not available,low (estimate),medium,Medium,
+qa qc inspection steel structures,secondary,commercial,both,/services/qa-qc-inspection/,0,not shown,not available,medium (estimate),medium,Low,
+arc furnace manufacturers in india,competitor/industry,commercial,both,/services/equipment-supply/,3,59.3,not available,high (estimate; OEMs),medium,Low,"Intent partly mismatched: R TECHH designs and supplies, not a furnace OEM"
+ferro alloy consultant visakhapatnam,local,commercial,both,/contact/,0,not shown,not available,low (estimate),high,High,"Competitor: Rgcon Services (Dwarakanagar)"
+ferro alloy plant consultants andhra pradesh,local,commercial,both,/about/,0,not shown,not available,low (estimate),high,Medium,
+ferro silicon plant design,industry,commercial,both,/services/ferro-alloy-design-engineering/,0,not shown,not available,medium (estimate),high,Medium,
+silico manganese plant setup,industry,commercial,both,/services/ferro-alloy-epc-contracts/,0,not shown,not available,medium (estimate),high,Medium,
+ferro chrome plant engineering,industry,commercial,both,/services/ferro-alloy-design-engineering/,0,not shown,not available,medium (estimate),high,Medium,
+maha thermal power private limited,client name,navigational,both,/projects/maha-thermal/,9,8.8,not available,low,low,Medium,"Real query; project page now canonical (was pointing to /projects/)"
+orissa steel and power private limited jhargram,client name,navigational,both,/projects/orissa-steel/,14,10,not available,low,low,Medium,Real query
+southern africa ferro alloys limited,client name,navigational,both,/projects/southern-africa-2/,6,9.5,not available,low,low,Medium,Real query
+berry alloys ltd,client name,navigational,both,/projects/berry-alloys-sinter/,6,9.7 to 73 (4 spellings),not available,low,low,Low,Real query (several spellings)
+shakambhari ispat,client name,navigational,both,/projects/shakambari-ispat/,2,8,not available,low,low,Low,Real query
+super smelters pvt ltd,client name,navigational,both,/projects/super-smelters-ongoing/,4,60 to 66,not available,low,low,Low,The only query with a click
+what is a submerged arc furnace,question,informational,rtechh.in (canonical),/insights/what-is-a-submerged-arc-furnace/ (new),0,not shown,not available,high (estimate),low,Medium,Needs a blog/insights section
+how much power does a ferro silicon furnace use per tonne,question,informational,rtechh.in (canonical),/insights/saf-power-consumption/ (new),0,not shown,not available,medium (estimate),medium,Medium,Use only figures the engineers confirm
+how to choose saf transformer mva,question,informational,rtechh.in (canonical),/insights/choosing-saf-capacity/ (new),0,not shown,not available,low (estimate),high,Medium,
+who designs submerged arc furnaces in india,ai conversational,commercial,both,/ + /services/,0,not shown,not available,n/a,high,High,Answered by llms.txt + structured data + service pages
+ferro alloy plant consultants in visakhapatnam with projects abroad,ai conversational,commercial,both,/global/,0,not shown,not available,n/a,high,Medium,Global page lists 8 countries

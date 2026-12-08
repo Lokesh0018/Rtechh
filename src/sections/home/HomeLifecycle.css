@@ -119,7 +119,7 @@
   font-family: var(--font-head);
   font-size: 1rem;
   font-weight: 800;
-  color: #7a8796;
+  color: #5f6b78; /* (was #7a8796: below the 4.5:1 contrast minimum on white) */
   background: #ffffff;
   border: 2px solid #d5dee8;
   border-radius: 50%;

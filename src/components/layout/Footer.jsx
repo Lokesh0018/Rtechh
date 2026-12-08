@@ -183,13 +183,13 @@ export default function Footer() {
             href={FOOTER.credit.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${FOOTER.credit.label} ${FOOTER.credit.name} (opens in a new tab)`}
           >
             <span className="sf-credit-ico" aria-hidden="true">
               <Code2 size={14} />
             </span>
             <span className="sf-credit-label">{FOOTER.credit.label}</span>
             <strong className="sf-credit-name">{FOOTER.credit.name}</strong>
+            <span className="sr-only"> (opens in a new tab)</span>
             <ArrowUpRight size={14} className="sf-credit-arrow" aria-hidden="true" />
           </a>
           <button type="button" className="sf-top" onClick={toTop}>

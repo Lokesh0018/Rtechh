@@ -3,6 +3,7 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { EASE } from '../../components/ui/Reveal.jsx'
 import { PROJECTS } from '../../data/home.js'
+import { PROJECTS as ALL_PROJECTS } from '../../data/projects.js'
 import usePauseOffscreen from '../../hooks/usePauseOffscreen.js'
 import './HomeProjects.css'
 import Img from '../../components/ui/Img.jsx'
@@ -13,14 +14,20 @@ import Img from '../../components/ui/Img.jsx'
    location on a dark glass panel, and opens the projects page. With reduced motion
    the row stays still and can be scrolled sideways instead. */
 
+// each card opens its project's own page (/projects/<id>/: a page search engines list),
+// found by client and capacity; the projects page when there is no match
+const projectLink = (p) => {
+  const hit = ALL_PROJECTS.find((x) => x.client === p.client && x.capacity === p.capacity)
+  return hit ? `/projects/${hit.id}/` : PROJECTS.link.to
+}
+
 function Card({ p, copy }) {
   return (
     <li className="fpx-card" aria-hidden={copy || undefined}>
       <Link
-        to={PROJECTS.link.to}
+        to={projectLink(p)}
         className="fpx-link"
         tabIndex={copy ? -1 : undefined}
-        aria-label={`${p.client}, ${p.location}: ${p.capacity}, ${p.alloy}. View all projects`}
       >
         {/* the photo fills the same frame on every card, centred on its subject */}
         <span className="fpx-photo">

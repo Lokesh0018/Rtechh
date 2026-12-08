@@ -29,7 +29,9 @@ export default function StatValue({ value }) {
     )
   }
   return (
-    <dd aria-label={value}>
+    <dd>
+      {/* the final figure for screen readers; the counting one is only the look */}
+      <span className="sr-only">{value}</span>
       <span aria-hidden="true">{inner}</span>
     </dd>
   )

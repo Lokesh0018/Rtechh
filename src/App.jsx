@@ -1,6 +1,6 @@
 import { domAnimation, LazyMotion, m as motion, useReducedMotion } from 'framer-motion'
 import { Suspense, lazy, useEffect } from 'react'
-import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import Footer from './components/layout/Footer.jsx'
 import Header from './components/layout/Header.jsx'
 import WhatsAppButton from './components/layout/WhatsAppButton.jsx'
@@ -27,10 +27,6 @@ function PageLoading() {
 }
 
 // an old /projects/<id> address: the Projects page with that project's window open
-function ProjectRedirect() {
-  const { id } = useParams()
-  return <Navigate to={`/projects?project=${encodeURIComponent(id)}`} replace />
-}
 
 /* Every new page starts at the top (filter changes on the same page do not scroll). */
 function ScrollToTop() {
@@ -75,7 +71,9 @@ export default function App() {
               <Route path="/projects" element={<ProjectsPage />} />
               {/* (the separate project page was removed: asked for) old addresses open
                   the project's window on the Projects page */}
-              <Route path="/projects/:id" element={<ProjectRedirect />} />
+              {/* a project's own address: the Projects page with that project open (search
+                  engines list these pages; they used to redirect to ?project=) */}
+              <Route path="/projects/:id" element={<ProjectsPage />} />
               <Route path="/engineering" element={<EngineeringPage />} />
               <Route path="/gallery" element={<GalleryPage />} />
               <Route path="/global" element={<GlobalPage />} />

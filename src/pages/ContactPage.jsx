@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { EASE } from '../components/ui/Reveal.jsx'
 import { CONTACT_PAGE as C } from '../data/pages.js'
 import { CONTACT_FAQ } from '../data/faq.js'
+import { trackLead } from '../lib/firebase.js'
 import usePageTitle from '../hooks/usePageTitle.js'
 import PageHero from '../components/shared/PageHero.jsx'
 import './ContactPage.css'
@@ -145,6 +146,7 @@ export default function ContactPage() {
     ].join('\n')
     const url = `${WA_URL}?text=${encodeURIComponent(body)}`
     // a new tab on computers (WhatsApp Web), the WhatsApp app on phones
+    trackLead('whatsapp_form')
     const tab = window.open(url, '_blank', 'noopener,noreferrer')
     if (!tab) window.location.href = url
     setSent({ company: v.company, type: v.type })

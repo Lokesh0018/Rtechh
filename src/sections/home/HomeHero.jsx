@@ -102,7 +102,9 @@ export default function HomeHero() {
             {HERO.title}
           </motion.h1>
           {/* "DESIGN • ENGINEERING • CONSTRUCTION" with small orange diamonds */}
-          <motion.p className="hx-tagline" aria-label={HERO.tagline} {...rise(reduce, 0.37)}>
+          <motion.p className="hx-tagline" {...rise(reduce, 0.37)}>
+            {/* (read out once, as words; the spans below are the look) */}
+            <span className="sr-only">{HERO.tagline}</span>
             {HERO.tagline.split('•').map((w, k) => (
               <span key={w} aria-hidden="true">
                 {k > 0 && <i className="hx-diamond" />}

@@ -49,8 +49,10 @@ const clip = (s, n = 160) => {
   const t = plain(s)
   return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t
 }
-const titleCase = (s) => String(s).toLowerCase().replace(/(^|[\s/(&-])(\w)/g, (m, a, b) => a + b.toUpperCase())
-const clientName = (c) => String(c).replace(/^M\/s\.?\s*/i, '')
+const titleCase = (s) => String(s).toLowerCase().replace(/(^|[\s/(&.-])(\w)/g, (m, a, b) => a + b.toUpperCase())
+const clientName = (c) => titleCase(String(c).replace(/^M\/s\.?\s*/i, ''))
+// the same words as the app's tab title on a project's page (pages/ProjectsPage.jsx)
+const projectTitle = (p) => `${clientName(p.client)} — ${p.capacity} ${p.product || ''} Project`.replace(/\s+Project$/, ' Project')
 const country = (c) => String(c).replace(/ \(Dubai\)$/, '')
 // the page's address: folders end in "/" (the server sends /about to /about/)
 const href = (path) => (path === '/' ? '/' : `${path.replace(/\/+$/, '')}/`)
@@ -66,10 +68,18 @@ function previewImage(src) {
 }
 
 const COUNTRIES = LOCATIONS.map((l) => country(l.country))
+const FIRST_OF = {}
+{
+  const seen = {}
+  for (const p of PROJECTS) {
+    const key = [p.client, p.capacity, p.product, p.scope, p.location, p.status].join('|')
+    FIRST_OF[p.id] = seen[key] ||= p.id
+  }
+}
 const PRODUCTS = [...new Set(PROJECTS.flatMap((p) => String(p.product || '').split('/').map((x) => x.trim())))].filter(Boolean)
 const ALLOYS = { FeSi: 'Ferro Silicon (FeSi)', FeCr: 'Ferro Chrome (FeCr)', SiMn: 'Silico Manganese (SiMn)', FeMn: 'Ferro Manganese (FeMn)', 'Mn Alloys': 'Manganese alloys' }
 const SERVICE_PAGES = SERVICES.map((s) => ({ path: `/services/${s.slug}`, name: s.cardTitle || s.title, text: s.summary || s.intro }))
-const CAPABILITY_PAGES = CAPABILITIES.map((c) => ({ path: `/services/${c.slug}`, name: c.title, text: c.summary || c.description }))
+const CAPABILITY_PAGES = CAPABILITIES.map((c) => ({ path: `/services/${c.slug}`, name: c.title, text: c.description || c.summary }))
 
 /* ------------------------------------------------------- structured data */
 const ORG_ID = `${SITE_URL}/#organization`
@@ -99,6 +109,15 @@ const organization = {
   geo: { '@type': 'GeoCoordinates', latitude: 17.7286, longitude: 83.3086 },
   hasMap: CONTACT_PAGE.map.link,
   founder: { '@type': 'Person', name: 'Mr. Ramesh' },
+  // owner-confirmed (2026-12-08, as on the Google Business Profile): founded December
+  // 2026; the Visakhapatnam office is open 24 hours, every day
+  foundingDate: '2026-12',
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '00:00',
+    closes: '23:59',
+  },
   areaServed: COUNTRIES.map((c) => ({ '@type': 'Country', name: c })),
   knowsAbout: [
     'Submerged Electric Arc Furnace (SAF) design',
@@ -190,7 +209,7 @@ const contactBlock = () =>
     ['WhatsApp', FOOTER.phones[0]],
   ]) +
   `</section>`
-const projectRow = (p) => `${esc(clientName(p.client))} — ${esc([p.capacity, p.product, p.scope, p.location].filter(Boolean).join(' · '))} (${esc(p.status)})`
+const projectRow = (p) => `${h.a(`/projects/${p.id}`, clientName(p.client))} — ${esc([p.capacity, p.product, p.scope, p.location].filter(Boolean).join(' · '))} (${esc(p.status)})`
 const faqBlock = (faq) => `<section><h2>Frequently asked questions</h2>${faq.map((f) => `<h3>${esc(f.q)}</h3>${h.p(f.a)}`).join('')}</section>`
 
 function shell(page) {
@@ -210,7 +229,8 @@ const pages = [
   {
     path: '/',
     // the one-word name first: what people type ("rtechh")
-    title: `${BRAND_ONE_WORD} (${BRAND}) | Ferro Alloy & Submerged Arc Furnace Engineering, Visakhapatnam`,
+    // (kept under ~60 characters, the length Google shows)
+    title: `${BRAND_ONE_WORD} (${BRAND}) | SAF & Ferro Alloy Plant Engineering`,
     h1: `${BRAND} (${BRAND_ONE_WORD}, formerly ${FORMER_NAME}) — Submerged Arc Furnace and Ferro Alloy Plant Engineering`,
     description: plain(FOOTER.summary).replace(new RegExp(`^${BRAND}`), `${BRAND_ONE_WORD} (${BRAND}, formerly ${FORMER_NAME}), Visakhapatnam, India,`),
     image: HOME_IMAGE,
@@ -319,29 +339,37 @@ const pages = [
       { name: 'Services', path: '/services' },
       { name: c.title, path: `/services/${c.slug}` },
     ],
-    description: c.summary || c.description,
+    description: c.description || c.summary,
     image: (c.images && c.images[0] && (c.images[0].src || c.images[0])) || HOME_IMAGE,
     service: { name: c.title, type: c.category || 'Engineering' },
     body: h.p(c.description || c.summary) + h.p(c.rendersText),
   })),
-  // project addresses open the Projects page on that project, so they point search
-  // engines to /projects/ (not listed in the sitemap) but still carry the details
+  // a project's own address opens the Projects page with that project open; these pages
+  // are what Google shows for client-name searches (Search Console, 2026-12-08), so each
+  // is its own canonical page in the sitemap
+  // (two records with exactly the same details — yangchhak-1 / -2 — are one page to
+  // search engines: the later one names the first as its canonical and stays out of
+  // the sitemap)
   ...PROJECTS.map((p) => ({
     path: `/projects/${p.id}`,
-    canonical: '/projects',
-    title: `${clientName(p.client)} — ${p.capacity}`,
-    crumbs: [{ name: 'Projects', path: '/projects' }],
-    description: [p.product, p.scope, p.location].filter(Boolean).join(' · '),
+    ...(FIRST_OF[p.id] !== p.id ? { canonical: `/projects/${FIRST_OF[p.id]}`, inSitemap: false } : {}),
+    title: projectTitle(p),
+    h1: `${clientName(p.client)} — ${[p.capacity, p.product].filter(Boolean).join(' ')} project`,
+    crumbs: [
+      { name: 'Projects', path: '/projects' },
+      { name: clientName(p.client), path: `/projects/${p.id}` },
+    ],
+    description: `${BRAND} project for ${clientName(p.client)}: ${[p.capacity, p.product && `${p.product} plant`].filter(Boolean).join(' ')}${p.location ? `, ${p.location}` : ''}. Scope: ${p.scope || 'see details'} (${p.status}).`,
     image: '/images/industry/sinter-plant-crane-hd.webp',
-    inSitemap: false,
-    body: h.dl([
-      ['Client', clientName(p.client)],
-      ['Capacity', p.capacity],
-      ['Product', p.product],
-      ['Scope', p.scope],
-      ['Location', p.location],
-      ['Status', p.status],
-    ]),
+    body:
+      h.dl([
+        ['Client', clientName(p.client)],
+        ['Capacity', p.capacity],
+        ['Product', p.product],
+        ['Scope', p.scope],
+        ['Location', p.location],
+        ['Status', p.status],
+      ]) + h.p(`See all ${PROJECTS.length} ${BRAND} projects:`) + h.a('/projects', 'Projects'),
   })),
 ]
 
