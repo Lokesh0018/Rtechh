@@ -36,6 +36,21 @@ Found in Business Profile Manager under the Google account that also owns both S
 | Hours | Open 24 hours | Same | ✅ |
 | Photos | one 3D furnace render | Section 9 (real office and workshop photos) | |
 
+### Edits made on 8 December 2026 (approved by the owner)
+
+| Change | Status when last seen |
+|---|---|
+| Primary category → Engineering consultant; additional: Mechanical Engineering, Structural engineer, Electrical engineer, Industrial equipment supplier, Steel Fabricator, Metal fabricator | **Live** (the public panel shows "Engineering consultant") |
+| Description → section 5 text (734 characters) | **Live** ("From R TECHH" on the public panel) |
+| Phones +91 90001 44777 (primary), +91 99638 34039 | Pending: "taking a little longer, up to 7 days" |
+| Rejected WhatsApp chat link | Removed |
+| Opening date December 2026 | Pending review (up to 10 minutes) |
+| Name R TECHH → RTECHH | Pending review; Google may ask to re-verify |
+| Services: Civil engineering consulting (existing); Construction, Electrical, Mechanical, Process and Project engineering; Project management; 11 custom (ferro alloy design, SAF engineering, EPC, installation & commissioning, upgradation, troubleshooting, briquetting, sintering, slag metal recovery, QA & inspection, O&M); Steel Fabricator: heavy steel fabrication & erection, furnace building & structural steel erection; Industrial equipment supplier: heavy equipment fabrication & supply (Vizag), electrode column assembly components, SAF equipment supply | Pending review (up to 1 day) |
+| Booking link https://rtechh.com/contact/ | Saved |
+| **Not changed (owner's choice):** address stays hidden, service areas unchanged | — |
+| **Owner to decide:** the Website field showed https://rtechh.in/ at first read and https://rtechh.com/ later the same day; it was not edited here | Open |
+
 ---
 
 ## Headline findings
