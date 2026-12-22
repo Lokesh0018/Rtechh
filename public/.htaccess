@@ -49,3 +49,27 @@ AddType image/x-icon .ico
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 </IfModule>
+
+# ---------------------------------------------------------------- security
+# (2026-12-22, from a security scan) Browser protections on every response, 404s too.
+<IfModule mod_headers.c>
+  # HTTPS only, for a year, on every subdomain too (no "preload" yet: that is a
+  # separate, hard-to-undo step at hstspreload.org)
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  # no other site may show this one in a frame (clickjacking)
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # What the pages may load: our own files and the Google Maps frame on Contact
+  # (no third-party scripts at all since Firebase/Analytics was removed, 2026-12-22). No inline scripts (the Home preload is a plain tag);
+  # inline styles are allowed (the pre-render shell and animations use them).
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+</IfModule>
+
+# a static site: only GET, HEAD and OPTIONS
+<IfModule mod_rewrite.c>
+  RewriteCond %{REQUEST_METHOD} !^(GET|HEAD|OPTIONS)$
+  RewriteRule ^ - [R=405,L]
+</IfModule>

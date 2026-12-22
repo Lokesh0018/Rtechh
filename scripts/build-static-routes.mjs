@@ -381,6 +381,14 @@ const STYLE =
   '<style>.pre{min-height:100vh;padding:24px max(20px,calc(50vw - 560px));font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;color:#c3d3e0;background:#051a2b}' +
   '.pre a{color:#8fd2ff}.pre h1,.pre h2,.pre h3,.pre .pre-brand{color:#fff}.pre header ul{display:flex;flex-wrap:wrap;gap:4px 18px;padding:0;list-style:none}</style>'
 
+// The Home page's first picture, fetched early on the Home page only (the same choice the
+// hero picture makes, components/ui/Img.jsx). A plain tag, not an inline script, so the
+// Content-Security-Policy (public/.htaccess) can forbid inline scripts.
+const HERO_IMG = '/images/_r/home/epc-plant-hall-hd-'
+const HERO_PRELOAD =
+  `<link rel="preload" as="image" href="${HERO_IMG}960.webp" fetchpriority="high" imagesizes="100vw" ` +
+  `imagesrcset="${HERO_IMG}240.webp 240w, ${HERO_IMG}480.webp 480w, ${HERO_IMG}960.webp 960w, ${HERO_IMG}1448.webp 1448w" />`
+
 function render(template, page) {
   const fullTitle = page.path === '/' ? page.title : `${page.title} | ${BRAND}`
   const desc = clip(page.description)
@@ -403,6 +411,7 @@ function render(template, page) {
     `<meta name="twitter:description" content="${esc(desc)}" />`,
     img && `<meta name="twitter:image" content="${esc(img)}" />`,
     !page.noindex && `<script type="application/ld+json">${jsonLd(p)}</script>`,
+    page.path === '/' && HERO_PRELOAD,
     STYLE,
   ].filter(Boolean)
   return template

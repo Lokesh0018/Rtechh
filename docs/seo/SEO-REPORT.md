@@ -202,13 +202,12 @@ Both change how pages animate, so they need a separate decision.
 | `scripts/hostinger-zip.ps1` | `-Out` parameter (one zip per domain) |
 | `src/data/site.js` | `BRAND_ONE_WORD` (RTECHH), `FORMER_NAME` (RS Associates), footer copyright |
 | `src/data/faq.js` (new) | Contact FAQ shared by the page and its structured data |
-| `src/pages/ContactPage.jsx` | Uses the shared FAQ; `trackLead('whatsapp_form')` |
+| `src/pages/ContactPage.jsx` | Uses the shared FAQ |
 | `src/App.jsx` | `/projects/:id` renders the Projects page (the JavaScript redirect is removed) |
 | `src/pages/ProjectsPage.jsx` | Opens the project from its own address; per-project tab title; next/close keep the address in step |
 | `src/sections/home/HomeProjects.jsx` | Cards link to `/projects/<id>/` |
 | `src/components/layout/Header.jsx` | Logo label includes RTECHH |
 | `src/components/layout/Footer.jsx`, `src/components/ui/StatValue.jsx`, `src/sections/home/HomeHero.jsx`, `src/sections/home/HomeLifecycle.css` | Accessibility fixes (labels, contrast) |
-| `src/lib/firebase.js` | GA4 `generate_lead` events (phone, email, WhatsApp, form) |
 | `vite.config.js` | Dev server ignores the deploy zip (file-watcher error) |
 
 ## 8. AEO and GEO
@@ -288,7 +287,7 @@ Research is from public web search. No rank-tracking or backlink tool was availa
 | Pages to index | all 84 sitemap URLs | same |
 | Pages not to index | `404.html` (noindex); `/projects/yangchhak-2/` (canonical to -1); `?project=`, `?status=` and other query URLs (canonical to their base page) | same |
 | Known problems | Home re-crawl pending; old slashless project URLs in the index will consolidate to the `/…/` versions | Home re-crawl pending |
-| GA4 | `G-7QE3SJYVXQ` (Firebase, existing) with new `generate_lead` events. **To do:** mark `generate_lead` as a key event in GA4 | same property (both domains report together; filter by hostname) |
+| GA4 | removed 2026-12-22 (Firebase and Google Analytics taken out of the site) | removed |
 | Tag Manager | not needed | not needed |
 
 **Not claimed:** indexing of the home pages isn't confirmed yet. Check URL Inspection in about a week.

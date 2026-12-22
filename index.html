@@ -14,21 +14,6 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <!-- the Home page's first picture, fetched early on the Home page only (it was
-         preloaded on every page: 683 KB that other pages never show) -->
-    <script>
-      if (location.pathname === '/') {
-        var l = document.createElement('link')
-        l.rel = 'preload'
-        l.as = 'image'
-        // the same choice the hero picture makes (components/ui/Img.jsx): resized WebP copies
-        var b = '/images/_r/home/epc-plant-hall-hd-'
-        l.href = b + '960.webp'
-        l.setAttribute('imagesrcset', b + '240.webp 240w, ' + b + '480.webp 480w, ' + b + '960.webp 960w, ' + b + '1448.webp 1448w')
-        l.setAttribute('imagesizes', '100vw')
-        document.head.appendChild(l)
-      }
-    </script>
   </head>
   <body>
     <div id="root"></div>
