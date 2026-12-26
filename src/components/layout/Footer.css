@@ -116,7 +116,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 4px 0 16px;
+  margin: 4px 0 12px;
   font-family: var(--font);
   font-size: 0.8rem;
   font-weight: 700;
@@ -219,7 +219,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px 24px;
-  padding-block: 12px;
+  padding-block: 8px;
   border-top: 1px solid rgba(150, 200, 235, 0.14);
   font-size: 0.85rem;
   color: var(--sf-muted);
@@ -339,10 +339,10 @@
 @media (max-width: 1099px) {
   .sf-main {
     grid-template-columns: 1fr 1fr;
-    padding-bottom: 26px;
+    padding-bottom: 14px;
   }
   .sf-main {
-    padding-top: 34px;
+    padding-top: 18px;
   }
   .sf-brand {
     grid-column: 1 / -1;
@@ -395,7 +395,7 @@
    it never covers footer text. */
 .sf-scene {
   position: relative;
-  height: clamp(100px, 15vw, 140px);
+  height: clamp(76px, 8vw, 96px);
   margin-top: -6px;
 }
 /* dusk: a soft orange glow on the horizon behind the landscape */
@@ -416,9 +416,15 @@
 .sf-scene + .frame .sf-base {
   border-top: 0;
 }
-@media (max-width: 680px) {
+/* tablets: the crane (106px tall) is shown here, so keep room for it */
+@media (min-width: 860px) and (max-width: 1099px) {
   .sf-scene {
     height: 96px;
+  }
+}
+@media (max-width: 680px) {
+  .sf-scene {
+    height: 84px;
   }
 }
 
@@ -460,15 +466,15 @@
 }
 @media (max-width: 680px) {
   .sf-main {
-    gap: 30px;
-    padding-top: 30px;
-    padding-bottom: 22px;
+    gap: 20px;
+    padding-top: 18px;
+    padding-bottom: 14px;
   }
   /* quick links */
   .sf-quick-h {
     display: flex;
-    margin-top: 26px;
-    margin-bottom: 12px;
+    margin-top: 18px;
+    margin-bottom: 10px;
   }
   .sf-quick {
     gap: 8px;
@@ -574,7 +580,7 @@
   .sf-main {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.6fr) minmax(0, 1.15fr) minmax(0, 1fr);
     column-gap: clamp(28px, 3.2vw, 56px);
-    padding-block: clamp(40px, 3.6vw, 56px) clamp(26px, 2.4vw, 36px);
+    padding-block: clamp(18px, 1.8vw, 26px) clamp(12px, 1.2vw, 18px);
   }
 
   /* brand: logo, about line and WhatsApp in column 1; quick links in column 2 */
@@ -595,7 +601,7 @@
     grid-row: 2;
     display: block;
     max-width: 40ch;
-    margin: 18px 0 0;
+    margin: 12px 0 0;
     font-size: 0.88rem;
     line-height: 1.65;
     color: var(--sf-muted);
@@ -605,7 +611,7 @@
     grid-row: 3;
     align-self: start;
     justify-self: start;
-    margin-top: 20px;
+    margin-top: 14px;
   }
   .sf-brand nav {
     grid-column: 2;
@@ -625,7 +631,7 @@
   .sf-list a {
     position: relative;
     min-height: 0;
-    padding-block: 5px;
+    padding-block: 3px;
     font-size: 0.92rem;
     color: var(--sf-text);
     transition:
@@ -665,15 +671,26 @@
     padding-left: 0;
   }
   .sf-contact {
-    gap: 14px;
+    gap: 10px;
   }
   .sf-contact li {
     font-size: 0.9rem;
   }
 
-  /* the setting sun: under the last service ("Complete EPC Projects"), now one list */
+  /* the setting sun: top right corner of the footer (asked for 2026-12-26) */
+  .sf-inner {
+    position: relative;
+  }
+  .sf-services {
+    position: static;
+  }
   .sf-sun {
-    left: 42%;
+    top: clamp(130px, 11.5vw, 172px);
+    right: 0;
+    left: auto;
+    width: 46px;
+    height: 46px;
+    margin-left: 0;
   }
 
   /* bottom row: copyright under the brand column */
@@ -690,5 +707,166 @@
   .sf-quick a:hover,
   .sf-list a:hover {
     transform: none;
+  }
+}
+
+/* ======================================================================
+   Sun detail (2026-12-26, asked for: more detailing on the sun). Applies to
+   the desktop sun (.sf-sun) and the scene's sun on phones and tablets
+   (.fa-sun): a lit disc with a warm highlight and a darker rim, a soft
+   glow, a slowly turning ring of rays and a gentle breathing halo.
+   Transform/opacity only; still under prefers-reduced-motion.
+   ====================================================================== */
+.sf .sf-sun,
+.sf .fa-sun {
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 36% 32%, rgba(255, 248, 222, 0.95) 0%, rgba(255, 226, 160, 0.55) 16%, rgba(255, 200, 110, 0) 36%),
+    radial-gradient(circle at 50% 50%, #ffc874 0%, #ff9d33 46%, #f07a1a 72%, #c4520a 100%);
+  box-shadow:
+    inset -4px -6px 10px rgba(140, 48, 0, 0.45),
+    inset 2px 3px 6px rgba(255, 240, 200, 0.45),
+    0 0 0 1px rgba(255, 190, 110, 0.3),
+    0 0 20px 4px rgba(255, 150, 50, 0.42),
+    0 0 56px 16px rgba(240, 122, 26, 0.2);
+}
+/* ring of rays */
+.sf .sf-sun::before,
+.sf .fa-sun::before {
+  content: '';
+  position: absolute;
+  inset: -42%;
+  z-index: -1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 196, 110, 0.6) 0deg 3.5deg, rgba(255, 196, 110, 0) 3.5deg 22.5deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 60%, #000 64%, rgba(0, 0, 0, 0.45) 82%, transparent 100%);
+  mask: radial-gradient(closest-side, transparent 60%, #000 64%, rgba(0, 0, 0, 0.45) 82%, transparent 100%);
+  animation: sf-sun-rays 70s linear infinite;
+}
+/* breathing halo */
+.sf .sf-sun::after,
+.sf .fa-sun::after {
+  content: '';
+  position: absolute;
+  inset: -22%;
+  z-index: -2;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 176, 86, 0.38) 0%, rgba(255, 176, 86, 0) 100%);
+  animation: sf-sun-breathe 6s ease-in-out infinite;
+}
+@keyframes sf-sun-rays {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sf-sun-breathe {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+/* small suns (phones): lighter glow so it doesn't swamp the scene */
+@media (max-width: 640px) {
+  .sf .fa-sun {
+    box-shadow:
+      inset -3px -4px 7px rgba(140, 48, 0, 0.45),
+      inset 1px 2px 4px rgba(255, 240, 200, 0.45),
+      0 0 14px 3px rgba(255, 150, 50, 0.4),
+      0 0 32px 8px rgba(240, 122, 26, 0.18);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf .sf-sun::before,
+  .sf .sf-sun::after,
+  .sf .fa-sun::before,
+  .sf .fa-sun::after {
+    animation: none;
+  }
+}
+
+/* ======================================================================
+   Phones (2026-12-26, asked for): "Back to top", the developer credit and
+   the copyright sit above the animated landscape, and the landscape with
+   its road closes the footer at the very bottom.
+   ====================================================================== */
+@media (max-width: 680px) {
+  .sf {
+    display: flex;
+    flex-direction: column;
+  }
+  .sf-inner {
+    order: 1;
+  }
+  .sf-scene + .frame {
+    order: 2;
+    background: transparent;
+    box-shadow: none;
+    clip-path: none;
+  }
+  .sf-scene {
+    order: 3;
+    margin-top: 6px;
+  }
+  .sf-base {
+    padding-top: 6px;
+    padding-bottom: 10px;
+    border-top: 0;
+  }
+}
+@media (max-width: 640px) {
+  /* phones: the sun goes left, clear of the round WhatsApp button, and low
+     enough that its rays aren't cut off at the top of the strip */
+  .sf .fa-sun {
+    right: 18px;
+    left: auto;
+    bottom: 70px;
+  }
+  /* a taller strip (sky above the road) so the raised sun's rays aren't cut
+     off; it starts right under the developer credit to keep the footer compact */
+  .sf .sf-scene {
+    height: 120px;
+    margin-top: 0;
+  }
+}
+
+/* Phones (2026-12-26, asked for): the copyright line moves below the
+   landscape. The bottom row's wrappers step aside (display: contents) so its
+   three items can be ordered around the scene: Back to top, developer credit,
+   landscape, copyright. */
+@media (max-width: 680px) {
+  .sf-scene + .frame,
+  .sf-scene + .frame .sf-base {
+    display: contents;
+  }
+  .sf .sf-top {
+    order: 2;
+    align-self: center;
+    margin-top: 6px;
+  }
+  .sf .sf-credit {
+    order: 3;
+    align-self: center;
+    margin-top: 12px;
+  }
+  .sf .sf-scene {
+    order: 4;
+    margin-top: 14px;
+  }
+  .sf .sf-copy {
+    order: 5;
+    align-self: stretch;
+    margin: 0;
+    /* right padding keeps the text clear of the round WhatsApp button */
+    padding: 12px 84px 16px var(--gutter, 20px);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    text-align: left;
+    color: var(--sf-muted);
+    background: #04121e;
   }
 }
