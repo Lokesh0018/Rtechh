@@ -80,7 +80,7 @@ Both domains belong to the same profile, so their data is the same. Google allow
 | Website URL with tracking (optional) | `https://rtechh.in/?utm_source=google&utm_medium=organic&utm_campaign=gbp` | Optional. It separates profile visits in Analytics. |
 | Primary phone | +91 90001 44777 | ✅ (also the WhatsApp number) |
 | Additional phone | +91 99638 34039 | ✅ |
-| Email (account contact, not shown publicly) | rsassociateseng@gmail.com | ✅ |
+| Email (account contact, not shown publicly) | rtechhvizag@gmail.com | ✅ |
 | WhatsApp / chat link | https://wa.me/919000144777 | ✅ |
 | Appointment / enquiry link | **https://rtechh.com/contact/** | ✅ The second domain goes here; its contact page has the project enquiry form. |
 | Social profiles | None | ⛔ rsagroups.com links only to the home pages of linkedin.com and instagram.com, which are placeholders. No company LinkedIn, Facebook, Instagram or YouTube page is published. |

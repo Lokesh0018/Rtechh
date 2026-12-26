@@ -73,7 +73,7 @@ export const PROJECTS_DROP = [
 export const FOOTER = {
   summary: `${BRAND} provides Design, Detailed Engineering, Troubleshooting, Equipment Supply, Construction, Installation and Commissioning solutions for Ferro Alloy plants and Submerged Electric Arc Furnace projects.`,
   contactHeading: 'CONTACT US',
-  email: 'rsassociateseng@gmail.com',
+  email: 'rtechhvizag@gmail.com',
   phones: ['+91 9000144777', '+91 9963834039'],
   address: '#Door No. 47-9-19, Flat No. 302, Second Floor, Sai Grace, Dwarakanagar 3rd Lane, Visakhapatnam - 530016, AP, India',
   whatsapp: 'https://wa.me/919000144777',

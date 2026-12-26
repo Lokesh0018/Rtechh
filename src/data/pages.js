@@ -253,7 +253,7 @@ export const CONTACT_PAGE = {
   cards: [
     { label: 'HEADQUARTERS', title: 'Visakhapatnam, AP', text: '#Door No. 47-9-19, Flat No. 302, Second Floor, Sai Grace, Dwarakanagar 3rd Lane, Visakhapatnam – 530016, AP, India', action: 'GET DIRECTIONS', href: 'https://www.google.com/maps/dir/?api=1&destination=17.7286,83.3086' },
     { label: 'WHATSAPP & PHONE SUPPORT', title: 'Chat with Us Direct', lines: ['+91 9000144777', '+91 9963834039'], action: 'OPEN WHATSAPP CHAT', href: 'https://wa.me/919000144777' },
-    { label: 'EMAIL ENQUIRIES', title: 'Official Mailbox', lines: ['rsassociateseng@gmail.com'], action: 'SEND EMAIL', href: 'mailto:rsassociateseng@gmail.com' },
+    { label: 'EMAIL ENQUIRIES', title: 'Official Mailbox', lines: ['rtechhvizag@gmail.com'], action: 'SEND EMAIL', href: 'mailto:rtechhvizag@gmail.com' },
   ],
   form: {
     label: 'PROJECT ENQUIRY',
@@ -263,7 +263,7 @@ export const CONTACT_PAGE = {
     noteTag: 'ENGINEERING • DESIGN • COMMISSIONING',
     projectTypes: ['Furnace Project', 'Plant Design', 'Engineering Consultancy', 'Equipment Supply', 'EPC', 'Furnace Upgradation', 'Commissioning', 'Troubleshooting'],
     submit: 'SUBMIT PROJECT ENQUIRY',
-    email: 'rsassociateseng@gmail.com',
+    email: 'rtechhvizag@gmail.com',
   },
   map: {
     label: 'LIVE CORPORATE LOCATION',
