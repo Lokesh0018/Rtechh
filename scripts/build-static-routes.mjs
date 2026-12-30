@@ -18,6 +18,14 @@
 //    breadcrumb trail, each service, and the Contact page's FAQ;
 //  - sitemap.xml, robots.txt (AI crawlers allowed), llms.txt (a plain summary of
 //    the company for AI tools) and 404.html (real "not found" status).
+// More (asked for 2026-12-30: "allow all agents, SEO AEO GEO"):
+//  - robots.txt names every major search engine and AI crawler and allows them all,
+//    with a Content-Signal line (search, AI answers and AI training all allowed);
+//  - llms-full.txt: the text of every page in one Markdown file, for AI tools;
+//  - each page's structured data says when it was last updated (dateModified),
+//    collection pages list their items (ItemList), and the company names its other
+//    domain (sameAs) so both are read as one company;
+//  - sitemap.xml lists each page's main picture (image search).
 // All words come from the site's own data (src/data) — nothing new is written here.
 //
 // Each domain is its own main address (decided 2026-12-07), so the site is built
@@ -81,16 +89,20 @@ const ALLOYS = { FeSi: 'Ferro Silicon (FeSi)', FeCr: 'Ferro Chrome (FeCr)', SiMn
 const SERVICE_PAGES = SERVICES.map((s) => ({ path: `/services/${s.slug}`, name: s.cardTitle || s.title, text: s.summary || s.intro }))
 const CAPABILITY_PAGES = CAPABILITIES.map((c) => ({ path: `/services/${c.slug}`, name: c.title, text: c.description || c.summary }))
 
+const today = new Date().toISOString().slice(0, 10)
+
 /* ------------------------------------------------------- structured data */
 const ORG_ID = `${SITE_URL}/#organization`
 const SITE_ID = `${SITE_URL}/#website`
+// the same company's other domain (each domain is its own canonical, 2026-12-07)
+const OTHER_SITE = /rtechh\.com$/.test(SITE_URL) ? 'https://rtechh.in/' : 'https://rtechh.com/'
 const organization = {
   '@type': 'ProfessionalService',
   '@id': ORG_ID,
   name: BRAND,
   alternateName: [BRAND_ONE_WORD, `${BRAND_ONE_WORD} Visakhapatnam`, ...SHORT_NAMES, `${SHORT_NAMES[0]} Visakhapatnam`, FORMER_NAME, `${FORMER_NAME} Visakhapatnam`],
-  // the earlier company and website (where the site's content comes from)
-  sameAs: ['https://rsagroups.com/'],
+  // the other domain, and the earlier company's website (where the site's content comes from)
+  sameAs: [OTHER_SITE, 'https://rsagroups.com/'],
   slogan: titleCase(TAGLINE),
   description: plain(FOOTER.summary),
   url: abs('/'),
@@ -159,8 +171,18 @@ function jsonLd(page) {
       name: page.fullTitle,
       description: clip(page.description),
       inLanguage: 'en',
+      dateModified: today,
       isPartOf: { '@id': SITE_ID },
       about: { '@id': ORG_ID },
+      ...(page.list
+        ? {
+            mainEntity: {
+              '@type': 'ItemList',
+              numberOfItems: page.list.length,
+              itemListElement: page.list.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: abs(x.path) })),
+            },
+          }
+        : {}),
       ...(page.img ? { primaryImageOfPage: { '@type': 'ImageObject', url: page.img } } : {}),
       ...(crumbs.length > 1 ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
     },
@@ -259,6 +281,7 @@ const pages = [
     type: 'CollectionPage',
     description: FOOTER.summary,
     image: '/images/industry/furnace-building-crane-hd.jpg',
+    list: [...SERVICE_PAGES, ...CAPABILITY_PAGES],
     body: `<section><h2>Services</h2>${linkList(SERVICE_PAGES)}</section><section><h2>Capabilities</h2>${linkList(CAPABILITY_PAGES)}</section>`,
   },
   {
@@ -269,6 +292,7 @@ const pages = [
     type: 'CollectionPage',
     description: 'Ferro Alloy and Submerged Electric Arc Furnace projects across India and international markets — design, consultancy, equipment supply, execution and complete EPC.',
     image: '/images/industry/sinter-plant-crane-hd.webp',
+    list: PROJECTS.filter((p) => FIRST_OF[p.id] === p.id).map((p) => ({ name: projectTitle(p), path: `/projects/${p.id}` })),
     body: h.p(`${PROJECTS.length} projects in ${COUNTRIES.join(', ')}.`) + h.ul(PROJECTS.map(projectRow)),
   },
   {
@@ -396,7 +420,7 @@ function render(template, page) {
   const img = previewImage(page.image)
   const p = { ...page, fullTitle, img }
   const tags = [
-    page.noindex ? `<meta name="robots" content="noindex, follow" />` : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />`,
+    page.noindex ? `<meta name="robots" content="noindex, follow" />` : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />`,
     !page.noindex && `<link rel="canonical" href="${esc(url)}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${esc(BRAND)}" />`,
@@ -448,28 +472,50 @@ writeFileSync(
 )
 
 /* ------------------------------------------------ sitemap, robots, llms */
-const today = new Date().toISOString().slice(0, 10)
 const inSitemap = pages.filter((p) => p.inSitemap !== false && !p.canonical)
 writeFileSync(
   join(dist, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
     inSitemap
-      .map((p) => `  <url><loc>${esc(abs(p.path))}</loc><lastmod>${today}</lastmod><priority>${p.path === '/' ? '1.0' : p.path.split('/').length > 2 ? '0.7' : '0.8'}</priority></url>`)
+      .map((p) => {
+        const img = previewImage(p.image)
+        return `  <url><loc>${esc(abs(p.path))}</loc><lastmod>${today}</lastmod><priority>${p.path === '/' ? '1.0' : p.path.split('/').length > 2 ? '0.7' : '0.8'}</priority>${img ? `<image:image><image:loc>${esc(img)}</image:loc></image:image>` : ''}</url>`
+      })
       .join('\n') +
     `\n</urlset>\n`,
 )
 
-const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'CCBot']
+// Every crawler is allowed (asked for 2026-12-30: "allow all agents, any one to view
+// data"). "User-agent: *" already covers them all; the named groups make it explicit
+// for crawlers that look for their own name, and Content-Signal (contentsignals.org)
+// says the content may be used for search, AI answers and AI training.
+const SEARCH_BOTS = ['Googlebot', 'Googlebot-Image', 'Googlebot-News', 'Googlebot-Video', 'Storebot-Google', 'GoogleOther', 'Bingbot', 'BingPreview', 'MSNBot', 'Slurp', 'DuckDuckBot', 'YandexBot', 'Baiduspider', 'Applebot', 'Bravebot', 'Qwantbot', 'SeznamBot', 'PetalBot', 'Mojeek']
+const AI_BOTS = [
+  // OpenAI (ChatGPT)
+  'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ChatGPT-Agent',
+  // Anthropic (Claude)
+  'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'Claude-Web', 'anthropic-ai',
+  // Google (Gemini, AI Overviews), Apple, Amazon, Meta
+  'Google-Extended', 'Google-CloudVertexBot', 'Gemini-Deep-Research', 'GoogleAgent-Mariner', 'Applebot-Extended', 'Amazonbot', 'meta-externalagent', 'meta-externalfetcher', 'FacebookBot',
+  // Perplexity, DuckDuckGo, Mistral, Cohere, You.com, others
+  'PerplexityBot', 'Perplexity-User', 'DuckAssistBot', 'MistralAI-User', 'cohere-ai', 'cohere-training-data-crawler', 'YouBot', 'PhindBot', 'Bytespider', 'TikTokSpider', 'Diffbot', 'CCBot', 'Timpibot', 'ImagesiftBot', 'AI2Bot', 'Kangaroo Bot', 'iaskspider',
+]
+const group = (bots) => bots.map((b) => `User-agent: ${b}`).join('\n') + '\nAllow: /\n'
 writeFileSync(
   join(dist, 'robots.txt'),
-  `# ${BRAND} — ${SITE_URL}\n# Search engines and AI assistants are welcome to read and cite this site.\n\nUser-agent: *\nAllow: /\n\n` +
-    AI_BOTS.map((b) => `User-agent: ${b}`).join('\n') +
-    `\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+  `# ${BRAND} (${BRAND_ONE_WORD}) — ${SITE_URL}\n` +
+    `# Everyone is welcome: search engines, AI assistants and people may read, index and cite this site.\n` +
+    `# A summary for AI tools: ${SITE_URL}/llms.txt — the full text of every page: ${SITE_URL}/llms-full.txt\n\n` +
+    `User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\n` +
+    `# Search engines\n${group(SEARCH_BOTS)}\n` +
+    `# AI assistants and answer engines\n${group(AI_BOTS)}\n` +
+    `Sitemap: ${SITE_URL}/sitemap.xml\n`,
 )
 
 const llms =
   `# ${BRAND}\n\n` +
   `> ${plain(FOOTER.summary)}\n\n` +
+  `The full text of every page, in one file: ${SITE_URL}/llms-full.txt\n\n` +
   `${BRAND} (also written ${BRAND_ONE_WORD} or ${SHORT_NAMES.join(' / ')}; formerly ${FORMER_NAME}; ${titleCase(TAGLINE)}) is an engineering company based in Visakhapatnam, Andhra Pradesh, India. ` +
   `It designs Submerged Electric Arc Furnaces (SAF) from 2.6 to 51 MVA and handles Ferro Alloy plant projects from design to commissioning, ` +
   `with ${PROJECTS.length} projects in ${COUNTRIES.length} countries (${COUNTRIES.join(', ')}). ` +
@@ -493,4 +539,33 @@ const llms =
   `\n`
 writeFileSync(join(dist, 'llms.txt'), llms)
 
-console.log(`static-routes (${SITE_URL}): ${pages.length} pages with their own HTML, tags and structured data; ${inSitemap.length} in sitemap.xml; robots.txt, llms.txt, 404.html`)
+// llms-full.txt: every page's own text (the same content as its raw HTML) as Markdown,
+// so an AI tool can read the whole site in one request
+const unesc = (t) => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+const toMd = (html) =>
+  unesc(
+    String(html || '')
+      .replace(/<a href="([^"]*)">([\s\S]*?)<\/a>/g, (m, u, t) => `[${t}](${u.startsWith('/') ? SITE_URL + u : u})`)
+      .replace(/<h2>/g, '\n\n### ')
+      .replace(/<h3>/g, '\n\n#### ')
+      .replace(/<\/h[23]>/g, '\n')
+      .replace(/<li>/g, '\n- ')
+      .replace(/<dt>/g, '\n- **')
+      .replace(/<\/dt><dd>/g, ':** ')
+      .replace(/<p>/g, '\n\n')
+      .replace(/<[^>]+>/g, ''),
+  )
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+const llmsFull =
+  `# ${BRAND} (${BRAND_ONE_WORD}) — full site text\n\n> ${plain(FOOTER.summary)}\n\n` +
+  `Website: ${abs('/')} — summary: ${SITE_URL}/llms.txt — updated ${today}\n\n` +
+  pages
+    .filter((p) => !p.canonical)
+    .map((p) => `---\n\n## ${p.h1 || p.title}\n\nURL: ${abs(p.path)}\n\n${toMd(p.body)}`)
+    .join('\n\n') +
+  `\n\n---\n\n## Contact\n\n- Address: ${FOOTER.address}\n- Phone: ${FOOTER.phones.join(', ')}\n- Email: ${FOOTER.email}\n- WhatsApp: ${FOOTER.whatsapp}\n`
+writeFileSync(join(dist, 'llms-full.txt'), llmsFull)
+
+console.log(`static-routes (${SITE_URL}): ${pages.length} pages with their own HTML, tags and structured data; ${inSitemap.length} in sitemap.xml; robots.txt, llms.txt, llms-full.txt (${Math.round(llmsFull.length / 1024)} KB), 404.html`)
