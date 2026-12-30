@@ -191,6 +191,7 @@ export const GALLERY_PAGE = {
   // (= 5 x 9.0 MVA FeCr Plant) and "100 TPH Sinter Plant" (= Large-Scale EPC Works).
   items: [
     // signature highlights (featured)
+    { src: '/images/gallery/rtechh-prowess-gate.webp', tag: 'SITE ENTRANCE', title: 'R TECHH Prowess Entrance Gate', text: 'Proposed gate signage with the R TECHH Prowess logo.', cats: ['site'] },
     { src: '/images/site/site-photo-01.webp', tag: 'REAL SITE PHOTO', title: 'Site Erection — Phase 1', text: 'On-site heavy structural erection.', cats: ['featured', 'site'] },
     { src: '/images/industry/sinter-plant-crane-hd.webp', tag: 'EPC', title: 'Large-Scale EPC Works', text: 'Turnkey infrastructure development in action.', cats: ['featured', 'epc', 'plant'] },
     // (photos checked against their names: where a photo showed something else it was
