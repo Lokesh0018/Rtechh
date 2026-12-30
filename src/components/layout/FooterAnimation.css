@@ -1,7 +1,7 @@
 /* Decorative footer landscape, ported from the SRV project (2026-12-02). In the
    R TECHH footer it fills its own strip (.sf-scene) between the columns and the
    bottom row, so it never sits under any text. The anchor grid mirrors the
-   footer's columns (.sf-main) so the crane, excavator and sun line up with them. */
+   footer's columns (.sf-main) so the crane and excavator line up with them. */
 
 .footer-animation-wrapper {
   position: absolute;
@@ -37,62 +37,45 @@
   min-width: 0;
 }
 
-.fa-z-sky { z-index: 1; }
 .fa-z-mid { z-index: 4; }
 .fa-z-site { z-index: 7; }
 
 /* Desktop placement */
-.fa-slot-sun { grid-column: 2; }
 .fa-slot-crane,
 .fa-slot-excavator,
 .fa-slot-gutter-l { grid-column: 1; }
 .fa-slot-gutter-r { grid-column: 3; }
 
-/* ---------- sun ---------- */
+/* ---------- clouds (2026-12-30) ----------
+   Each cloud rides a full-width, zero-height carrier. The cloud starts just off
+   the left edge (right: 100%) and the carrier slides one width plus the cloud's
+   own width, so it sails all the way across. Only transform moves: GPU only. */
 
-.fa-sun {
+.fa-sky {
   position: absolute;
-  bottom: 60px;
-  left: 50%;
-  width: 56px;
-  height: 56px;
-  margin-left: -28px;
-  border-radius: 50%;
-  /* R TECHH: a setting sun in the brand orange */
-  background: radial-gradient(circle at 50% 40%, #ffb15c 0%, #f07a1a 60%, #d4610d 100%);
-  box-shadow: 0 0 34px 6px rgba(240, 122, 26, 0.35);
+  inset: 0;
+  z-index: 1;
 }
 
-/* ---------- clouds ---------- */
+.fa-drift {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 0;
+  animation: fa-drift linear infinite;
+}
 
 .fa-cloud {
   position: absolute;
+  right: 100%;
+  bottom: 0;
   display: block;
   height: auto;
-  animation: fa-cloud-drift 14s ease-in-out infinite alternate;
 }
 
-.fa-cloud-sun {
-  bottom: 88px;
-  left: calc(50% + 40px);
-}
-
-.fa-slot-gutter-l .fa-cloud-gutter {
-  bottom: 104px;
-  right: calc(100% + 120px);
-  animation-duration: 18s;
-}
-
-.fa-slot-gutter-r .fa-cloud-gutter {
-  bottom: 100px;
-  left: calc(100% + 110px);
-  animation-duration: 16s;
-  animation-direction: alternate-reverse;
-}
-
-@keyframes fa-cloud-drift {
-  from { transform: translateX(-8px); }
-  to { transform: translateX(8px); }
+@keyframes fa-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100% + var(--cw))); }
 }
 
 /* ---------- background layers ---------- */
@@ -110,10 +93,26 @@
 
 /* ---------- middle-ground props ---------- */
 
-.fa-turbine,
-.fa-crane {
+/* turbine: static tower SVG with the rotor and light laid over it (1px per unit) */
+.fa-turbine {
+  position: relative;
+  flex: none;
+}
+
+.fa-turbine svg,
+.fa-rotor svg,
+.fa-crane svg,
+.fa-wheel svg {
   display: block;
-  width: auto;
+  width: 100%;
+  height: 100%;
+}
+
+.fa-rotor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation: fa-spin linear infinite;
 }
 
 .fa-prop-row {
@@ -132,6 +131,29 @@
   bottom: 6px;
   right: 128px;
   height: 90px;
+  aspect-ratio: 150 / 122;
+}
+
+/* aviation warning lights on the crane and turbines (2026-12-30): a red dot
+   with a soft glow, centred on its left/top; on for half the cycle, dim for
+   the other half. Opacity only, so the blink runs on the GPU. */
+.fa-light {
+  position: absolute;
+  width: 2.4px;
+  height: 2.4px;
+  margin: -1.2px 0 0 -1.2px;
+  border-radius: 50%;
+  background: #ff3b30;
+  box-shadow: 0 0 2px 1px rgba(255, 59, 48, 0.45);
+}
+
+.fa-blink {
+  animation: fa-blink 2.4s steps(1, end) infinite;
+}
+
+@keyframes fa-blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.1; }
 }
 
 /* ---------- road + vehicle lanes ---------- */
@@ -157,13 +179,22 @@
   overflow: hidden;
 }
 
-.fa-lane-svg {
-  display: block;
+/* The track is as wide as all tiles (aspect-ratio, set inline) and slides; each
+   vehicle on it is its own small SVG, placed in % of the track. */
+.fa-lane-track {
+  position: absolute;
+  left: 0;
+  bottom: 0;
   height: 100%;
-  width: auto;
-  max-width: none;
   animation: fa-lane-left linear infinite;
   will-change: transform;
+}
+
+.fa-vehicle {
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+  display: block;
 }
 
 /* Far lane: smaller and slightly faded so it reads as depth, not overlap */
@@ -180,7 +211,7 @@
   height: 46px;
 }
 
-.fa-lane-front .fa-lane-svg {
+.fa-lane-front .fa-lane-track {
   animation-name: fa-lane-right;
 }
 
@@ -195,9 +226,9 @@
   to { transform: translateX(0); }
 }
 
+/* each wheel is its own element over its vehicle: the spin is a GPU transform */
 .fa-wheel {
-  transform-box: fill-box;
-  transform-origin: center;
+  position: absolute;
   animation: fa-spin linear infinite;
 }
 
@@ -205,35 +236,89 @@
   to { transform: rotate(360deg); }
 }
 
-.fa-drum {
-  animation: fa-drum-turn 1.4s linear infinite;
-}
-
-@keyframes fa-drum-turn {
-  from { transform: translateX(0); }
-  to { transform: translateX(12px); }
-}
-
-.fa-dump-bed {
-  transform-box: fill-box;
-  transform-origin: 0% 100%;
-  animation: fa-bed-tilt 7s ease-in-out infinite;
-}
-
-@keyframes fa-bed-tilt {
-  0%, 60%, 100% { transform: rotate(0deg); }
-  75%, 85% { transform: rotate(-3deg); }
-}
-
-/* ---------- excavator ---------- */
+/* ---------- excavator ----------
+   Body drawing plus nested full-size layers (boom > stick > bucket > load/spill),
+   each rotating about its pivot (transform-origin, set inline). The clip keeps
+   the bucket from showing below the ground line, but lets the arm rise freely. */
 
 .fa-excavator {
   position: absolute;
   bottom: 3px;
   right: 0;
-  display: block;
-  width: auto;
   height: 76px;
+  aspect-ratio: 140 / 78;
+  clip-path: inset(-40px -40px 0 -40px);
+}
+
+.fa-excavator svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fa-ex-part {
+  position: absolute;
+  inset: 0;
+  animation-duration: 9s;
+  animation-iteration-count: infinite;
+  /* eased between each stage of the cycle */
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+/* stages: 0 rest · 16% reach down · 40% push in + curl · 56% lift ·
+   68% tip out · 80% hold · 100% back to rest */
+.fa-boom { animation-name: fa-boom; }
+.fa-stick { animation-name: fa-stick; }
+.fa-bucket { animation-name: fa-bucket; }
+
+@keyframes fa-boom {
+  0%, 100% { transform: rotate(0deg); }
+  16% { transform: rotate(3deg); }
+  40% { transform: rotate(2deg); }
+  56%, 68%, 80% { transform: rotate(-8deg); }
+}
+
+@keyframes fa-stick {
+  0%, 100% { transform: rotate(0deg); }
+  16% { transform: rotate(6deg); }
+  40% { transform: rotate(-8deg); }
+  56%, 68%, 80% { transform: rotate(-4deg); }
+}
+
+@keyframes fa-bucket {
+  0%, 100% { transform: rotate(0deg); }
+  16% { transform: rotate(8deg); }
+  40%, 56% { transform: rotate(-22deg); }
+  68%, 80% { transform: rotate(14deg); }
+}
+
+/* the load fills as the bucket scoops and empties as it tips */
+.fa-load {
+  opacity: 0;
+  animation-name: fa-load;
+  animation-timing-function: linear;
+}
+
+@keyframes fa-load {
+  0%, 16% { opacity: 0; }
+  40%, 56% { opacity: 1; }
+  68%, 100% { opacity: 0; }
+}
+
+/* soil drops out (18 units = 23% of the drawing) while the bucket is tipped */
+.fa-spill {
+  opacity: 0;
+  animation-name: fa-spill;
+  animation-timing-function: linear;
+}
+
+@keyframes fa-spill {
+  0%, 66% { opacity: 0; transform: translateY(0); }
+  68% { opacity: 1; }
+  84%, 100% { opacity: 0; transform: translateY(23%); }
 }
 
 /* ---------- responsive ---------- */
@@ -254,20 +339,8 @@
 @media (max-width: 1099px) {
   .fa-anchors { grid-template-columns: 1fr 1fr; }
 
-  .fa-slot-sun,
   .fa-slot-crane,
   .fa-slot-excavator { grid-column: 1; }
-
-  .fa-sun {
-    left: auto;
-    right: 0;
-    margin-left: 0;
-    bottom: 52px;
-    width: 44px;
-    height: 44px;
-  }
-
-  .fa-cloud-sun { display: none; }
 
   .fa-excavator {
     right: auto;
@@ -285,19 +358,11 @@
 }
 
 /* Mobile: single column, Contact sits at the bottom. Keep only the low
-   layers, a small sun in the free space right of the address, and the lanes. */
+   layers and the lanes. */
 @media (max-width: 640px) {
   .fa-anchors { grid-template-columns: 1fr; }
 
   .fa-slot-excavator { display: none; }
-
-  .fa-sun {
-    right: 4px;
-    bottom: 54px;
-    width: 34px;
-    height: 34px;
-    box-shadow: 0 0 18px 3px rgba(240, 122, 26, 0.32);
-  }
 
   .fa-mountains { height: 34px; }
   .fa-skyline { height: 28px; }
@@ -308,26 +373,18 @@
 
 /* ---------- motion ---------- */
 
-.footer-animation-wrapper[data-paused] *,
-.footer-animation-wrapper[data-paused] .fa-anim,
-.footer-animation-wrapper[data-paused] .fa-lane-svg,
-.footer-animation-wrapper[data-paused] .fa-cloud,
-.footer-animation-wrapper[data-paused] .fa-wheel,
-.footer-animation-wrapper[data-paused] .fa-drum,
-.footer-animation-wrapper[data-paused] .fa-dump-bed {
+.footer-animation-wrapper[data-paused] * {
   animation-play-state: paused !important;
 }
 
-/* Static fallback: the convoy rests in place; SMIL animations are not rendered. */
+/* Static fallback: the convoy and the excavator rest in place, lights stay lit;
+   each cloud rests at its own spot in the sky (--rest). */
 @media (prefers-reduced-motion: reduce) {
   .fa-anim {
     animation: none !important;
   }
-}
 
-/* R TECHH desktop (2026-12-02): the sun is drawn by the footer itself, just below
-   the last service ("Complete EPC Projects"), so the scene's own sun and its cloud
-   step aside on desktop (see .sf-sun in Footer.css). */
-@media (min-width: 1100px) {
-  .fa-slot-sun { display: none; }
+  .fa-drift {
+    transform: translateX(calc(var(--rest) + var(--cw)));
+  }
 }

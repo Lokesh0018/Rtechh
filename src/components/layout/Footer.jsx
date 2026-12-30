@@ -158,8 +158,6 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            {/* the setting sun of the landscape below, just under "Complete EPC Projects" (desktop) */}
-            <span className="sf-sun" aria-hidden="true" />
           </motion.nav>
         </div>
 

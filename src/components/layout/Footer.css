@@ -428,33 +428,6 @@
   }
 }
 
-/* the landscape's setting sun, placed by the footer just below the last service
-   ("Complete EPC Projects": the end of the second service column). Desktop only;
-   smaller screens keep the sun inside the animated scene. */
-.sf-sun {
-  display: none;
-}
-@media (min-width: 1100px) {
-  .sf-services {
-    position: relative;
-    align-self: start; /* only as tall as its list, so the sun hangs right under it */
-  }
-  .sf-sun {
-    position: absolute;
-    top: calc(100% + 6px);
-    /* centre of the second service column: half the column plus half the gap */
-    left: calc(75% - 4px);
-    display: block;
-    width: 56px;
-    height: 56px;
-    margin-left: -28px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 50% 40%, #ffb15c 0%, #f07a1a 60%, #d4610d 100%);
-    box-shadow: 0 0 34px 6px rgba(240, 122, 26, 0.35);
-    pointer-events: none;
-  }
-}
-
 /* ======================================================================
    Phones (2026-12-07, asked for: a better footer on phones). The quick links
    get a heading like "Contact us" and become tappable tiles; WhatsApp is a full
@@ -677,22 +650,6 @@
     font-size: 0.9rem;
   }
 
-  /* the setting sun: top right corner of the footer (asked for 2026-12-26) */
-  .sf-inner {
-    position: relative;
-  }
-  .sf-services {
-    position: static;
-  }
-  .sf-sun {
-    top: clamp(130px, 11.5vw, 172px);
-    right: 0;
-    left: auto;
-    width: 46px;
-    height: 46px;
-    margin-left: 0;
-  }
-
   /* bottom row: copyright under the brand column */
   .sf-copy {
     width: auto;
@@ -707,85 +664,6 @@
   .sf-quick a:hover,
   .sf-list a:hover {
     transform: none;
-  }
-}
-
-/* ======================================================================
-   Sun detail (2026-12-26, asked for: more detailing on the sun). Applies to
-   the desktop sun (.sf-sun) and the scene's sun on phones and tablets
-   (.fa-sun): a lit disc with a warm highlight and a darker rim, a soft
-   glow, a slowly turning ring of rays and a gentle breathing halo.
-   Transform/opacity only; still under prefers-reduced-motion.
-   ====================================================================== */
-.sf .sf-sun,
-.sf .fa-sun {
-  isolation: isolate;
-  background:
-    radial-gradient(circle at 36% 32%, rgba(255, 248, 222, 0.95) 0%, rgba(255, 226, 160, 0.55) 16%, rgba(255, 200, 110, 0) 36%),
-    radial-gradient(circle at 50% 50%, #ffc874 0%, #ff9d33 46%, #f07a1a 72%, #c4520a 100%);
-  box-shadow:
-    inset -4px -6px 10px rgba(140, 48, 0, 0.45),
-    inset 2px 3px 6px rgba(255, 240, 200, 0.45),
-    0 0 0 1px rgba(255, 190, 110, 0.3),
-    0 0 20px 4px rgba(255, 150, 50, 0.42),
-    0 0 56px 16px rgba(240, 122, 26, 0.2);
-}
-/* ring of rays */
-.sf .sf-sun::before,
-.sf .fa-sun::before {
-  content: '';
-  position: absolute;
-  inset: -42%;
-  z-index: -1;
-  border-radius: 50%;
-  background: repeating-conic-gradient(from 0deg, rgba(255, 196, 110, 0.6) 0deg 3.5deg, rgba(255, 196, 110, 0) 3.5deg 22.5deg);
-  -webkit-mask: radial-gradient(closest-side, transparent 60%, #000 64%, rgba(0, 0, 0, 0.45) 82%, transparent 100%);
-  mask: radial-gradient(closest-side, transparent 60%, #000 64%, rgba(0, 0, 0, 0.45) 82%, transparent 100%);
-  animation: sf-sun-rays 70s linear infinite;
-}
-/* breathing halo */
-.sf .sf-sun::after,
-.sf .fa-sun::after {
-  content: '';
-  position: absolute;
-  inset: -22%;
-  z-index: -2;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 176, 86, 0.38) 0%, rgba(255, 176, 86, 0) 100%);
-  animation: sf-sun-breathe 6s ease-in-out infinite;
-}
-@keyframes sf-sun-rays {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes sf-sun-breathe {
-  0%,
-  100% {
-    opacity: 0.65;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.14);
-  }
-}
-/* small suns (phones): lighter glow so it doesn't swamp the scene */
-@media (max-width: 640px) {
-  .sf .fa-sun {
-    box-shadow:
-      inset -3px -4px 7px rgba(140, 48, 0, 0.45),
-      inset 1px 2px 4px rgba(255, 240, 200, 0.45),
-      0 0 14px 3px rgba(255, 150, 50, 0.4),
-      0 0 32px 8px rgba(240, 122, 26, 0.18);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sf .sf-sun::before,
-  .sf .sf-sun::after,
-  .sf .fa-sun::before,
-  .sf .fa-sun::after {
-    animation: none;
   }
 }
 
@@ -819,17 +697,9 @@
   }
 }
 @media (max-width: 640px) {
-  /* phones: the sun goes left, clear of the round WhatsApp button, and low
-     enough that its rays aren't cut off at the top of the strip */
-  .sf .fa-sun {
-    right: 18px;
-    left: auto;
-    bottom: 70px;
-  }
-  /* a taller strip (sky above the road) so the raised sun's rays aren't cut
-     off; it starts right under the developer credit to keep the footer compact */
+  /* the strip starts right under the developer credit to keep the footer
+     compact (the sun, and the extra sky it needed, were removed 2026-12-30) */
   .sf .sf-scene {
-    height: 120px;
     margin-top: 0;
   }
 }
