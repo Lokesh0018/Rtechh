@@ -36,7 +36,7 @@ const data = (f) => import(pathToFileURL(join(root, 'src', 'data', f)).href)
 
 const { SERVICES, CAPABILITIES } = await data('services.js')
 const { PROJECTS, LOCATIONS } = await data('projects.js')
-const { BRAND, BRAND_ONE_WORD, FORMER_NAME, TAGLINE, FOOTER, NAV } = await data('site.js')
+const { BRAND, BRAND_ONE_WORD, FORMER_NAME, SHORT_NAMES, TAGLINE, FOOTER, NAV } = await data('site.js')
 const { ABOUT_PAGE, CONTACT_PAGE, ENGINEERING_PAGE, GALLERY_PAGE } = await data('pages.js')
 const { HERO } = await data('home.js')
 const { CONTACT_FAQ } = await data('faq.js')
@@ -88,7 +88,7 @@ const organization = {
   '@type': 'ProfessionalService',
   '@id': ORG_ID,
   name: BRAND,
-  alternateName: [BRAND_ONE_WORD, `${BRAND_ONE_WORD} Visakhapatnam`, FORMER_NAME, `${FORMER_NAME} Visakhapatnam`],
+  alternateName: [BRAND_ONE_WORD, `${BRAND_ONE_WORD} Visakhapatnam`, ...SHORT_NAMES, `${SHORT_NAMES[0]} Visakhapatnam`, FORMER_NAME, `${FORMER_NAME} Visakhapatnam`],
   // the earlier company and website (where the site's content comes from)
   sameAs: ['https://rsagroups.com/'],
   slogan: titleCase(TAGLINE),
@@ -232,7 +232,7 @@ const pages = [
     // (kept under ~60 characters, the length Google shows)
     title: `${BRAND_ONE_WORD} (${BRAND}) | SAF & Ferro Alloy Plant Engineering`,
     h1: `${BRAND} (${BRAND_ONE_WORD}, formerly ${FORMER_NAME}) — Submerged Arc Furnace and Ferro Alloy Plant Engineering`,
-    description: plain(FOOTER.summary).replace(new RegExp(`^${BRAND}`), `${BRAND_ONE_WORD} (${BRAND}, formerly ${FORMER_NAME}), Visakhapatnam, India,`),
+    description: plain(FOOTER.summary).replace(new RegExp(`^${BRAND}`), `${BRAND_ONE_WORD} (${BRAND}, also ${SHORT_NAMES[0]}, formerly ${FORMER_NAME}), Visakhapatnam, India,`),
     image: HOME_IMAGE,
     body:
       h.p(HERO.text) +
@@ -470,7 +470,7 @@ writeFileSync(
 const llms =
   `# ${BRAND}\n\n` +
   `> ${plain(FOOTER.summary)}\n\n` +
-  `${BRAND} (also written ${BRAND_ONE_WORD}; formerly ${FORMER_NAME}; ${titleCase(TAGLINE)}) is an engineering company based in Visakhapatnam, Andhra Pradesh, India. ` +
+  `${BRAND} (also written ${BRAND_ONE_WORD} or ${SHORT_NAMES.join(' / ')}; formerly ${FORMER_NAME}; ${titleCase(TAGLINE)}) is an engineering company based in Visakhapatnam, Andhra Pradesh, India. ` +
   `It designs Submerged Electric Arc Furnaces (SAF) from 2.6 to 51 MVA and handles Ferro Alloy plant projects from design to commissioning, ` +
   `with ${PROJECTS.length} projects in ${COUNTRIES.length} countries (${COUNTRIES.join(', ')}). ` +
   `Products of the plants it has worked on include ${PRODUCTS.filter((p) => ALLOYS[p]).map((p) => ALLOYS[p]).join(', ')}.\n\n` +

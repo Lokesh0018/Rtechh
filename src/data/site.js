@@ -11,6 +11,9 @@ export const BRAND_ONE_WORD = 'RTECHH'
 // written into the footer, page descriptions and structured data so a search for
 // "RS Associates" finds the site (asked for, 2026-12-08)
 export const FORMER_NAME = 'RS Associates'
+// shorter spellings people also search for ("rtech"), written into the home page
+// description and the structured data as other names of the company (asked for, 2026-12-30)
+export const SHORT_NAMES = ['RTech', 'R Tech']
 export const TAGLINE = 'DESIGN • ENGINEERING • CONSTRUCTION'
 
 /* ---------------------------------------------------------------- navigation */
